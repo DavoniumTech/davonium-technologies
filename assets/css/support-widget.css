@@ -55,3 +55,10 @@ body.chat-open{overflow:hidden}.support-launch{position:fixed;right:22px;bottom:
 .support-contact-card{display:none!important}
 .support-panel.is-thinking .support-identity .brand-logo{animation:none!important;box-shadow:none!important}
 .support-thinking .thinking-orb i{box-shadow:0 0 12px #1b9fe5}
+
+/* No ambient glow on chat controls or branding; only the active thinking dots glow. */
+.support-launch,.support-launch:hover,.support-launch-mark,.support-send,.support-close,.support-clear,.support-suggestion,.support-avatar{box-shadow:none!important;filter:none!important}
+.support-launch-mark{background:#fff;color:#1557a8}
+.support-panel.is-thinking .support-identity .brand-logo,.support-panel.is-thinking .support-avatar{animation:none!important;box-shadow:none!important;filter:none!important}
+.support-message.bot .support-bubble,.support-message.user .support-bubble{box-shadow:none!important;filter:none!important}
+.support-thinking .thinking-orb i{box-shadow:0 0 12px #1b9fe5!important}
