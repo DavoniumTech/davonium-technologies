@@ -487,3 +487,66 @@ input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(
 @keyframes dvnmCircuitFloat{0%,100%{transform:perspective(500px) rotateX(12deg) rotateY(-12deg) translateY(3px)}50%{transform:perspective(500px) rotateX(16deg) rotateY(-7deg) translateY(-5px)}}
 @media(max-width:760px){.hero-tech-orbit{width:72px;height:72px;right:2%;bottom:3%}}
 @media(prefers-reduced-motion:reduce){.hero-tech-orbit svg{animation:none}}
+
+
+/* DAVONIUM DESIGN SYSTEM 2026 — fluid colour, wave depth and light 3D. */
+:root{
+  --dvnm-blue:#287ceB;--dvnm-violet:#8066ff;--dvnm-cyan:#20d4d0;
+  --dvnm-glow:rgba(40,124,235,.16);
+}
+.hero h1 em,.page-hero h1 em,.section-title em,.section-heading h2 em{
+  background:linear-gradient(100deg,#287ceb 4%,#765bfa 48%,#19bfc6 96%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+:root[data-theme=dark] .hero h1 em,:root[data-theme=dark] .page-hero h1 em,
+:root[data-theme=dark] .section-title em,:root[data-theme=dark] .section-heading h2 em{
+  background-image:linear-gradient(100deg,#8fc8ff 4%,#b2a3ff 48%,#74e6df 96%);
+}
+.hero .wrap{position:relative;z-index:1}
+.hero .wrap:after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;left:-12vw;right:-12vw;bottom:-68px;height:145px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 145' preserveAspectRatio='none'%3E%3Cpath d='M0 70 C150 0 270 145 450 70 S750 0 900 70' fill='none' stroke='%23287ceb' stroke-opacity='.23' stroke-width='2'/%3E%3Cpath d='M0 95 C150 25 270 170 450 95 S750 25 900 95' fill='none' stroke='%2320bfc9' stroke-opacity='.2' stroke-width='2'/%3E%3Cpath d='M0 118 C150 48 270 193 450 118 S750 48 900 118' fill='none' stroke='%238066ff' stroke-opacity='.13' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat:repeat-x;background-size:900px 145px;opacity:.95;animation:dvnmWaveTravel 34s linear infinite;
+}
+.page-hero{position:relative;isolation:isolate;overflow:hidden}
+.page-hero:after{
+  content:"";position:absolute;pointer-events:none;left:-4%;right:-4%;bottom:-26px;height:95px;opacity:.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 95' preserveAspectRatio='none'%3E%3Cpath d='M0 48 Q100 0 200 48 T400 48 T600 48 T800 48' fill='none' stroke='%23287ceb' stroke-opacity='.2' stroke-width='2'/%3E%3Cpath d='M0 68 Q100 20 200 68 T400 68 T600 68 T800 68' fill='none' stroke='%2320bfc9' stroke-opacity='.16' stroke-width='2'/%3E%3C/svg%3E");
+  background-size:800px 95px;background-repeat:repeat-x;animation:dvnmWaveTravel 42s linear infinite reverse;
+}
+.card,.detail-card,.industry-card,.pro-service,.pro-discipline-card{
+  transform-style:preserve-3d;backface-visibility:hidden;
+  transition:transform .28s cubic-bezier(.2,.7,.2,1),border-color .28s,box-shadow .28s;
+}
+.card:hover,.industry-card:hover,.detail-card:hover{
+  transform:translateY(-5px) perspective(900px) rotateX(.7deg);
+  box-shadow:0 20px 48px rgba(20,48,85,.105),0 2px 0 rgba(255,255,255,.55) inset;
+}
+.card-icon{position:relative;overflow:hidden}
+.card-icon:after{
+  content:"";position:absolute;inset:-45% -80%;background:linear-gradient(110deg,transparent 38%,#ffffff66 50%,transparent 62%);
+  transform:translateX(-75%) rotate(12deg);transition:transform .7s ease;pointer-events:none;
+}
+.card:hover .card-icon:after{transform:translateX(75%) rotate(12deg)}
+.hero-interface-card{transform:perspective(900px) rotateY(-5deg) rotateX(2deg);animation:dvnmCardFloat 8s ease-in-out infinite}
+.hero-interface-chip{transform:perspective(700px) rotateY(7deg) rotateX(-3deg)}
+.hero-core .brand-logo{animation:dvnmLogoFloat 7s ease-in-out infinite}
+@keyframes dvnmWaveTravel{from{background-position-x:0}to{background-position-x:900px}}
+@keyframes dvnmCardFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes dvnmLogoFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+@media(max-width:760px){
+  .hero .wrap:after{height:90px;bottom:-43px;background-size:650px 90px;opacity:.5}
+  .page-hero:after{height:65px;bottom:-20px;background-size:600px 65px}
+  .hero-interface-card{transform:none;animation:none}
+  .hero-interface-chip{transform:none}
+  .hero-core .brand-logo{animation:none}
+  .card:hover,.industry-card:hover,.detail-card:hover{transform:translateY(-2px)}
+}
+@media(hover:none){
+  .card:hover,.industry-card:hover,.detail-card:hover{transform:none;box-shadow:0 8px 28px rgba(24,55,95,.04)}
+  .card:hover .card-icon:after{transform:translateX(-75%) rotate(12deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero .wrap:after,.page-hero:after,.hero-interface-card,.hero-core .brand-logo{animation:none!important}
+  .card,.detail-card,.industry-card,.pro-service,.pro-discipline-card{transition:none!important}
+}
