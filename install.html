@@ -134,7 +134,17 @@
     refreshStorage();
   });
   byId("storage-decline").addEventListener("click", () => {
-    byId("storage-status").textContent = "No storage permission was requested. Davonium will continue using normal browser storage.";
+    if (navigator.storage && navigator.storage.persisted) {
+      navigator.storage.persisted().then(already => {
+        byId("storage-status").textContent = already
+          ? "No change made. The browser already protects this site's persistent storage."
+          : "No storage permission was requested. Davonium will continue using normal browser storage.";
+      }).catch(() => {
+        byId("storage-status").textContent = "No change made. Davonium will continue using normal browser storage.";
+      });
+    } else {
+      byId("storage-status").textContent = "No storage permission was requested. Davonium will continue using normal browser storage.";
+    }
   });
   byId("year").textContent = new Date().getFullYear();
   refreshStorage();
