@@ -125,6 +125,7 @@
     sidebarToggle?.setAttribute("aria-label",opened?"Close workspace navigation":"Open workspace navigation");
   };
   const closeSidebar=()=>setSidebarOpen(false);
+  setSidebarOpen(false);
   sidebarToggle?.addEventListener("click",()=>setSidebarOpen(!appLayout.classList.contains("sidebar-open")));
   sidebarBackdrop?.addEventListener("click",closeSidebar);
   window.addEventListener("resize",()=>setSidebarOpen(false));
