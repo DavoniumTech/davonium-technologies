@@ -98,14 +98,48 @@
 @media(max-width:760px){.pro-hero{padding:34px 0 22px!important}.pro-hero-grid{grid-template-columns:1fr!important;gap:8px!important}.pro-copy h1{font-size:clamp(40px,10vw,58px)!important;line-height:1.04!important;letter-spacing:-1.8px!important;margin:13px 0!important}.pro-copy>p{font-size:14px!important;line-height:1.65!important}.pro-proof{margin-top:15px!important;gap:8px 12px!important}.pro-art{height:230px!important;margin:14px auto 0!important;width:100%!important;max-width:430px!important}.pro-photo.main{width:62%!important;height:82%!important;right:9%!important;top:5%!important}.pro-photo.side{width:36%!important;height:45%!important;left:1%!important;bottom:6%!important;border-width:5px!important}.pro-photo.detail{width:24%!important;height:28%!important;right:1%!important;bottom:1%!important;border-width:4px!important}.pro-glass-orb{width:58px!important;height:58px!important;left:8%!important;top:1%!important}.pro-stamp,.pro-caption,.pro-dashboard-float{display:none!important}.pro-section{padding:44px 0!important}.pro-heading{gap:12px!important;margin-bottom:22px!important}.pro-heading h2,.pro-story h2{font-size:clamp(32px,8.5vw,43px)!important;line-height:1.08!important}.pro-services,.pro-discipline-grid{grid-template-columns:1fr!important}.pro-service{min-height:0!important}.pro-discipline-card:last-child{grid-column:auto!important}.pro-discipline-card{min-height:0!important;border-radius:14px!important}.pro-discipline-card img{height:205px!important}.pro-story{grid-template-columns:1fr!important;gap:22px!important}.pro-story-art{min-height:250px!important;order:0!important}.pro-steps{grid-template-columns:1fr 1fr!important;gap:10px!important}.pro-step{padding:16px!important}.pro-cta{padding:25px 18px!important;grid-template-columns:1fr!important;gap:18px!important}.pro-enquiry-form{padding:14px!important}}
 @media(max-width:380px){.pro-art{height:205px!important}.pro-steps{grid-template-columns:1fr!important}.pro-copy h1{font-size:40px!important}}
 @media(prefers-reduced-motion:reduce){.pro-page *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-</style></head>
+<style id="dvnm-pro-final-mobile-cleanup">
+/* Final compact mobile pass: keep the professional showcase focused and prevent oversized empty artwork. */
+.pro-page{width:100%;max-width:100%;overflow-x:hidden}
+.pro-hero{min-height:0!important}
+.pro-hero-grid,.pro-copy,.pro-art{min-width:0;max-width:100%}
+.pro-art{overflow:hidden}
+.pro-photo img{display:block}
+@media(max-width:760px){
+ .pro-hero{padding:34px 0 22px!important}
+ .pro-hero-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:4px!important}
+ .pro-copy h1{font-size:clamp(39px,10vw,56px)!important;line-height:1.04!important;letter-spacing:-1.5px!important;margin:13px 0!important}
+ .pro-copy>p{font-size:14px!important;line-height:1.65!important;max-width:100%!important}
+ .pro-actions{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important;margin-top:18px!important}
+ .pro-actions .button{width:100%!important;min-width:0!important;white-space:normal!important}
+ .pro-art{height:220px!important;width:100%!important;max-width:420px!important;margin:12px auto 0!important}
+ .pro-glass-orb{width:54px!important;height:54px!important}
+ .pro-stamp,.pro-caption,.pro-dashboard-float,.pro-proof{display:none!important}
+ .pro-trust{padding:15px 0!important}
+ .pro-trust-inner{justify-content:flex-start!important;gap:10px 16px!important}
+ .pro-trust-inner span{font-size:9px!important}
+ .pro-section{padding:46px 0!important}
+ .pro-heading{display:block!important;margin-bottom:22px!important}
+ .pro-heading p{margin-top:12px!important}
+ .pro-services,.pro-discipline-grid{grid-template-columns:minmax(0,1fr)!important}
+ .pro-discipline-card:last-child{grid-column:auto!important}
+ .pro-feature-grid,.pro-story{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}
+ .pro-story-art{min-height:245px!important}
+ .pro-steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .pro-cta{display:grid!important;grid-template-columns:minmax(0,1fr)!important;padding:24px 17px!important;gap:18px!important}
+ .pro-enquiry-form{min-width:0!important;width:100%!important;padding:14px!important}
+ .pro-enquiry-form input,.pro-enquiry-form select,.pro-enquiry-form textarea{min-width:0!important;width:100%!important}
+}
+@media(max-width:380px){.pro-art{height:195px!important}.pro-steps{grid-template-columns:minmax(0,1fr)!important}.pro-copy h1{font-size:39px!important}}
+@media(prefers-reduced-motion:reduce){.pro-page *{animation:none!important;transition:none!important}}
+</style></style></head>
 <body class="pro-page">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><a class="brand" href="index.html" aria-label="Davonium Technologies home"><span class="brand-logo"></span><span class="brand-copy">Davonium<br><b>Technologies</b><small>USEFUL TECHNOLOGY, BUILT WITH CARE</small></span></a>
 <nav class="primary-nav" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="products.html">Products</a><a href="services.html">Services</a><a href="pricing.html">Pricing</a><a href="showcase.html" aria-current="page">Showcase</a><a href="docs/index.html">Docs</a><a href="knowledge.html">Knowledge</a><a href="contact.html">Contact</a><div class="nav-actions"><a class="button small" href="contact.html">Start an enquiry →</a></div></nav>
 <div class="header-controls"><button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch theme">☾</button><button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">☰</button></div></header>
 <main id="main">
-<section class="pro-hero"><div class="wrap pro-hero-grid"><div class="pro-copy"><span class="pro-kicker">DVNM PRO · PROFESSIONAL SERVICES</span><h1>Expertise deserves<br>a <em>better stage.</em></h1><p>A refined digital experience for professional firms, independent specialists and service-led teams. Make your expertise easier to understand, your services easier to explore and the next conversation easier to begin.</p><div class="pro-actions"><a class="button pro-primary" href="#services">Explore service pathways ↗</a><a class="button pro-outline" href="https://wa.me/2348022027903?text=Hello%20Davonium%2C%20I%20would%20like%20to%20discuss%20a%20DVNM%20Pro%20professional%20services%20project." target="_blank" rel="noopener noreferrer">Discuss a professional project</a></div><div class="pro-proof"><span><i></i>Clear expertise profiles</span><span><i></i>Thoughtful client journeys</span><span><i></i>Responsive by design</span></div></div>
+<section class="pro-hero"><div class="wrap pro-hero-grid"><div class="pro-copy"><span class="pro-kicker">DVNM PRO · PROFESSIONAL SERVICES</span><h1>Expertise deserves<br>a <em>better stage.</em></h1><p>A refined digital experience for professional firms, independent specialists and service-led teams. Make your expertise easier to understand, your services easier to explore and the next conversation easier to begin.</p><div class="pro-actions"><a class="button pro-primary" href="#services">Explore service pathways ↗</a><a class="button pro-outline" href="https://wa.me/2348022027903?text=Hello%20Davonium%2C%20I%20would%20like%20to%20discuss%20a%20DVNM%20Pro%20professional%20services%20project." target="_blank" rel="noopener noreferrer">Discuss a professional project</a></div></div>
 <div class="pro-art" aria-label="Editorial photography showing a contemporary professional studio"><div class="pro-glass-orb" aria-hidden="true"></div><div class="pro-photo main"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=82" width="700" height="900" fetchpriority="high" alt="Light-filled contemporary professional studio"></div><div class="pro-photo side"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=700&q=78" width="420" height="550" loading="lazy" alt="Modern collaborative office interior"></div><div class="pro-photo detail"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=550&q=78" width="330" height="420" loading="lazy" alt="Professional reviewing project documents"></div></div></div></section>
 <div class="pro-trust"><div class="wrap pro-trust-inner"><span>Professional services</span><span>Consulting & advisory</span><span>Creative practices</span><span>Specialist firms</span><span>Independent experts</span></div></div>
 <section class="pro-section" id="services"><div class="wrap"><div class="pro-heading"><div><span class="pro-kicker">SERVICE PATHWAYS</span><h2>Show what you do.<br>Make the next step clear.</h2></div><p>A professional website should explain the value of a service, help people find the right expertise and make it simple to start a well-informed conversation.</p></div><div class="pro-services">
