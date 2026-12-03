@@ -13,7 +13,7 @@
       document.body.append(splash);
       const dismiss = () => { splash.classList.add("is-leaving"); setTimeout(() => splash.remove(), 650); try { sessionStorage.setItem("dvnm-splash-seen", "1"); } catch {} };
       splash.querySelector("button").addEventListener("click", dismiss);
-      setTimeout(dismiss, 6500);
+      setTimeout(dismiss, 7000);
     }
   }
   if ("serviceWorker" in navigator) {
