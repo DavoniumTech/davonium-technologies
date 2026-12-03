@@ -1,24 +1,7 @@
-/* Davonium identity — the D mark is always standalone and transparent. */
+/* Davonium identity — original glowing D artwork, with no surrounding tile. */
 :root{--davonium-logo:url("/assets/icons/davonium-d.svg")}
-.brand-logo{
-  display:inline-block!important;width:46px;height:46px;flex:0 0 46px;
-  border:0!important;border-radius:0!important;background-color:transparent!important;
-  background-image:var(--davonium-logo);background-repeat:no-repeat;
-  background-size:contain;background-position:center;box-shadow:none!important;
-  filter:none!important;overflow:visible!important;
-}
+.brand-logo{display:inline-block;width:46px;height:46px;flex:0 0 46px;border:0!important;border-radius:0!important;background-color:transparent!important;background-image:var(--davonium-logo);background-repeat:no-repeat;background-size:contain;background-position:center;box-shadow:none!important;filter:drop-shadow(0 4px 8px rgba(23,100,232,.16))!important;overflow:visible!important}
 .brand-logo.small{width:36px;height:36px;flex-basis:36px}
-.hero-core{
-  width:220px;height:220px;display:grid;place-items:center;
-  border:0!important;border-radius:0!important;background:transparent!important;
-  box-shadow:none!important;backdrop-filter:none!important;
-}
-.hero-core .brand-logo{
-  width:178px;height:178px;flex-basis:178px;border:0!important;
-  border-radius:0!important;background-color:transparent!important;
-  box-shadow:none!important;filter:drop-shadow(0 10px 22px rgba(30,104,190,.18))!important;
-}
-@media(max-width:760px){
-  .hero-core{width:160px;height:160px}
-  .hero-core .brand-logo{width:138px;height:138px;flex-basis:138px}
-}
+.hero-core{width:220px;height:220px;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;display:grid;place-items:center}
+.hero-core .brand-logo{width:178px;height:178px;flex-basis:178px;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:drop-shadow(0 16px 24px rgba(30,104,190,.2))!important}
+@media(max-width:760px){.hero-core{width:160px;height:160px}.hero-core .brand-logo{width:138px;height:138px;flex-basis:138px}}
