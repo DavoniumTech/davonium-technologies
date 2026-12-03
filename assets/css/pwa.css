@@ -128,3 +128,13 @@ html.pwa-launching body{background:#020712}html.pwa-launching body>*:not(.pwa-sp
 }
 .pwa-splash-content .pwa-splash-logo{outline:0!important}
 @media(max-width:520px){.pwa-splash-logo{width:88px!important;height:88px!important;flex-basis:88px}}
+
+
+/* Standalone D only — no tile, border, rounded square or dark logo plate. */
+.pwa-splash-logo{
+  width:92px;height:92px;margin:0 auto 17px;border:0!important;border-radius:0!important;
+  background-color:transparent!important;background-image:var(--davonium-logo)!important;
+  background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important;
+  box-shadow:none!important;filter:drop-shadow(0 10px 20px #168bff55);
+}
+@media(max-width:520px){.pwa-splash-logo{width:78px;height:78px}}
