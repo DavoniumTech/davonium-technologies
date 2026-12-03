@@ -85,3 +85,8 @@
 .cookie-dialog-actions .cookie-accept{background:var(--blue);border-color:var(--blue);color:#fff}
 .cookie-footnote{margin:17px 0 0;color:var(--muted);font-size:10px;line-height:1.6}
 @media(max-width:560px){.cookie-dialog{padding:22px 17px;border-radius:18px}.cookie-option{align-items:flex-start;padding:13px}.cookie-dialog-actions{display:grid;grid-template-columns:1fr}.cookie-dialog-actions button{width:100%}}
+
+.contact-social{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.contact-social .footer-social>b{display:block;margin-bottom:12px;color:var(--ink);font-size:12px}
+.contact-social .social-links a{border-color:var(--line);color:var(--blue);background:var(--soft)}
+.contact-social .social-links a:hover{background:var(--blue);color:white;border-color:var(--blue)}
