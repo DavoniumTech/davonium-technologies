@@ -1,6 +1,6 @@
 (() => {
   const cfg = window.DAVONIUM_BACKEND;
-  if (!cfg) return;
+
   const el = (tag, cls, text) => { const n=document.createElement(tag); if(cls)n.className=cls; if(text!==undefined)n.textContent=text; return n; };
   const launch=el("button","support-launch");
   launch.type="button"; launch.setAttribute("aria-haspopup","dialog"); launch.setAttribute("aria-controls","dvnm-chat");
@@ -34,8 +34,14 @@
     if(/start|project|enquir|hire|work with/.test(q))return "To start a project, describe the problem, intended users, desired outcome and the features that matter first. You do not need a complete technical specification. Start here: https://www.davoniumtech.com/contact.html.";
     if(/hospitality|restaurant|industry|showcase|real estate|retail/.test(q))return "Davonium is developing five industry showcase directions: Real Estate, Education, Hospitality, Retail & Commerce, and Professional Services. Hospitality is the featured experience at present. Explore: https://www.davoniumtech.com/showcase.html.";
     if(/documentation|docs|guide|knowledge/.test(q))return "The Davonium documentation covers the company, project preparation, services and scope, product status, security and privacy, website quality, support and installation. Browse: https://www.davoniumtech.com/docs/.";
-    if(/contact|email|phone|whatsapp|call|human|person|support/.test(q))return "You can reach the Davonium team through any of the direct contact options shown below. For project enquiries, include a short description of the outcome you need.";
-    return "I can answer common Davonium questions about the company, products, services, pricing, projects, industry showcases and documentation using this built-in offline guide. I do not have a verified offline answer to that particular question, so please use one of the direct support contacts below.";
+    if(/mission|purpose|values|approach/.test(q))return "Davonium's approach is to turn ideas into useful digital experiences through clear scope, thoughtful design, responsible engineering and practical delivery. We focus on useful technology built with care.";
+    if(/where.*based|location|country|international|global|africa/.test(q))return "Davonium Technologies has a Nigerian operating context and a global outlook. The website describes its products and services for people and organisations worldwide. For a specific engagement, contact the team to discuss your location and requirements.";
+    if(/offline|daily limit|usage limit|ai limit|bot limit/.test(q))return "When the live AI service is unavailable or its usage allowance is reached, DVNM Bot can still answer common company questions from its built-in offline guide. Questions outside that guide need the live service or a direct team response.";
+    if(/general assistant|general purpose|chatgpt|what can you do/.test(q))return "DVNM Bot is designed for assistance with Davonium Technologies only. It helps visitors understand the company, products, services, pricing, project enquiries, industry showcases and documentation. It is not a general-purpose chatbot.";
+    if(/privacy|data|store|save.*chat|conversation|messages/.test(q))return "The DVNM Bot website chat is designed as a support channel and does not save the visitor conversation transcript in the website interface. Do not send passwords, one-time codes, payment credentials or sensitive identity information in chat.";
+    if(/payment|pay|bank|transfer|deposit|invoice/.test(q))return "Payment arrangements are confirmed in the written project quotation or invoice. Do not send card details, passwords or one-time codes through the website chat. Ask the Davonium team for approved payment instructions for your project.";
+    if(/contact|email|phone|whatsapp|call|human|person|support/.test(q))return "You can reach the Davonium team through any of the three direct contact options shown below. For project enquiries, include a short description of the outcome you need.";
+    return "I can answer common Davonium questions about the company, mission, products, services, pricing, project process, locations served, privacy, payments, industry showcases and documentation using this built-in offline guide. I do not have a verified offline answer to that particular question, so please use one of the direct support contacts below.";
   };
   const welcome=()=>bubble("bot","Hello! I’m DVNM Bot, the Davonium Technologies company support assistant. I can answer common questions about our company, products, services, pricing, project enquiries, industry showcases and documentation. What would you like to know?");
   const reset=()=>{history=[];messages.replaceChildren();suggestions.hidden=false;welcome();};
@@ -53,8 +59,9 @@
     suggestions.hidden=true;const priorHistory=history.slice(-8);bubble("user",question);history.push({role:"user",content:question});input.value="";input.style.height="auto";setBusy(true);const wait=thinking();
     try{
       controller=new AbortController();
+      if(!cfg?.functionsBaseUrl||!cfg?.publishableKey)throw new Error("Live support is not configured.");
       const response=await fetch(cfg.functionsBaseUrl+"/dvnm-bot",{method:"POST",signal:controller.signal,headers:{"Content-Type":"application/json","apikey":cfg.publishableKey,"Authorization":"Bearer "+cfg.publishableKey},body:JSON.stringify({message:question,history:priorHistory})});
-      const data=await response.json();wait.remove();if(!response.ok||data.daily_limit===true||data.code==="DAILY_LIMIT")throw new Error(data.error||"Live AI usage limit reached.");
+      const data=await response.json();wait.remove();const limitHit=data.daily_limit===true||data.code==="DAILY_LIMIT"||/daily.{0,20}limit|usage.{0,20}limit/i.test(String(data.error||data.answer||""));if(!response.ok||limitHit)throw new Error(data.error||"Live AI usage limit reached.");
       const answer=data.answer||localAnswer(question);bubble("bot",answer);history.push({role:"assistant",content:answer});
     }catch(error){wait.remove();if(error.name!=="AbortError"){const message=localAnswer(question);bubble("bot",message);history.push({role:"assistant",content:message});}}
     finally{controller=null;setBusy(false);if(overlay.classList.contains("open"))input.focus();}
