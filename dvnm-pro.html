@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f9fd"><meta name="robots" content="noindex,follow">
-<meta name="description" content="DVNM Pro by Davonium Technologies — a premium professional-services showcase for clear expertise, thoughtful client journeys and structured enquiries.">
+<meta name="description" content="DVNM Pro by Davonium Technologies — a responsive professional-services industry showcase for expertise, client journeys and structured enquiries.">
 <link rel="canonical" href="https://www.davoniumtech.com/dvnm-pro.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Davonium Technologies"><meta property="og:title" content="DVNM Pro — Professional services, thoughtfully presented"><meta property="og:description" content="A refined professional-services experience by Davonium Technologies.">
 <title>DVNM Pro — Professional Services | Davonium Technologies</title>
@@ -92,3 +92,42 @@
 <script id="pro-enquiry-handler">
 (()=>{const form=document.getElementById("pro-enquiry-form");if(!form)return;form.addEventListener("submit",e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form);const msg=["Hello Davonium Technologies, I would like to discuss a DVNM Pro professional-services project.","Name: "+d.get("name"),"Area: "+d.get("interest"),"Goal: "+d.get("message")].join("\n");const status=document.getElementById("pro-form-status");if(status)status.textContent="WhatsApp is opening with your prepared enquiry. Review it and send when ready.";window.open("https://wa.me/2348022027903?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");});})();
 </script></body></html>
+<style id="dvnm-pro-mobile-refinement">
+/* Compact, intentional mobile composition: no oversized empty art canvas or sideways overflow. */
+.pro-page,.pro-page main,.pro-hero,.pro-section{max-width:100%;overflow-x:clip}
+.pro-art{min-width:0;max-width:100%;overflow:hidden}
+.pro-copy h1{overflow-wrap:normal}
+@media(max-width:650px){
+ .pro-hero{padding:38px 0 30px!important}
+ .pro-hero-grid{gap:0!important}
+ .pro-copy h1{font-size:clamp(42px,11.5vw,60px)!important;letter-spacing:-1.7px!important;margin:15px 0!important;line-height:1.02!important}
+ .pro-copy>p{font-size:13px!important;line-height:1.7!important}
+ .pro-actions{display:grid!important;grid-template-columns:1fr!important;gap:9px!important;margin-top:20px!important}
+ .pro-actions .button{width:100%!important;min-height:46px!important}
+ .pro-proof{gap:9px 14px!important;margin-top:18px!important;font-size:9px!important}
+ .pro-art{height:255px!important;margin:18px auto 0!important;width:100%!important;max-width:420px!important;overflow:hidden!important}
+ .pro-photo.main{width:58%!important;height:82%!important;right:11%!important;top:6%!important}
+ .pro-photo.side{width:35%!important;height:44%!important;left:2%!important;bottom:7%!important;border-width:5px!important}
+ .pro-photo.detail{width:24%!important;height:28%!important;right:2%!important;bottom:2%!important;border-width:4px!important}
+ .pro-glass-orb{width:58px!important;height:58px!important;left:8%!important;top:1%!important}
+ .pro-stamp{width:66px!important;height:66px!important;right:0!important;top:0!important;font-size:8px!important}
+ .pro-caption{left:3%!important;top:25%!important;padding:8px 10px!important;font-size:9px!important;max-width:145px!important}
+ .pro-caption small{font-size:7px!important}
+ .pro-section{padding:52px 0!important}
+ .pro-heading{margin-bottom:24px!important}
+ .pro-heading h2,.pro-story h2{font-size:clamp(34px,9vw,45px)!important}
+ .pro-services{grid-template-columns:1fr!important;gap:10px!important}
+ .pro-service{min-height:0!important;padding:21px!important}
+ .pro-service h3{margin:18px 0 8px!important}
+ .pro-feature-grid,.pro-story{grid-template-columns:1fr!important;gap:24px!important}
+ .pro-story-art{min-height:265px!important;order:2}
+ .pro-steps{grid-template-columns:1fr 1fr!important;gap:9px!important}
+ .pro-step{min-height:0!important;padding:16px 13px!important}
+ .pro-cta{padding:25px 19px!important;display:block!important}
+ .pro-cta .button{width:100%!important;white-space:normal!important}
+ .pro-enquiry-form{min-width:0!important;padding:14px!important}
+ .pro-enquiry-form input,.pro-enquiry-form select,.pro-enquiry-form textarea{max-width:100%!important}
+}
+@media(max-width:380px){.pro-steps{grid-template-columns:1fr!important}.pro-art{height:225px!important}.pro-caption{display:none!important}}
+@media(prefers-reduced-motion:reduce){.pro-glass-orb,.pro-hero:before{animation:none!important}.pro-service{transition:none!important}}
+</style>
