@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f7f9fd">
+<title>Davonium Staff Workspace</title>
+<link rel="stylesheet" href="../assets/css/brand.css"><link rel="stylesheet" href="../assets/css/admin.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="../assets/js/backend-config.js"></script><script src="admin.js" defer></script>
+</head>
+<body>
+<div id="login-screen" class="login-screen">
+  <div class="login-aside"><a class="brand" href="../index.html"><span class="brand-logo"></span><span>Davonium<br><b>Technologies</b></span></a><div><span class="eyebrow">PRIVATE OPERATIONS</span><h1>Keep the work<br>moving forward.</h1><p>A secure workspace for authorised Davonium staff to manage enquiries, customers, projects, company knowledge and visitor support settings.</p></div><small>Useful Technology, Built with Care.</small></div>
+  <form id="login-form" class="login-card"><span class="eyebrow">STAFF SIGN IN</span><h2>Welcome back.</h2><p>Use your authorised Davonium staff account.</p><label for="login-email">Work email</label><input id="login-email" type="email" autocomplete="username" required placeholder="you@davoniumtech.com"><label for="login-password">Password</label><input id="login-password" type="password" autocomplete="current-password" required placeholder="Your password"><button class="primary-btn" type="submit">Sign in securely →</button><p id="login-status" class="status-line" role="status"></p><p class="login-foot">Access is limited to active staff accounts registered by the workspace owner.</p></form>
+</div>
+<div id="workspace" class="workspace" hidden>
+<header class="topbar"><a class="brand" href="../index.html"><span class="brand-logo small"></span><span>Davonium<br><b>Technologies</b></span></a><div class="topbar-right"><span id="role-label" class="role-label">Staff</span><button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch theme">◐</button><button id="signout" class="outline-btn" type="button">Sign out</button></div></header>
+<div class="app-layout">
+<aside class="sidebar"><div class="side-label">WORKSPACE</div><nav id="workspace-nav">
+<button data-view="overview" class="active">◫ <span>Overview</span></button>
+<button data-view="leads" data-roles="owner,administrator,sales">◎ <span>Enquiries</span></button>
+<button data-view="customers" data-roles="owner,administrator,operations">♙ <span>Customers</span></button>
+<button data-view="projects" data-roles="owner,administrator,operations">▦ <span>Projects</span></button>
+<button data-view="notifications">◉ <span>Notifications</span></button>
+<div class="side-label">COMPANY CONTROL</div>
+<button data-view="knowledge" data-roles="owner,administrator">✧ <span>Bot knowledge</span></button>
+<button data-view="pricing" data-roles="owner,administrator">₦ <span>Pricing approvals</span></button>
+<button data-view="bot" data-roles="owner,administrator">◌ <span>DVNM Bot settings</span></button>
+<button data-view="team" data-roles="owner">♧ <span>Staff access</span></button>
+</nav><div class="sidebar-foot"><span class="online-dot"></span> Private staff workspace<br><small>Visitor chat history is not stored.</small></div></aside>
+<main class="main-area">
+<div class="page-top"><div><span class="eyebrow">DAVONIUM OPERATIONS</span><h1 id="view-title">Overview</h1><p id="view-subtitle">A clear view of enquiries and active work.</p></div><button id="refresh-view" class="outline-btn" type="button">↻ Refresh</button></div>
+<div id="workspace-status" class="workspace-status" role="status"></div>
+<section id="view-overview" class="view-panel"></section>
+<section id="view-leads" class="view-panel" hidden></section>
+<section id="view-customers" class="view-panel" hidden></section>
+<section id="view-projects" class="view-panel" hidden></section>
+<section id="view-notifications" class="view-panel" hidden></section>
+<section id="view-knowledge" class="view-panel" hidden></section>
+<section id="view-pricing" class="view-panel" hidden></section>
+<section id="view-bot" class="view-panel" hidden></section>
+<section id="view-team" class="view-panel" hidden></section>
+</main></div></div>
+</body></html>
