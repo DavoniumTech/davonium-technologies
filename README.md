@@ -9,10 +9,17 @@ This repository contains the Davonium Technologies corporate website, public vis
 - Company overview and product information
 - Services and scope boundaries
 - Pricing enquiry information
-- Five illustrative industry showcases: real estate, education, hospitality and restaurants, retail, and professional services
+- One selected illustrative hospitality showcase: Juniper Table
 - Global Knowledge Centre landing page
 - Contact and project-enquiry form
 - DVNM Bot visitor support widget
+
+## Public commercial products
+- Marvel Chat — initial build available; active improvement continues.
+- Ready2Go Learning — in development.
+- DVNM TradeFlow — in development.
+- LecturNex — lecturer-focused platform undergoing ongoing improvement.
+DVNM Bot is the corporate website's visitor-support assistant, not a commercial product. DVNM Forge and DVNM Boards are not listed as commercial products. Davonium Nexus remains a private internal system.
 
 ## DVNM Bot privacy and behaviour
 DVNM Bot is a company-support assistant, not a general-purpose chatbot.
@@ -20,12 +27,14 @@ DVNM Bot is a company-support assistant, not a general-purpose chatbot.
 - It uses OpenRouter through a Supabase Edge Function; provider credentials remain server-side.
 - Common questions can be answered without calling the AI provider.
 - A short-lived in-memory cache reduces repeated provider calls within a running Edge Function instance.
-- Visitor messages and conversation transcripts are not written to a database. Closing the widget clears the visible conversation.
+- Recent conversation context is kept only in browser memory and sent with follow-up questions; it is not written to a database. Closing the widget clears the visible conversation.
 - Aggregate provider usage and hashed visitor rate-limit counters are retained to protect the free provider allowance.
 - Unverified prices and unsupported product claims are not presented as facts.
 - Complex or unsupported enquiries are directed to support@davoniumtech.com.
 
 The in-memory cache is local to each Edge Function instance; it is not a shared Redis cache.
+
+The visitor limit is 10 requests per visitor per day with a 10-second cooldown. The provider budget remains capped at 35 AI calls per day and 15 per minute to preserve headroom under OpenRouter's free-tier limits. The current free-model fallback chain starts with NVIDIA Nemotron 3 Ultra, then ERNIE 5.5 Flash Preview, then OpenRouter's free router. Availability and quality can vary by provider.
 
 ## Private staff workspace
 Open /admin/ after deployment. Access requires an active Supabase Auth account registered in admin_users.
@@ -54,5 +63,6 @@ Only the Supabase publishable key is included in browser configuration. Service-
 - Light mode is the default; visitors can select dark mode.
 - The visitor support widget keeps its transcript in page memory only.
 - Do not publish numeric pricing until the owner has approved and published the pricing records in the staff workspace.
-- Showcase content is illustrative and must not be represented as real customers, inventory, menus or bookings.
+- The Juniper Table hospitality showcase is illustrative and must not be represented as a real restaurant, customer, menu, inventory or live booking service.
+- The public PWA caches the public website shell and visited pages for offline reading; live chat, enquiry submission, the admin workspace and external product websites require a connection.
 - Davonium Nexus is a private internal system and is not part of the public SaaS product catalogue.
