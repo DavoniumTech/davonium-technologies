@@ -86,3 +86,14 @@ body.chat-open{overflow:hidden}.support-launch{position:fixed;right:22px;bottom:
 .support-launch-group .support-launch{position:relative;right:auto;bottom:auto;z-index:auto;flex:0 1 auto;white-space:nowrap}
 .support-launch-group .support-whatsapp-float{position:relative;right:auto;bottom:auto;z-index:auto;flex:0 0 54px;width:54px;height:54px}
 @media(max-width:600px){.support-launch-group{right:12px;bottom:14px;gap:8px}.support-launch-group .support-launch{min-height:50px;padding:6px 13px 6px 7px;font-size:12px;gap:8px}.support-launch-group .support-launch-mark{width:32px;height:32px;flex-basis:32px}.support-launch-group .support-whatsapp-float{width:50px;height:50px;flex-basis:50px}}
+
+/* WhatsApp is paired beside the DVNM Bot launcher inside one dock. */
+.support-launch{right:auto!important;bottom:auto!important}.support-whatsapp-float{right:auto!important;bottom:auto!important}
+.support-dock{position:fixed;right:20px;bottom:22px;z-index:81;display:flex;align-items:center;gap:10px;padding:5px;border:1px solid #ffffff9e;border-radius:999px;background:#f7faffba;box-shadow:0 12px 36px #1026482e;backdrop-filter:blur(16px);isolation:isolate}
+.support-dock .support-launch{position:static;right:auto;bottom:auto;min-height:50px;border:0}
+.support-dock .support-whatsapp-float{position:static;right:auto;bottom:auto;width:48px;height:48px;flex:0 0 48px;border:2px solid #fff;box-shadow:0 4px 14px #102c2618}
+.support-dock .support-whatsapp-float svg{width:28px;height:28px}
+.support-dock .support-launch[hidden]{display:none}
+.support-dock .support-whatsapp-float:hover{transform:translateY(-2px) scale(1.03)}
+@media(max-width:600px){.support-dock{right:10px;bottom:max(12px,env(safe-area-inset-bottom));gap:7px;padding:4px}.support-dock .support-launch{min-height:46px;padding:6px 12px 6px 7px;gap:8px;font-size:11px}.support-dock .support-launch-mark{width:31px;height:31px;flex-basis:31px}.support-dock .support-whatsapp-float{width:44px;height:44px;flex-basis:44px}.support-dock .support-whatsapp-float svg{width:25px;height:25px}}
+@media(max-width:380px){.support-dock{right:7px;gap:5px}.support-dock .support-launch{font-size:10px;padding-right:9px}.support-dock .support-launch-arrow{display:none}.support-dock .support-whatsapp-float{width:42px;height:42px;flex-basis:42px}}
