@@ -1,4 +1,4 @@
-const CACHE_NAME = "davonium-shell-v16";
+const CACHE_NAME = "davonium-shell-v17";
 const SHELL = [
   "./",
   "./index.html",
