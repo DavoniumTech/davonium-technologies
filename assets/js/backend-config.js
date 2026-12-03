@@ -1,0 +1,1 @@
+window.DAVONIUM_BACKEND=Object.freeze({url:"https://jaswikaaecfgqrxooubv.supabase.co",publishableKey:"sb_publishable_t3Mp1HvzktR_U46fTGft5A_tnw8rD3F",functionsBaseUrl:"https://jaswikaaecfgqrxooubv.supabase.co/functions/v1"});
