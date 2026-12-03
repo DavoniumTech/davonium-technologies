@@ -213,3 +213,64 @@ body>.site-header{position:fixed!important;z-index:120!important}
 .footer-contact-lines a{font-size:10px;line-height:1.5;color:#c7d8e9;font-weight:700}
 .footer-contact-lines a:hover{color:#fff;text-decoration:underline}
 :root[data-theme=dark] .footer-contact-lines a{color:#c4d9ef}
+
+
+/* Readability and clear hierarchy refinement */
+body{font-size:16px;line-height:1.65}
+.hero .lead,.page-hero p,.section-heading p,.detail-card p,.card p,.faq-list details p,.check-list li,.pricing-category>p{font-size:clamp(15px,1.1vw,17px);line-height:1.8}
+.card h3,.detail-card h3{font-size:clamp(20px,1.5vw,23px);line-height:1.25}
+.section-heading h2,.section-title{font-size:clamp(34px,4.2vw,54px)}
+.eyebrow{font-size:11px;letter-spacing:1.45px}
+.product-guidance{margin-top:12px!important;padding-top:12px;border-top:1px solid var(--line);font-size:14px!important}
+.product-guidance b{color:var(--ink)}
+.product-guide{margin-top:18px;padding:16px;border-radius:13px;background:var(--soft)}
+.product-guide>b{display:block;margin-top:8px;font-size:13px;color:var(--ink)}
+.product-guide p{margin:4px 0 10px;font-size:14px;line-height:1.7}
+.product-start-guide{margin-top:28px;padding:clamp(24px,4vw,40px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,var(--soft),var(--surface))}
+.product-start-guide h2{font:800 clamp(27px,3vw,38px)/1.15 Manrope;margin:12px 0}
+.product-start-guide p{max-width:760px;color:var(--muted);font-size:16px;line-height:1.8}
+.quick-contact{padding:28px 0 10px}
+.quick-contact-inner{display:flex;align-items:center;justify-content:space-between;gap:26px;padding:25px 30px;border:1px solid var(--line);border-radius:20px;background:var(--soft)}
+.quick-contact h2{font:800 clamp(23px,3vw,32px)/1.2 Manrope;margin:8px 0}
+.quick-contact p{margin:0;color:var(--muted);font-size:15px;line-height:1.7}
+.quick-contact-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.whatsapp-button{background:#128c55;border-color:#128c55;box-shadow:none}
+.whatsapp-button:hover{background:#0d7546;border-color:#0d7546;box-shadow:0 10px 24px #128c552c}
+.referral-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.referral-status,.referral-steps,.referral-card{padding:clamp(22px,3vw,32px);border:1px solid var(--line);border-radius:20px;background:var(--surface)}
+.referral-status{background:var(--soft)}
+.referral-status h2,.referral-steps h2,.referral-card h2,.referral-cta h2{font:800 clamp(24px,3vw,34px)/1.2 Manrope;margin:12px 0}
+.referral-status p,.referral-steps li span,.referral-card li,.referral-cta p{color:var(--muted);font-size:15px;line-height:1.8}
+.referral-status strong{display:block;margin-top:14px;color:var(--ink);font-size:14px;line-height:1.7}
+.referral-steps ol,.referral-card ul{padding-left:22px;margin:16px 0 0}
+.referral-steps li{padding:0 0 13px 5px}
+.referral-steps li b{display:block;color:var(--ink);font-size:16px}
+.referral-steps li span{display:block}
+.referral-cta{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:30px;border-radius:20px;background:linear-gradient(120deg,#09264d,#0b5483);color:#fff}
+.referral-cta p{max-width:660px;color:#d2e2f1;margin:0}
+.referral-cta .eyebrow{color:#8ee7ed}
+:root[data-theme=dark] .quick-contact-inner,:root[data-theme=dark] .product-start-guide{background:linear-gradient(120deg,#142d4b,#0d1b31)}
+:root[data-theme=dark] .referral-status{background:#142946}
+@media(max-width:760px){.quick-contact-inner,.referral-cta{display:block}.quick-contact-actions{justify-content:flex-start;margin-top:16px}.quick-contact-actions .button{width:100%}.referral-layout{grid-template-columns:1fr}.referral-cta .button{margin-top:18px;width:100%}}
+
+/* Pricing cards: readable on phones and desktop without horizontal table scrolling. */
+.pricing-table-wrap{overflow:visible;border:0;background:transparent}
+.pricing-table{width:100%;min-width:0;border-collapse:separate;border-spacing:0 12px}
+.pricing-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.pricing-table tbody{display:block}
+.pricing-table tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 18px;margin:0 0 12px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 6px 20px rgba(20,45,80,.045)}
+.pricing-table td{display:block;min-width:0!important;padding:0;border:0;font-size:15px;line-height:1.65;white-space:normal!important}
+.pricing-table td:first-child{grid-column:1/-1;padding-bottom:5px;font-size:17px}
+.pricing-table td:first-child b{font-weight:800}
+.pricing-table td:nth-child(2){grid-column:1/-1;padding-bottom:12px;color:var(--muted)}
+.pricing-table td:nth-child(2):before{content:"Included scope · ";font-weight:800;color:var(--ink)}
+.pricing-table td:nth-child(3),.pricing-table td:nth-child(4){grid-row:3;align-self:center;font-weight:900;color:var(--blue)}
+.pricing-table td:nth-child(3):before,.pricing-table td:nth-child(4):before{content:"Starting price  ";display:block;margin-bottom:2px;font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.7px}
+:root[data-price-currency=ngn] .pricing-table td:nth-child(4),:root[data-price-currency=usd] .pricing-table td:nth-child(3){display:none}
+.pricing-table td[colspan="2"]{grid-column:1/-1;grid-row:3;color:var(--blue);font-weight:800}
+.pricing-table td[colspan="2"]:before{content:"Quotation approach · ";color:var(--muted);font-weight:700}
+.pricing-table tr:last-child td{border:0}
+.pricing-category{margin:36px 0 48px}
+.pricing-category h2{font-size:clamp(25px,3vw,36px)}
+.pricing-terms p{font-size:14px;line-height:1.8}
+@media(max-width:560px){.pricing-table tr{padding:16px;gap:0 10px}.pricing-table td{font-size:14px}.pricing-table td:first-child{font-size:16px}.pricing-toolbar{padding:18px}.currency-switch{width:100%}.currency-choice{flex:1}}
