@@ -66,3 +66,6 @@ Only the Supabase publishable key is included in browser configuration. Service-
 - The Juniper Table hospitality showcase is illustrative and must not be represented as a real restaurant, customer, menu, inventory or live booking service.
 - The public PWA caches the public website shell and visited pages for offline reading; live chat, enquiry submission, the admin workspace and external product websites require a connection.
 - Davonium Nexus is a private internal system and is not part of the public SaaS product catalogue.
+
+## Advertising verification file
+- Keep the root-level `app-ads.txt` file in place. It contains the existing authorized-seller declaration used for mobile-app advertising verification. Do not delete it, rename it, or change its publisher line without the account owner's exact replacement text.
