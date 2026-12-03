@@ -23,7 +23,7 @@
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav?.classList.contains("open")){setMenu(false);toggle?.focus();}});
 
   // Make linked service, product and industry cards behave like their primary action.
-  const actionableCards=$(".card,.industry-card,.detail-card,[class*=\"-card\"],.pro-service,.pro-discipline-card");
+  const actionableCards=[...document.querySelectorAll(".card,.industry-card,.detail-card,[class*=\"-card\"],.pro-service,.pro-discipline-card")];
   const primaryCardLink=card=>[...card.querySelectorAll("a[href]")].find(link=>{
     const href=link.getAttribute("href");
     return href&&href!=="#"&&!href.startsWith("javascript:");
