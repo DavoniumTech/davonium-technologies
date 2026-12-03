@@ -3,28 +3,56 @@
 **Digital Products, Engineered for Impact.**  
 **Useful Technology, Built with Care.**
 
-This repository contains the new Davonium Technologies corporate website and digital product ecosystem.
+This repository contains the Davonium Technologies corporate website, public visitor-support interface and private staff workspace.
 
-## Project direction
+## Public website
+- Company overview and product information
+- Services and scope boundaries
+- Pricing enquiry information
+- Five illustrative industry showcases: real estate, education, hospitality and restaurants, retail, and professional services
+- Global Knowledge Centre landing page
+- Contact and project-enquiry form
+- DVNM Bot visitor support widget
 
-A ground-up rebuild using the existing Davonium brand identity and useful source material from the previous project archive, with a new design system and information architecture.
+## DVNM Bot privacy and behaviour
+DVNM Bot is a company-support assistant, not a general-purpose chatbot.
+- It answers questions about Davonium Technologies, its public products, services, approved pricing and company information.
+- It uses OpenRouter through a Supabase Edge Function; provider credentials remain server-side.
+- Common questions can be answered without calling the AI provider.
+- A short-lived in-memory cache reduces repeated provider calls within a running Edge Function instance.
+- Visitor messages and conversation transcripts are not written to a database. Closing the widget clears the visible conversation.
+- Aggregate provider usage and hashed visitor rate-limit counters are retained to protect the free provider allowance.
+- Unverified prices and unsupported product claims are not presented as facts.
+- Complex or unsupported enquiries are directed to support@davoniumtech.com.
 
-### Experience areas
-- Corporate website and company information
-- Products: DVNM Forge, DVNM Boards, DVNM Bot, and Demo Studio
-- Solutions and professional services
-- Product and tools marketplace
-- Pricing and documentation
-- Knowledge Centre and support
-- Cookie preferences and privacy controls
-- Responsive navigation and accessible light/dark themes
+The in-memory cache is local to each Edge Function instance; it is not a shared Redis cache.
 
-## Design principles
-- Light theme by default; dark theme is an explicit user choice
-- Mobile-first, accessible, fast, and responsive
-- Clear product discovery and real working navigation
-- No fabricated testimonials, client logos, metrics, or product capabilities
-- Interfaces must be tested before being described as operational
+## Private staff workspace
+Open /admin/ after deployment. Access requires an active Supabase Auth account registered in admin_users.
 
-## Status
-Initial repository foundation. Feature implementation and validation will be tracked through GitHub commits and pull requests.
+Workspace capabilities:
+- Enquiry pipeline, contact details, notes and activity history
+- Customer and project records
+- Project milestones and notifications
+- DVNM Bot company knowledge management and retrieval preview
+- Pricing review and publication approval
+- Bot usage, limits and OpenRouter connection test
+- Existing staff role and access management
+
+The workspace calls the authenticated dvnm-admin Edge Function. Visitor chat history is not available in the admin workspace because it is not persisted.
+
+## Backend services
+Supabase project: Davonium Corporate Staging.
+- submit-enquiry — validates and records explicit website project enquiries.
+- dvnm-bot — public, restricted company-support assistant.
+- dvnm-admin — authenticated staff workspace API.
+
+Only the Supabase publishable key is included in browser configuration. Service-role and OpenRouter keys must remain in Supabase Secrets.
+
+## Development and deployment notes
+- GitHub Pages project assets use relative paths.
+- Light mode is the default; visitors can select dark mode.
+- The visitor support widget keeps its transcript in page memory only.
+- Do not publish numeric pricing until the owner has approved and published the pricing records in the staff workspace.
+- Showcase content is illustrative and must not be represented as real customers, inventory, menus or bookings.
+- Davonium Nexus is a private internal system and is not part of the public SaaS product catalogue.
