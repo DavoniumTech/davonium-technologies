@@ -39,3 +39,80 @@ html.pwa-launching body{background:#020712}html.pwa-launching body>*:not(.pwa-sp
 @keyframes splashTechFloat{0%,100%{transform:translateY(7px) rotate(-3deg) scale(.96)}50%{transform:translateY(-9px) rotate(2deg) scale(1.02)}}
 @media(max-width:520px){.pwa-splash-tech{width:112vw;opacity:.3}.pwa-splash-content{padding:22px}.pwa-splash-purpose{font-size:8px;letter-spacing:1.3px}}
 @media(prefers-reduced-motion:reduce){.pwa-splash-tech{animation:none}}
+
+
+/* PWA v18 — quieter, clearer launch and install surfaces. */
+.pwa-splash{
+  background:
+    radial-gradient(ellipse at 50% 43%,#164b7c 0,#0d2b50 34%,#071a34 68%,#030b18 100%);
+}
+.pwa-splash:before{
+  content:"";position:absolute;width:min(68vw,430px);aspect-ratio:1;border-radius:36%;
+  background:radial-gradient(circle at 28% 24%,#ffffff 0,#a8dfff 5%,#4f9df0 19%,#5546c9 48%,#122f62 74%,transparent 75%);
+  opacity:.19;filter:blur(2px);transform:rotate(28deg);box-shadow:0 0 90px #238cff38;
+}
+.pwa-splash:after{
+  content:"";position:absolute;width:min(86vw,620px);height:min(44vw,300px);
+  border:1px solid #7dd8ff35;border-radius:50%;transform:rotate(-22deg);
+  box-shadow:0 0 55px #238cff18,inset 0 0 45px #238cff10;pointer-events:none;
+}
+.pwa-universe,.pwa-nebula,.pwa-ring{display:none!important}
+.pwa-splash-tech{width:min(82vw,560px);opacity:.19;filter:drop-shadow(0 0 22px #38aaff55);animation:splashTechFloat 8s ease-in-out infinite}
+.pwa-splash-content{max-width:620px;padding:24px}
+.pwa-splash-logo{width:82px;height:82px;margin:0 auto 15px;border:1px solid #ffffff35;border-radius:24px;box-shadow:0 15px 48px #168bff55,0 0 0 8px #ffffff08}
+.pwa-splash-eyebrow{display:block;margin-bottom:12px;color:#8fe4ff;font:800 9px/1.5 Manrope,sans-serif;letter-spacing:2.4px}
+.pwa-splash-content h1{margin:0;color:#fff;font:700 clamp(25px,5.2vw,39px)/1.16 Manrope,sans-serif;letter-spacing:-1.2px;text-shadow:0 10px 34px #0005}
+.pwa-splash-content h1 em{font-style:normal;background:linear-gradient(95deg,#9cdcff,#aeb4ff 55%,#8de8df);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pwa-splash-content>p{margin:12px auto 18px;color:#d2eaff;font-size:12px;line-height:1.7;letter-spacing:.25px;text-transform:none}
+.pwa-splash-purpose{margin:0 auto 18px;color:#80e4e4;font-size:8px;letter-spacing:1.7px}
+.pwa-splash-line{width:150px;height:2px;background:#ffffff22}
+.pwa-splash-line:after{animation-duration:2.8s}
+.pwa-splash-note{margin-top:10px;color:#a9c9e8;font-size:9px;letter-spacing:.5px}
+.pwa-splash-skip{top: max(16px,env(safe-area-inset-top));right:16px;padding:9px 14px;border-color:#ffffff40;background:#ffffff12;color:#fff}
+
+.pwa-install-panel{
+  position:fixed;z-index:1000;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));
+  width:min(410px,calc(100vw - 32px));display:grid;grid-template-columns:minmax(0,1fr);
+  gap:13px;padding:17px;border:1px solid var(--line,#dce5f1);border-radius:17px;
+  background:var(--surface,#fff);color:var(--ink,#142744);
+  box-shadow:0 18px 55px #071a3740;font-family:Manrope,system-ui,sans-serif;
+}
+.pwa-install-copy{display:grid;gap:5px;min-width:0}
+.pwa-install-copy strong{font-size:13px;font-weight:800}
+.pwa-install-copy span{font:11px/1.6 "DM Sans",system-ui,sans-serif;color:var(--muted,#63728a)}
+.pwa-install-copy a{width:fit-content;color:#286fce;font-size:10px;font-weight:800;text-decoration:none}
+.pwa-install-actions{display:flex;align-items:center;gap:9px}
+.pwa-install-actions button{min-height:40px;padding:9px 16px;border-radius:10px;font:800 11px Manrope,sans-serif;cursor:pointer}
+.pwa-install-confirm{border:1px solid #1764d8;background:linear-gradient(110deg,#1764d8,#278fd4);color:#fff}
+.pwa-install-dismiss{border:1px solid var(--line,#dce5f1);background:transparent;color:var(--muted,#63728a)}
+.pwa-update-toast{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}
+.pwa-update-toast button{border:1px solid #9bcaff;border-radius:8px;padding:7px 12px;background:#fff;color:#174a84;font-weight:800;white-space:nowrap}
+
+.install-page{padding:48px 0 72px}
+.install-page .install-intro{max-width:760px;margin-bottom:28px}
+.install-page h1{font:800 clamp(34px,6vw,54px)/1.05 Manrope,sans-serif;letter-spacing:-1.8px;color:var(--ink)}
+.install-page .install-lead{max-width:690px;color:var(--muted);font-size:15px;line-height:1.8}
+.install-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.install-card{min-width:0;padding:24px;border:1px solid var(--line);border-radius:17px;background:var(--surface);box-shadow:0 12px 35px #102b4a0b}
+.install-card h2{margin:0 0 10px;font:800 18px Manrope,sans-serif;color:var(--ink)}
+.install-card p,.install-card li{color:var(--muted);font-size:12px;line-height:1.8}
+.install-card ol{padding-left:20px}
+.install-card li{padding-left:3px;margin:5px 0}
+.install-storage-value{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:11px}
+.install-storage-value strong{color:var(--ink);text-align:right}
+.install-storage-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.install-storage-actions button{min-height:42px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:800 11px Manrope,sans-serif}
+.install-storage-actions button:first-child{border-color:#1764d8;background:#1764d8;color:#fff}
+.install-note{margin-top:14px;padding:13px 15px;border-radius:11px;background:var(--soft);color:var(--muted);font-size:11px;line-height:1.7}
+:root[data-theme="dark"] .install-card{background:#10213a;border-color:#304564;box-shadow:none}
+:root[data-theme="dark"] .install-note{background:#172d49}
+@media(max-width:640px){
+  .pwa-install-panel{left:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:calc(100vw - 20px);padding:14px}
+  .install-page{padding:34px 0 56px}
+  .install-grid{grid-template-columns:minmax(0,1fr)}
+  .install-card{padding:19px}
+}
+@media(prefers-reduced-motion:reduce){
+  .pwa-splash-tech{animation:none!important}
+  .pwa-splash:before,.pwa-splash:after{transform:none}
+}
