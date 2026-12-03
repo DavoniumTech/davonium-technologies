@@ -11,3 +11,20 @@ body.chat-open{overflow:hidden}.support-launch{position:fixed;right:22px;bottom:
 @keyframes dvnmOrbit{to{transform:rotate(360deg)}}
 @media(max-width:600px){.support-suggestions{padding:9px 13px 0;gap:6px}.support-suggestion{font-size:10px;padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){.support-panel.is-thinking .support-avatar,.support-thinking .thinking-orb:before{animation:none}}
+
+/* Full-screen DVNM Bot conversation surface */
+.support-overlay{inset:0;width:100vw;height:100dvh;min-height:100%;padding:0;background:rgba(3,12,28,.88);backdrop-filter:blur(12px)}
+.support-overlay.open{display:flex;align-items:stretch;justify-content:stretch}
+.support-panel{width:100vw;max-width:none;height:100dvh;min-height:100%;border-radius:0;box-shadow:none}
+.support-head{padding-top:max(13px,env(safe-area-inset-top))}
+.support-messages{width:min(920px,100%);padding-top:clamp(24px,5vh,56px)}
+.support-form{width:min(920px,100%);padding-bottom:max(8px,env(safe-area-inset-bottom))}
+.support-identity .brand-logo{filter:drop-shadow(0 0 12px #35baff66)}
+.support-thinking .thinking-orb{position:relative;width:44px;height:44px;justify-content:center;border-radius:50%;padding:0;border-color:#69bfff66;background:radial-gradient(circle,#1e8bdb33 0,#0b2d5544 65%,transparent 70%);box-shadow:0 0 0 5px #1b9fe514,0 0 28px #1b9fe555;animation:dvnmOrbGlow 1.7s ease-in-out infinite}
+.support-thinking .thinking-orb:before,.support-thinking .thinking-orb:after{content:"";position:absolute;inset:-5px;border:1px solid #36a9ff66;border-radius:50%;animation:dvnmOrbWave 1.8s ease-out infinite}
+.support-thinking .thinking-orb:after{animation-delay:.9s}
+.support-thinking .thinking-orb i{width:4px;height:4px;box-shadow:0 0 12px #80e5ff}
+@keyframes dvnmOrbGlow{0%,100%{box-shadow:0 0 0 4px #1b9fe514,0 0 14px #1b9fe533;transform:scale(.94)}50%{box-shadow:0 0 0 9px #1b9fe51c,0 0 34px #1b9fe588;transform:scale(1.04)}}
+@keyframes dvnmOrbWave{0%{opacity:.8;transform:scale(.75)}100%{opacity:0;transform:scale(1.65)}}
+@media(max-width:600px){.support-panel{height:100dvh}.support-head{padding-left:14px;padding-right:12px}.support-messages{padding-bottom:20px}.support-form{padding-bottom:max(8px,env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.support-thinking .thinking-orb,.support-thinking .thinking-orb:before,.support-thinking .thinking-orb:after{animation:none}}
