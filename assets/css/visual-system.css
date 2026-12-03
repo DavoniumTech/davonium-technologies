@@ -1,0 +1,92 @@
+/* Davonium visual system — layered colour, organic wave fields and restrained motion. */
+:root{
+  --dvnm-violet:#7968ef;
+  --dvnm-blue:#287ceB;
+  --dvnm-cyan:#16cfc8;
+  --dvnm-sky:#83d8ff;
+  --dvnm-motion-fast:180ms;
+  --dvnm-motion:420ms;
+}
+html{scroll-behavior:smooth}
+body{font-synthesis:none;text-rendering:optimizeLegibility}
+.hero,.page-hero,.market-hero,.learn-hero,.estate-hero,.table-hero{
+  position:relative;isolation:isolate;overflow:hidden;
+}
+.hero:before,.page-hero:before,.market-hero:before,.learn-hero:before,.estate-hero:before,.table-hero:before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  width:min(72vw,760px);height:min(72vw,760px);right:-20%;top:-48%;
+  border-radius:50%;
+  background:conic-gradient(from 15deg,transparent,#6c8cff1c 13%,transparent 29%,#16cfc81c 47%,transparent 63%,#a48bff19 80%,transparent);
+  animation:dvnmAura 30s ease-in-out infinite alternate;
+}
+.hero:after,.page-hero:after,.market-hero:after,.learn-hero:after,.estate-hero:after,.table-hero:after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;inset:0;
+  background:repeating-radial-gradient(ellipse at 78% 48%,transparent 0 28px,#428fce0d 29px 30px,transparent 31px 58px);
+  mask-image:radial-gradient(ellipse at 78% 48%,#000 0,transparent 67%);
+  animation:dvnmWaves 38s ease-in-out infinite alternate;
+}
+.hero h1 em,.page-hero h1 em,.market-hero h1 em,.learn-hero h1 em,.estate-hero h1 em{
+  background:linear-gradient(100deg,var(--dvnm-blue),var(--dvnm-violet) 52%,var(--dvnm-cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand-logo{
+  display:inline-block!important;flex:0 0 46px!important;
+  width:46px!important;height:46px!important;
+  border:0!important;border-radius:0!important;
+  background-color:transparent!important;
+  background-image:url("/assets/icons/davonium-d.svg")!important;
+  background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important;
+  box-shadow:none!important;filter:none!important;
+}
+.brand-logo.small{width:36px!important;height:36px!important;flex-basis:36px!important}
+.hero-core,.hero-core:before,.hero-core:after{
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+.hero-core{width:220px;height:220px;display:grid;place-items:center}
+.hero-core .brand-logo{
+  width:180px!important;height:180px!important;flex-basis:180px!important;
+  filter:drop-shadow(0 14px 24px #2678c52b)!important;
+}
+.pwa-splash-logo{
+  width:100px!important;height:100px!important;margin:0 auto 20px!important;
+  border:0!important;border-radius:0!important;
+  background-color:transparent!important;
+  background-image:url("/assets/icons/davonium-d.svg")!important;
+  background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important;
+  box-shadow:none!important;filter:drop-shadow(0 12px 24px #2988dc40)!important;
+}
+.card,.industry-card,.detail-card,.pro-service,.pro-discipline-card{
+  transition:transform var(--dvnm-motion) cubic-bezier(.2,.72,.2,1),box-shadow var(--dvnm-motion),border-color var(--dvnm-motion);
+  transform-style:preserve-3d;
+}
+.card:focus-within,.industry-card:focus-within,.detail-card:focus-within{
+  outline:2px solid color-mix(in srgb,var(--dvnm-blue) 55%,transparent);outline-offset:3px;
+}
+.button,.btn{
+  transition:transform var(--dvnm-motion-fast),box-shadow var(--dvnm-motion-fast),background-color var(--dvnm-motion-fast);
+}
+.button:focus-visible,.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid color-mix(in srgb,var(--dvnm-cyan) 65%,white);outline-offset:3px;
+}
+@media(hover:hover) and (pointer:fine){
+  .card:hover,.industry-card:hover,.detail-card:hover,.pro-service:hover,.pro-discipline-card:hover{
+    transform:translateY(-5px) perspective(900px) rotateX(.6deg);
+    box-shadow:0 22px 52px #102b4a18;
+  }
+  .button:hover,.btn:hover{transform:translateY(-2px)}
+}
+@keyframes dvnmAura{from{transform:translate3d(0,0,0) rotate(-8deg) scale(.97)}to{transform:translate3d(-2%,3%,0) rotate(9deg) scale(1.04)}}
+@keyframes dvnmWaves{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-1%,1.2%,0) scale(1.025)}}
+@media(max-width:760px){
+  .hero:before,.page-hero:before,.market-hero:before,.learn-hero:before,.estate-hero:before,.table-hero:before{width:125vw;height:125vw;right:-55%;top:-26%;opacity:.5}
+  .hero:after,.page-hero:after,.market-hero:after,.learn-hero:after,.estate-hero:after,.table-hero:after{opacity:.42}
+  .hero-core{width:160px;height:160px}
+  .hero-core .brand-logo{width:138px!important;height:138px!important;flex-basis:138px!important}
+  .card:hover,.industry-card:hover,.detail-card:hover,.pro-service:hover,.pro-discipline-card:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero:before,.page-hero:before,.market-hero:before,.learn-hero:before,.estate-hero:before,.table-hero:before,
+  .hero:after,.page-hero:after,.market-hero:after,.learn-hero:after,.estate-hero:after,.table-hero:after{animation:none!important}
+  .card,.industry-card,.detail-card,.pro-service,.pro-discipline-card,.button,.btn{transition:none!important}
+}
