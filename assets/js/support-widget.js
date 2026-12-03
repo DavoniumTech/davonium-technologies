@@ -4,7 +4,7 @@
   const el = (tag, cls, text) => { const n=document.createElement(tag); if(cls)n.className=cls; if(text!==undefined)n.textContent=text; return n; };
   const launch=el("button","support-launch");
   launch.type="button"; launch.setAttribute("aria-haspopup","dialog"); launch.setAttribute("aria-controls","dvnm-chat");
-  launch.setAttribute("aria-label","Open DVNM Bot company assistance"); launch.innerHTML='<span class="brand-logo small support-launch-mark" aria-hidden="true"></span><span>Chat with DVNM</span><span class="support-launch-arrow" aria-hidden="true">↗</span>';
+  launch.setAttribute("aria-label","Open Davonium company support chat"); launch.innerHTML='<span class="brand-logo small support-launch-mark" aria-hidden="true"></span><span>Chat with Support</span><span class="support-launch-arrow" aria-hidden="true">↗</span>';
   const overlay=el("div","support-overlay"); overlay.id="dvnm-chat"; overlay.setAttribute("aria-hidden","true");
   const panel=el("section","support-panel"); panel.setAttribute("role","dialog"); panel.setAttribute("aria-modal","true"); panel.setAttribute("aria-labelledby","dvnm-chat-title");
   const head=el("header","support-head"), identity=el("div","support-identity"), actions=el("div","support-head-actions");
