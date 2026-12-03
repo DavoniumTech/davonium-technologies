@@ -51,7 +51,6 @@
   const applyTheme=value=>{
     const next=value==="dark"?"dark":"light";
     document.documentElement.dataset.theme=next;
-    const particleCanvas=document.getElementById("dvnm-particle-field");if(particleCanvas)particleCanvas.style.opacity=next==="dark"?"0.68":"0.32";
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content",next==="dark"?"#09172b":"#f7f9fd");
     if(theme){
       theme.setAttribute("aria-label",next==="dark"?"Switch to light mode":"Switch to dark mode");
