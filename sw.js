@@ -9,6 +9,7 @@ const SHELL = [
   "./knowledge.html",
   "./contact.html",
   "./offline.html",
+  "./showcase/hospitality/index.html",
   "./assets/css/brand.css",
   "./assets/css/corporate.css",
   "./assets/css/support-widget.css",
