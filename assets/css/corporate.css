@@ -90,3 +90,15 @@
 .contact-social .footer-social>b{display:block;margin-bottom:12px;color:var(--ink);font-size:12px}
 .contact-social .social-links a{border-color:var(--line);color:var(--blue);background:var(--soft)}
 .contact-social .social-links a:hover{background:var(--blue);color:white;border-color:var(--blue)}
+
+/* Lean, clear enquiry form: Davonium styling informed by Stripe's friction-reduction patterns */
+.form-intro{margin:0 0 20px;color:var(--muted);font-size:12px;line-height:1.7}
+.required{display:inline-block;margin-left:4px;color:var(--blue);font-size:9px;font-weight:800;letter-spacing:.15px}
+.optional{display:inline-block;margin-left:4px;color:var(--muted);font-size:9px;font-weight:600}
+.field-hint{display:block;margin-top:-2px;color:var(--muted);font-size:10px;line-height:1.55}
+.contact-panel .field input,.contact-panel .field select,.contact-panel .field textarea{min-height:46px;border-radius:10px;transition:border-color .15s,box-shadow .15s}
+.contact-panel .field textarea{min-height:132px}
+.contact-panel .field input:focus,.contact-panel .field select:focus,.contact-panel .field textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 16%,transparent)}
+.contact-panel .enquiry-submit{min-height:48px;min-width:180px}
+.contact-panel .consent{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+@media(max-width:600px){.contact-panel{padding:20px}.contact-panel .enquiry-submit{width:100%}.form-grid{grid-template-columns:1fr}}
