@@ -15,8 +15,8 @@
 @media(max-width:760px){
  .sidebar-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:42px;font-size:18px}
  .app-layout{display:block;position:relative;min-height:calc(100vh - 72px)}
- .sidebar{position:fixed;z-index:40;left:0;top:72px;bottom:0;width:min(300px,86vw);padding:18px 14px 22px;border:0;border-right:1px solid var(--line);box-shadow:18px 0 45px #071a3722;transform:translateX(-105%);transition:transform .24s ease;overflow-y:auto}
- .app-layout.sidebar-open .sidebar{transform:translateX(0)}
+ .sidebar{position:fixed;z-index:40;left:0;top:72px;bottom:0;width:min(300px,86vw);padding:18px 14px 22px;border:0;border-right:1px solid var(--line);box-shadow:18px 0 45px #071a3722;transform:translateX(-105%);visibility:hidden;pointer-events:none;transition:transform .24s ease,visibility .24s;overflow-y:auto}
+ .app-layout.sidebar-open .sidebar{transform:translateX(0);visibility:visible;pointer-events:auto}
  .sidebar nav{display:flex;flex-direction:column;overflow:visible;gap:2px}
  .sidebar nav button{width:100%;white-space:normal;padding:13px 12px;font-size:13px}
  .side-label{display:block;padding:16px 12px 8px}.sidebar-foot{display:block;margin-top:auto}
