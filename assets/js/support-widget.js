@@ -19,32 +19,35 @@
   const send=el("button","support-send"); send.type="submit"; send.setAttribute("aria-label","Send message"); send.innerHTML='<span>Send</span><span aria-hidden="true">↑</span>';
   inputWrap.append(input,send); form.append(inputWrap,el("div","support-composer-note","Text support · Closing the chat clears this conversation"));
   const foot=el("div","support-foot"); foot.innerHTML='Need a person? <a href="mailto:support@davoniumtech.com">support@davoniumtech.com</a>';
-  panel.append(head,notice,messages,form,foot); overlay.append(panel); document.body.append(launch,overlay);
-  let busy=false, history=[], previousFocus=null;
+  panel.append(head,notice,suggestions,messages,form,foot); overlay.append(panel); document.body.append(launch,overlay);
+  let busy=false, history=[], previousFocus=null, controller=null;
   const bubble=(kind,text)=>{
     const wrap=el("article","support-message "+kind), body=el("div","support-bubble",text);
     if(kind==="bot") wrap.append(el("span","support-avatar","D"),body); else wrap.append(body);
     messages.append(wrap); messages.scrollTop=messages.scrollHeight; return wrap;
   };
   const welcome=()=>bubble("bot","Hello! I’m DVNM Bot, the Davonium Technologies support assistant. What would you like to know about our company, products or services?");
-  const reset=()=>{history=[];messages.replaceChildren();welcome();};
+  const suggestions=el("div","support-suggestions");
+  ["What does Davonium do?","Tell me about your products","What services do you offer?","How do I start a project?"].forEach(q=>{const b=el("button","support-suggestion",q);b.type="button";b.addEventListener("click",()=>{input.value=q;form.requestSubmit()});suggestions.append(b)});
+  const reset=()=>{history=[];messages.replaceChildren();suggestions.hidden=false;welcome();};
   const open=()=>{previousFocus=document.activeElement;overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.body.classList.add("chat-open");launch.hidden=true;input.focus();};
-  const shut=()=>{if(busy)return;overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");document.body.classList.remove("chat-open");launch.hidden=false;reset();if(previousFocus&&previousFocus.focus)previousFocus.focus();};
-  const setBusy=v=>{busy=v;input.disabled=v;send.disabled=v;clear.disabled=v;};
+  const shut=()=>{if(controller)controller.abort();controller=null;setBusy(false);overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");document.body.classList.remove("chat-open");launch.hidden=false;reset();if(previousFocus&&previousFocus.focus)previousFocus.focus();};
+  const setBusy=v=>{busy=v;input.disabled=v;send.disabled=v;clear.disabled=v;panel.classList.toggle("is-thinking",v);};
   const thinking=()=>{const n=el("article","support-message bot support-thinking");n.innerHTML='<span class="support-avatar">D</span><span class="thinking-orb" aria-hidden="true"><i></i><i></i><i></i></span><span class="thinking-label">DVNM Bot is thinking</span>';messages.append(n);messages.scrollTop=messages.scrollHeight;return n;};
   welcome(); launch.addEventListener("click",open); close.addEventListener("click",shut); clear.addEventListener("click",reset);
   overlay.addEventListener("click",e=>{if(e.target===overlay)shut();});
   input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,150)+"px";});
   input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
-  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&overlay.classList.contains("open"))shut();});
+  document.addEventListener("keydown",e=>{if(!overlay.classList.contains("open"))return;if(e.key==="Escape"){shut();return;}if(e.key==="Tab"){const items=[...panel.querySelectorAll("button:not(:disabled),textarea,a[href]")].filter(x=>!x.hidden);if(e.shiftKey&&document.activeElement===items[0]){e.preventDefault();items.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===items.at(-1)){e.preventDefault();items[0].focus();}}});
   form.addEventListener("submit",async e=>{
     e.preventDefault();const question=input.value.trim();if(!question||busy)return;
-    const priorHistory=history.slice(-8);bubble("user",question);history.push({role:"user",content:question});input.value="";input.style.height="auto";setBusy(true);const wait=thinking();
+    suggestions.hidden=true;const priorHistory=history.slice(-8);bubble("user",question);history.push({role:"user",content:question});input.value="";input.style.height="auto";setBusy(true);const wait=thinking();
     try{
-      const response=await fetch(cfg.functionsBaseUrl+"/dvnm-bot",{method:"POST",headers:{"Content-Type":"application/json","apikey":cfg.publishableKey,"Authorization":"Bearer "+cfg.publishableKey},body:JSON.stringify({message:question,history:priorHistory})});
+      controller=new AbortController();
+      const response=await fetch(cfg.functionsBaseUrl+"/dvnm-bot",{method:"POST",signal:controller.signal,headers:{"Content-Type":"application/json","apikey":cfg.publishableKey,"Authorization":"Bearer "+cfg.publishableKey},body:JSON.stringify({message:question,history:priorHistory})});
       const data=await response.json();wait.remove();if(!response.ok)throw new Error(data.error||"The support assistant is temporarily unavailable.");
       const answer=data.answer||"I could not prepare an answer. Please email support@davoniumtech.com.";bubble("bot",answer);history.push({role:"assistant",content:answer});
-    }catch(error){wait.remove();const message=(error.message||"The assistant is unavailable.")+" You can contact support@davoniumtech.com.";bubble("bot",message);history.push({role:"assistant",content:message});}
-    finally{setBusy(false);input.focus();}
+    }catch(error){wait.remove();if(error.name!=="AbortError"){const message=!navigator.onLine?"You appear to be offline. Reconnect to use live support, or email support@davoniumtech.com.":(error.message||"The assistant is unavailable.")+" You can contact support@davoniumtech.com.";bubble("bot",message);history.push({role:"assistant",content:message});}}
+    finally{controller=null;setBusy(false);if(overlay.classList.contains("open"))input.focus();}
   });
 })();
