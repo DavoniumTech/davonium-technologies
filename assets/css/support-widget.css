@@ -41,3 +41,8 @@ body.chat-open{overflow:hidden}.support-launch{position:fixed;right:22px;bottom:
 @keyframes dvnmLogoGlow{0%,100%{box-shadow:0 0 8px #1b9fe544;filter:saturate(.9)}50%{box-shadow:0 0 26px #27bfffaa,0 0 48px #168bff44;filter:saturate(1.35)}}
 @media(max-width:600px){.support-suggestions{padding:12px 13px 0;gap:7px}.support-suggestion{min-height:42px;padding:9px 12px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.support-panel.is-thinking .support-identity .brand-logo,.support-panel.is-thinking .support-avatar{animation:none}}
+
+.support-contact-card{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 0 44px;max-width:min(760px,88%)}
+.support-contact-link{display:inline-flex;align-items:center;padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--blue);font-size:11px;font-weight:800;text-decoration:none}
+.support-contact-link:hover{border-color:var(--blue);background:var(--soft)}.support-bubble a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.support-contact-card{margin-left:0;max-width:100%}.support-contact-link{font-size:10px;padding:7px 9px}}
