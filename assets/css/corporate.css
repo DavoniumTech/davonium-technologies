@@ -170,3 +170,8 @@ body>.site-header,body>main,body>.site-footer,body>.qr-showcase{position:relativ
 @media(max-width:650px){.pricing-toolbar{display:block}.currency-switch{margin-top:14px;width:max-content}.pricing-category{margin:32px 0}.pricing-table th,.pricing-table td{padding:12px}}
 @media(max-width:560px){.cookie-dialog{width:min(94vw,560px);max-height:76vh;padding:18px}.cookie-dialog h2{font-size:21px}.cookie-intro{font-size:11px}.cookie-dialog-actions{display:grid;grid-template-columns:1fr 1fr}.cookie-dialog-actions button{min-width:0}.industry-card{min-height:0}.industry-card .status{margin-top:16px}}
 @media(prefers-reduced-motion:reduce){#dvnm-particle-field{display:none!important}}
+
+.industry-entry-panel{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:34px 38px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(115deg,var(--soft),var(--surface));box-shadow:var(--shadow)}
+.industry-entry-panel h2{font:800 clamp(27px,4vw,42px)/1.1 Manrope;letter-spacing:-1.4px;margin:12px 0}
+.industry-entry-panel p{max-width:620px;color:var(--muted);font-size:14px;line-height:1.8;margin:0}
+@media(max-width:650px){.industry-entry-panel{display:block;padding:25px}.industry-entry-panel .button{margin-top:18px;width:100%}}
