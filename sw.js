@@ -1,7 +1,26 @@
-const CACHE_NAME = "davonium-shell-v17";
-const SHELL = [
+/* Davonium Technologies PWA service worker — resilient offline shell. */
+const CACHE_NAME = "davonium-shell-v18";
+const APP_SCOPE = self.registration.scope;
+const assetUrl = path => new URL(path.replace(/^\.\//, ""), APP_SCOPE).href;
+
+const CORE = [
   "./",
   "./index.html",
+  "./offline.html",
+  "./install.html",
+  "./manifest.webmanifest",
+  "./assets/css/brand.css",
+  "./assets/css/corporate.css",
+  "./assets/css/support-widget.css",
+  "./assets/css/pwa.css",
+  "./assets/js/corporate.js",
+  "./assets/js/support-widget.js",
+  "./assets/js/pwa-shell.js",
+  "./assets/icons/davonium-app.svg",
+  "./assets/icons/davonium-app-192.svg"
+];
+
+const OPTIONAL = [
   "./products.html",
   "./services.html",
   "./pricing.html",
@@ -9,6 +28,8 @@ const SHELL = [
   "./dvnm-pro.html",
   "./showcase/market/index.html",
   "./showcase/learn/index.html",
+  "./showcase/hospitality/index.html",
+  "./showcase/estate/index.html",
   "./knowledge.html",
   "./contact.html",
   "./docs/index.html",
@@ -28,65 +49,109 @@ const SHELL = [
   "./docs/guides/bookings-and-hospitality.html",
   "./docs/guides/seo-and-performance.html",
   "./docs/guides/project-handover-and-maintenance.html",
-  "./offline.html",
-  "./manifest.webmanifest",
-  "./showcase/hospitality/index.html",
   "./faq.html",
   "./terms.html",
   "./privacy.html",
   "./referral-program.html",
-  "./showcase/estate/index.html",
   "./docs/guides/business-profile-setup.html",
   "./docs/guides/social-media-graphics-and-content.html",
   "./docs/guides/digital-brand-assets.html",
   "./docs/guides/property-website-planning.html",
   "./docs/guides/digital-service-pricing.html",
-  "./assets/css/brand.css",
-  "./assets/css/corporate.css",
-  "./assets/css/support-widget.css",
-  "./assets/css/pwa.css",
-  "./assets/js/backend-config.js",
-  "./assets/js/corporate.js",
-  "./assets/js/support-widget.js",
-  "./assets/js/pwa-shell.js",
-  "./assets/icons/davonium-app.svg",
   "./assets/qr/davonium-website.svg",
   "./assets/qr/hospitality-showcase.svg"
 ];
+
+async function cacheOne(cache, path) {
+  const url = assetUrl(path);
+  try {
+    const response = await fetch(url, { cache: "reload", credentials: "same-origin" });
+    if (!response.ok || (response.type !== "basic" && response.type !== "default")) return false;
+    await cache.put(url, response.clone());
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+async function offlineFallback(cache) {
+  return (await cache.match(assetUrl("./offline.html"))) ||
+    new Response("Davonium is offline. Reconnect and try again.", {
+      status: 503,
+      headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" }
+    });
+}
+
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    // Cache each file independently: one unavailable optional resource must not
+    // prevent the service worker from installing for everyone.
+    await Promise.all(CORE.map(path => cacheOne(cache, path)));
+    await Promise.allSettled(OPTIONAL.map(path => cacheOne(cache, path)));
+    await self.skipWaiting();
+  })());
 });
+
 self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys
+      .filter(key => key.startsWith("davonium-shell-") && key !== CACHE_NAME)
+      .map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
+
 self.addEventListener("fetch", event => {
   const request = event.request;
+  if (request.method !== "GET") return;
+
   const url = new URL(request.url);
-  if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin || !url.pathname.startsWith(new URL(APP_SCOPE).pathname)) return;
+  if (url.pathname.includes("/functions/") || url.pathname.includes("/auth/")) return;
+
   if (request.mode === "navigate") {
-    event.respondWith(fetch(request).then(response => {
-      if (response.ok) {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const response = await fetch(request, { cache: "no-store" });
+        if (response.ok && (response.type === "basic" || response.type === "default")) {
+          await cache.put(request, response.clone()).catch(() => {});
+        }
+        return response;
+      } catch (_) {
+        const exact = await cache.match(request, { ignoreSearch: true });
+        if (exact) return exact;
+
+        if (url.pathname.endsWith("/")) {
+          const nestedIndex = await cache.match(new URL("index.html", url.href).href);
+          if (nestedIndex) return nestedIndex;
+        } else if (!/\.[a-z0-9]{1,8}$/i.test(url.pathname)) {
+          const extensionless = await cache.match(url.pathname + ".html");
+          if (extensionless) return extensionless;
+        }
+        return offlineFallback(cache);
       }
-      return response;
-    }).catch(async () => {
-      const exact = await caches.match(request);
-      if (exact) return exact;
-      if (url.pathname.endsWith("/")) {
-        const nestedIndex = await caches.match(new URL("index.html", request.url).href);
-        if (nestedIndex) return nestedIndex;
-      }
-      return (await caches.match("./offline.html")) || Response.error();
-    }));
+    })());
     return;
   }
-  if (url.pathname.includes("/functions/") || url.pathname.includes("/auth/")) return;
-  event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {
-    if (response.ok && response.type === "basic") {
-      const copy = response.clone();
-      caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(request, { ignoreSearch: true });
+    if (cached) return cached;
+    try {
+      const response = await fetch(request);
+      if (response.ok && (response.type === "basic" || response.type === "default")) {
+        await cache.put(request, response.clone()).catch(() => {});
+      }
+      return response;
+    } catch (_) {
+      return new Response("", {
+        status: 503,
+        headers: { "Cache-Control": "no-store", "X-Davonium-Offline": "1" }
+      });
     }
-    return response;
-  })));
+  })());
 });
