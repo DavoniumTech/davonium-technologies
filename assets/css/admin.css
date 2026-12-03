@@ -109,3 +109,9 @@ table{min-width:620px}
  .login-screen{min-height:100svh}
 }
 @media(max-width:380px){.stats{grid-template-columns:1fr}.topbar .brand{font-size:11px}.main-area{padding-inline:10px}}
+
+/* Consistent desktop content width and workspace rhythm */
+.main-area{width:100%;max-width:1500px;margin-inline:auto}
+.panel{box-shadow:0 8px 28px rgba(11,38,76,.035)}
+.stat{box-shadow:0 5px 20px rgba(11,38,76,.025)}
+@media(min-width:761px){.sidebar{position:sticky;top:72px;align-self:start;min-height:calc(100vh - 72px)}}
