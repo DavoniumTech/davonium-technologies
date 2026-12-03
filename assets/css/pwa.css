@@ -1,0 +1,16 @@
+.pwa-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#123e72 0,#071a36 42%,#020712 100%);color:#fff;opacity:1;transition:opacity .6s ease}
+.pwa-splash.is-leaving{opacity:0;pointer-events:none}
+.pwa-universe{position:absolute;inset:-20%;background:radial-gradient(circle at 20% 28%,#38bdf822 0 1px,transparent 2px),radial-gradient(circle at 72% 21%,#ffffff99 0 1px,transparent 2px),radial-gradient(circle at 60% 70%,#3ba8ff88 0 1px,transparent 2px),radial-gradient(circle at 33% 78%,#ffffff77 0 1px,transparent 2px);background-size:180px 180px,230px 230px,150px 150px,210px 210px;animation:universeDrift 18s linear infinite}
+.pwa-nebula{position:absolute;width:min(78vw,760px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 20deg,transparent,#1687ff33,transparent,#27d8e522,transparent,#a66bff22,transparent);filter:blur(32px);animation:nebulaTurn 24s linear infinite}
+.pwa-ring{position:absolute;width:min(66vw,560px);aspect-ratio:1;border:1px solid #75c8ff55;border-radius:50%;box-shadow:0 0 50px #168bff25,inset 0 0 50px #168bff16;transform:rotateX(68deg) rotateZ(-18deg);animation:ringPulse 4s ease-in-out infinite}
+.pwa-splash-content{position:relative;z-index:1;text-align:center;padding:28px}
+.pwa-splash-logo{width:90px;height:90px;margin:0 auto 24px;border-radius:24px;background-image:var(--davonium-logo);background-size:cover;background-position:center;box-shadow:0 0 42px #36a9ff77,0 0 100px #147aff33}
+.pwa-splash h1{font:800 clamp(26px,5vw,40px) Manrope,sans-serif;letter-spacing:2px;margin:0}
+.pwa-splash p{color:#b8d9ff;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:12px 0 26px}
+.pwa-splash-line{width:170px;height:2px;margin:auto;overflow:hidden;background:#ffffff20;border-radius:9px}
+.pwa-splash-line:after{content:"";display:block;width:38%;height:100%;background:linear-gradient(90deg,transparent,#68e2ff,#fff,transparent);box-shadow:0 0 16px #6be3ff;animation:splashProgress 6.4s ease-in-out forwards}
+.pwa-splash-skip{position:absolute;z-index:2;right:20px;top:20px;border:1px solid #ffffff44;border-radius:999px;padding:9px 15px;background:#ffffff12;color:#fff;font-size:11px}
+.pwa-install{position:fixed;left:18px;bottom:18px;z-index:75;border:1px solid var(--line);border-radius:999px;padding:11px 16px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow);font-size:11px;font-weight:800}
+.pwa-toast{position:fixed;left:16px;right:16px;bottom:18px;z-index:100;background:#102d53;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;font-size:12px;box-shadow:0 10px 30px #06152d55}
+@keyframes universeDrift{to{transform:rotate(360deg) scale(1.08)}}@keyframes nebulaTurn{to{transform:rotate(360deg)}}@keyframes ringPulse{0%,100%{opacity:.4;scale:.96}50%{opacity:1;scale:1.04}}@keyframes splashProgress{to{transform:translateX(270%)}} 
+@media(prefers-reduced-motion:reduce){.pwa-universe,.pwa-nebula,.pwa-ring,.pwa-splash-line:after{animation:none}.pwa-splash{transition:none}}
