@@ -9,12 +9,14 @@
       splash.className = "pwa-splash";
       splash.setAttribute("role", "status");
       splash.setAttribute("aria-label", "Davonium Technologies is starting");
-      splash.innerHTML = '<div class="pwa-universe"></div><div class="pwa-nebula"></div><div class="pwa-ring"></div><button class="pwa-splash-skip" type="button">Skip intro</button><div class="pwa-splash-content"><div class="pwa-splash-logo" aria-hidden="true"></div><h1>DAVONIUM</h1><p>Useful technology, built with care</p><div class="pwa-splash-line"></div></div>';
+      splash.innerHTML = '<div class="pwa-universe"></div><div class="pwa-nebula"></div><div class="pwa-ring"></div><button class="pwa-splash-skip" type="button">Skip intro</button><div class="pwa-splash-content"><div class="pwa-splash-logo" aria-hidden="true"></div><h1>DAVONIUM</h1><p>Ideas into impact · Progress for people</p><div class="pwa-splash-line"></div></div>';
       document.body.append(splash);
-      const dismiss = () => { splash.classList.add("is-leaving"); setTimeout(() => splash.remove(), 650); try { sessionStorage.setItem("dvnm-splash-seen", "1"); } catch {} };
+      const dismiss = () => { splash.classList.add("is-leaving"); document.documentElement.classList.remove("pwa-launching"); setTimeout(() => splash.remove(), 650); try { sessionStorage.setItem("dvnm-splash-seen", "1"); } catch {} };
       splash.querySelector("button").addEventListener("click", dismiss);
-      setTimeout(dismiss, 7000);
+      setTimeout(dismiss, 4500);
     }
+  } else {
+    document.documentElement.classList.remove("pwa-launching");
   }
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
