@@ -42,6 +42,7 @@ html.pwa-launching body{background:#020712}html.pwa-launching body>*:not(.pwa-sp
 
 
 /* PWA v18 — quieter, clearer launch and install surfaces. */
+@keyframes splashTechFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .pwa-splash{
   background:
     radial-gradient(ellipse at 50% 43%,#164b7c 0,#0d2b50 34%,#071a34 68%,#030b18 100%);
