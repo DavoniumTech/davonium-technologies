@@ -19,6 +19,7 @@ const CORE = [
   "./assets/js/pwa-shell.js",
   "./assets/icons/davonium-app.svg",
   "./assets/icons/davonium-d.svg",
+  "./assets/icons/davonium-d-192.png",
   "./assets/icons/davonium-app-192.svg"
 ];
 
