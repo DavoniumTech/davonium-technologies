@@ -14,9 +14,9 @@
   <form id="login-form" class="login-card"><span class="eyebrow">STAFF SIGN IN</span><h2>Welcome back.</h2><p>Use your authorised Davonium staff account.</p><label for="login-email">Work email</label><input id="login-email" type="email" autocomplete="username" required placeholder="you@davoniumtech.com"><label for="login-password">Password</label><input id="login-password" type="password" autocomplete="current-password" required placeholder="Your password"><button class="primary-btn" type="submit">Sign in securely →</button><p id="login-status" class="status-line" role="status"></p><p class="login-foot">Access is limited to active staff accounts registered by the workspace owner.</p></form>
 </div>
 <div id="workspace" class="workspace" hidden>
-<header class="topbar"><a class="brand" href="../index.html"><span class="brand-logo small"></span><span>Davonium<br><b>Technologies</b></span></a><div class="topbar-right"><span id="role-label" class="role-label">Staff</span><button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch theme">◐</button><button id="signout" class="outline-btn" type="button">Sign out</button></div></header>
+<header class="topbar"><a class="brand" href="../index.html"><span class="brand-logo small"></span><span>Davonium<br><b>Technologies</b></span></a><div class="topbar-right"><button id="sidebar-toggle" class="icon-btn sidebar-toggle" type="button" aria-expanded="false" aria-controls="workspace-sidebar" aria-label="Open workspace navigation">☰</button><span id="role-label" class="role-label">Staff</span><button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch theme">◐</button><button id="signout" class="outline-btn" type="button">Sign out</button></div></header>
 <div class="app-layout">
-<aside class="sidebar"><div class="side-label">WORKSPACE</div><nav id="workspace-nav">
+<aside class="sidebar" id="workspace-sidebar"><div class="side-label">WORKSPACE</div><nav id="workspace-nav">
 <button data-view="overview" class="active">◫ <span>Overview</span></button>
 <button data-view="leads" data-roles="owner,administrator,sales">◎ <span>Enquiries</span></button>
 <button data-view="customers" data-roles="owner,administrator,operations">♙ <span>Customers</span></button>
@@ -27,7 +27,7 @@
 <button data-view="pricing" data-roles="owner,administrator">₦ <span>Pricing approvals</span></button>
 <button data-view="bot" data-roles="owner,administrator">◌ <span>DVNM Bot settings</span></button>
 <button data-view="team" data-roles="owner">♧ <span>Staff access</span></button>
-</nav><div class="sidebar-foot"><span class="online-dot"></span> Private staff workspace<br><small>Visitor chat history is not stored.</small></div></aside>
+</nav><div class="sidebar-foot"><span class="online-dot"></span> Private staff workspace<br><small>Visitor chat history is not stored.</small></div></aside><button id="sidebar-backdrop" class="sidebar-backdrop" type="button" aria-label="Close workspace navigation" tabindex="-1"></button>
 <main class="main-area">
 <div class="page-top"><div><span class="eyebrow">DAVONIUM OPERATIONS</span><h1 id="view-title">Overview</h1><p id="view-subtitle">A clear view of enquiries and active work.</p></div><button id="refresh-view" class="outline-btn" type="button">↻ Refresh</button></div>
 <div id="workspace-status" class="workspace-status" role="status"></div>
