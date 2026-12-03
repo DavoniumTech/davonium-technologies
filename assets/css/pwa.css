@@ -117,3 +117,14 @@ html.pwa-launching body{background:#020712}html.pwa-launching body>*:not(.pwa-sp
   .pwa-splash-tech{animation:none!important}
   .pwa-splash:before,.pwa-splash:after{transform:none}
 }
+
+/* Davonium D mark only: transparent canvas, no black tile or rounded logo container. */
+.pwa-splash-logo{
+  width:104px!important;height:104px!important;flex:0 0 104px;
+  margin:0 auto 18px!important;border:0!important;border-radius:0!important;
+  background-color:transparent!important;background-image:var(--davonium-logo)!important;
+  background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important;
+  box-shadow:none!important;filter:drop-shadow(0 12px 24px #3297ff36)!important;overflow:visible!important;
+}
+.pwa-splash-content .pwa-splash-logo{outline:0!important}
+@media(max-width:520px){.pwa-splash-logo{width:88px!important;height:88px!important;flex-basis:88px}}
