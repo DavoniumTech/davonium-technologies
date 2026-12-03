@@ -1,4 +1,4 @@
-const CACHE_NAME = "davonium-shell-v3";
+const CACHE_NAME = "davonium-shell-v4";
 const SHELL = [
   "./",
   "./index.html",
@@ -37,7 +37,15 @@ self.addEventListener("fetch", event => {
         caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
       }
       return response;
-    }).catch(async () => (await caches.match(request)) || (await caches.match("./offline.html")) || Response.error()));
+    }).catch(async () => {
+      const exact = await caches.match(request);
+      if (exact) return exact;
+      if (url.pathname.endsWith("/")) {
+        const nestedIndex = await caches.match(new URL("index.html", request.url).href);
+        if (nestedIndex) return nestedIndex;
+      }
+      return (await caches.match("./offline.html")) || Response.error();
+    }));
     return;
   }
   if (url.pathname.includes("/functions/") || url.pathname.includes("/auth/")) return;
