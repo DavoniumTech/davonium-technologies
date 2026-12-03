@@ -9,9 +9,10 @@
   const panel=el("section","support-panel"); panel.setAttribute("role","dialog"); panel.setAttribute("aria-modal","true"); panel.setAttribute("aria-labelledby","dvnm-chat-title");
   const head=el("header","support-head"), identity=el("div","support-identity"), actions=el("div","support-head-actions");
   identity.innerHTML='<span class="brand-logo small" aria-hidden="true"></span><span><b id="dvnm-chat-title">Davonium Support</b><small>DVNM Bot · Company assistance</small></span>';
+  const whatsapp=el("a","support-whatsapp","WhatsApp Davonium"); whatsapp.href="https://wa.me/2348022027903?text=Hello%20Davonium%20Technologies%2C%20I%20would%20like%20to%20make%20an%20enquiry."; whatsapp.target="_blank"; whatsapp.rel="noopener noreferrer"; whatsapp.setAttribute("aria-label","Contact Davonium directly on WhatsApp");
   const clear=el("button","support-clear","New chat"); clear.type="button";
   const close=el("button","support-close","×"); close.type="button"; close.setAttribute("aria-label","Close support chat");
-  actions.append(clear,close); head.append(identity,actions);
+  actions.append(whatsapp,clear,close); head.append(identity,actions);
   const notice=el("div","support-notice","I can help with Davonium Technologies, our products, services and project enquiries. I’m not a general-purpose assistant.");
   const messages=el("div","support-messages"); messages.setAttribute("role","log"); messages.setAttribute("aria-live","polite"); messages.setAttribute("aria-relevant","additions text");
   const form=el("form","support-form"), inputWrap=el("div","support-input-wrap");
@@ -28,7 +29,7 @@
   const bubble=(kind,text)=>{const wrap=el("article","support-message "+kind),body=el("div","support-bubble");if(kind==="bot"){appendLinkedText(body,text);wrap.append(body);}else{body.textContent=text;wrap.append(body);}messages.append(wrap);messages.scrollTop=messages.scrollHeight;return wrap;};
   const localAnswer=question=>{const q=question.toLowerCase();
     if(/who are you|what is davonium|what does davonium|about davonium|company/.test(q))return "Davonium Technologies designs and develops useful digital products, websites, web applications, mobile applications and practical business software. Our approach starts with user needs, then moves through scope, design, engineering, testing and handover. Company overview: https://www.davoniumtech.com/docs/guides/company-overview.html.";
-    if(/product|marvel|ready2go|tradeflow|lecturnex/.test(q))return "Our product family includes Marvel Chat (communication), Ready2Go Learning (student learning and exam practice), DVNM TradeFlow (wholesale and distribution workflows) and LecturNex (lecturer-focused education). Their public development stages differ. Details: https://www.davoniumtech.com/products.html.";
+    if(/product|marvel|ready2go|tradeflow|lecturenex/.test(q))return "Our product family includes Marvel Chat (communication), Ready2Go Learning (student learning and exam practice), DVNM TradeFlow (wholesale and distribution workflows) and LectureNex (lecturer-focused education). Their public development stages differ. Details: https://www.davoniumtech.com/products.html.";
     if(/service|website|web app|mobile app|software|development/.test(q))return "Davonium works on business websites, digital product experiences, catalogues and ordering, booking workflows, business operations tools, custom web applications, mobile application projects, redesigns and integrations. Service details: https://www.davoniumtech.com/services.html.";
     if(/price|pricing|cost|how much|quotation|quote/.test(q))return "Davonium publishes starting prices in Nigerian naira and US dollars. Figures are scope-dependent starting points, not automatic fixed quotations. Compare the tables: https://www.davoniumtech.com/pricing.html.";
     if(/start|project|enquir|hire|work with/.test(q))return "To start a project, describe the problem, intended users, desired outcome and the features that matter first. You do not need a complete technical specification. Start here: https://www.davoniumtech.com/contact.html.";
