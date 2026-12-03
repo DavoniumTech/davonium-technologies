@@ -122,7 +122,7 @@ a:not(.brand):not(.button):hover{color:var(--cyan);text-decoration-color:current
 a:focus-visible,button:focus-visible{outline:3px solid #42a5ff;outline-offset:3px}
 .footer-col a,.footer-qr a{color:#aebed4;text-decoration:none}
 .footer-col a:hover{color:#8fd8ff}
-@media(max-width:1050px){.footer-grid{grid-template-columns:1.3fr repeat(2,minmax(120px,1fr)) 120px}}
+@media(max-width:1050px){.footer-grid{grid-template-columns:1.2fr repeat(3,minmax(110px,1fr)) 112px}}
 @media(max-width:800px){.header-controls{gap:8px}.mobile-toggle{display:block;border-radius:12px;width:42px;height:42px}.primary-nav{gap:0}.primary-nav .nav-actions{padding-top:16px}.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-qr{grid-column:1/-1;align-items:flex-start}.footer-qr img{width:92px;height:92px}}
 @media(max-width:560px){.header-controls .theme-toggle,.header-controls .mobile-toggle{width:40px;height:40px}.footer-grid{grid-template-columns:1fr 1fr}.footer-qr{grid-column:1/-1}}
 
