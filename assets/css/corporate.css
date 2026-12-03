@@ -208,3 +208,8 @@ body>.site-header{position:fixed!important;z-index:120!important}
 .faq-list details[open] summary:after{content:"−"}
 .faq-list details p{margin:12px 0 0;color:var(--muted);font-size:13px;line-height:1.8}
 @media(max-width:760px){.qr-showcase-inner{grid-template-columns:1fr;justify-items:center;text-align:center}.qr-showcase-copy{max-width:560px}.qr-showcase-code{width:min(100%,390px)}.faq-list{grid-template-columns:1fr}}
+
+.footer-contact-lines{display:flex;flex-direction:column;gap:7px;margin:14px 0}
+.footer-contact-lines a{font-size:10px;line-height:1.5;color:#c7d8e9;font-weight:700}
+.footer-contact-lines a:hover{color:#fff;text-decoration:underline}
+:root[data-theme=dark] .footer-contact-lines a{color:#c4d9ef}
