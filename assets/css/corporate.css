@@ -439,3 +439,20 @@ input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(
 .dvnm-reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
 .dvnm-reveal.is-visible{opacity:1;transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){.dvnm-reveal,.dvnm-reveal.is-visible{opacity:1;transform:none;transition:none}}
+
+/* Refined Davonium visual identity: warmer footer and technology-led hero details. */
+.site-footer{background:linear-gradient(135deg,#173957 0%,#16324f 55%,#1d3e5c 100%);color:#f2f7ff}
+.site-footer .footer-brand p,.site-footer .footer-col a,.site-footer .footer-qr span{color:#c5d5e7}
+.site-footer .footer-col a:hover{color:#fff}.site-footer .footer-bottom{border-color:#ffffff30}.site-footer .footer-legal a{color:#c5d5e7}
+:root[data-theme=dark] .site-footer{background:linear-gradient(135deg,#102941 0%,#132f49 58%,#183a55 100%)}
+.hero-interface-chip .walid-mark{display:inline-grid;place-items:center;min-width:46px;height:30px;padding:0 8px;border-radius:9px;background:linear-gradient(145deg,#173c68,#1764e8 58%,#23b7c6);color:#fff!important;font:900 10px/1 Manrope,sans-serif!important;letter-spacing:1.2px;box-shadow:0 5px 14px #1764e855,inset 0 1px 0 #ffffff66;transform:rotate(-5deg)}
+.hero-tech-orbit{position:absolute;z-index:3;right:3%;bottom:8%;width:106px;height:106px;display:grid;place-items:center;perspective:500px;pointer-events:none}
+.hero-tech-orbit .tech-chip{width:66px;height:66px;display:grid;place-items:center;border:1px solid #ffffffb8;border-radius:17px;background:linear-gradient(145deg,#faffff,#c9e7ff 48%,#7db5e9);color:#15508c;box-shadow:inset 0 2px 4px #fff,0 18px 30px #163d7350;transform:rotateX(18deg) rotateY(-25deg) rotateZ(12deg);font:900 23px Manrope}
+.hero-tech-orbit .tech-chip:before,.hero-tech-orbit .tech-chip:after{content:"";position:absolute;width:9px;height:9px;border:2px solid #65c8ee;border-radius:3px;box-shadow:0 0 12px #55c8ff}
+.hero-tech-orbit .tech-chip:before{transform:translate(-37px,-28px)}.hero-tech-orbit .tech-chip:after{transform:translate(37px,28px)}
+.hero-tech-orbit .tech-node{position:absolute;width:8px;height:8px;border-radius:50%;background:#38c7d5;box-shadow:0 0 0 6px #38c7d522,0 0 18px #38c7d5;animation:techNodePulse 3s ease-in-out infinite}
+.hero-tech-orbit .tech-node:nth-child(2){top:2px;left:20px}.hero-tech-orbit .tech-node:nth-child(3){right:0;bottom:25px;animation-delay:1s}
+:root[data-theme=dark] .hero-tech-orbit .tech-chip{background:linear-gradient(145deg,#315b82,#173b63 55%,#0b2746);color:#d8f3ff;border-color:#a5dfff55}
+@keyframes techNodePulse{0%,100%{transform:scale(.8);opacity:.65}50%{transform:scale(1.2);opacity:1}}
+@media(max-width:760px){.hero-tech-orbit{width:72px;height:72px;right:2%;bottom:3%}.hero-tech-orbit .tech-chip{width:48px;height:48px;border-radius:12px;font-size:17px}.hero-tech-orbit .tech-chip:before{transform:translate(-28px,-22px)}.hero-tech-orbit .tech-chip:after{transform:translate(28px,22px)}}
+@media(prefers-reduced-motion:reduce){.hero-tech-orbit .tech-node{animation:none}}
