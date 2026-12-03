@@ -390,3 +390,16 @@ input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(
 :root[data-theme=dark] .hero-interface-chip{background:#172844e8;border-color:#8ba4c455;color:#dce7f7}:root[data-theme=dark] .industry-entry-panel{background:radial-gradient(circle at 92% 20%,#7669e52b,transparent 35%),linear-gradient(115deg,#10213a,#0c1b30);border-color:#2d4565}
 @media(max-width:760px){.hero-interface-card{right:0;top:10%;width:190px;padding:14px}.hero-interface-card b{font-size:17px}.hero-interface-chip{top:13%;left:0;font-size:8px}.hero-ribbon{top:40%;height:110px}.hero-visual{min-height:410px}.hero-visual:before{width:140px;height:140px}.hero-visual:after{width:88px;height:88px}}
 @media(prefers-reduced-motion:reduce){.hero-ribbon,.hero-interface-card,.hero-visual:before,.hero-visual:after,.orbit,.orbit.two{animation:none!important}}
+
+/* Photo-led showcase board: distinct images and editorial card composition */
+.industry-card{position:relative;overflow:hidden}
+.industry-card .industry-photo{height:178px;margin:0 0 19px;border-radius:14px;background-size:cover;background-position:center;background-color:var(--soft);position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff30}
+.industry-card .industry-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 48%,#0b1b35a8 100%);opacity:.5}
+.industry-card:nth-child(1) .industry-photo{background-image:linear-gradient(120deg,#253a5840,#182b4a20),url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=78")}
+.industry-card:nth-child(2) .industry-photo{background-image:linear-gradient(120deg,#1e4a5a20,#162c4a30),url("https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=78")}
+.industry-card:nth-child(3) .industry-photo{background-image:linear-gradient(120deg,#542e2430,#14243c20),url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=78")}
+.industry-card:nth-child(4) .industry-photo{background-image:linear-gradient(120deg,#2b3c5520,#17233b20),url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=78")}
+.industry-card:nth-child(5) .industry-photo{background-image:linear-gradient(120deg,#3a315720,#16233d30),url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=78")}
+.industry-card h3{font-family:Georgia,"Times New Roman",serif;font-size:clamp(22px,2vw,28px);font-weight:600;letter-spacing:-.5px}
+.industry-card .industry-stage{font-style:italic}
+:root[data-theme=dark] .industry-card .industry-photo{box-shadow:inset 0 0 0 1px #ffffff20}
