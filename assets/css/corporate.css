@@ -351,3 +351,20 @@ input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(
 @keyframes dvnmAurora{from{transform:translate3d(0,0,0) rotate(-8deg)}to{transform:translate3d(-30px,24px,0) rotate(7deg)}}
 @media(max-width:760px){.hero{padding-top:62px}.hero:before{width:120vw;height:480px;right:-40%;top:-15%}.hero:after{left:15%;bottom:-320px}.hero-visual{min-height:400px}.photo-orb-one{width:76px;height:76px;left:0}.photo-orb-two{width:52px;height:52px}.hero h1{letter-spacing:-2.5px}}
 @media(prefers-reduced-motion:reduce){.hero:before,.photo-orb-one,.photo-orb-two{animation:none!important}}
+
+/* Editorial image treatment for the DVNM Pro product feature. */
+.pro-product-card{overflow:hidden;position:relative}
+.pro-product-photo{height:142px;margin:-22px -22px 18px;overflow:hidden;background:var(--soft)}
+.pro-product-photo img{width:100%;height:100%;object-fit:cover;transition:transform .55s}
+.pro-product-card:hover .pro-product-photo img{transform:scale(1.045)}
+.pro-product-card h3{font-family:"Playfair Display",Georgia,serif;font-size:25px;letter-spacing:-.4px}
+.pro-product-card .card-icon{position:relative;z-index:1}
+.page-hero h1 em{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;color:var(--accent-violet)}
+/* Refined mobile navigation panel */
+@media(max-width:800px){
+ .primary-nav{background:color-mix(in srgb,var(--surface) 96%,transparent);border-bottom:1px solid var(--line);box-shadow:0 24px 50px #061b3124;backdrop-filter:blur(18px);padding:18px 24px 24px}
+ .primary-nav>a{font-size:14px;padding:15px 2px}
+ .primary-nav>a:after{display:none}
+ .nav-actions .button{width:100%;justify-content:center}
+ .mobile-toggle{border-radius:12px;background:var(--soft);border-color:var(--line)}
+}
