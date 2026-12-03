@@ -4,7 +4,7 @@
   const installParticleField=()=>{
     if(document.getElementById("dvnm-particle-field")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     const canvas=document.createElement("canvas");canvas.id="dvnm-particle-field";canvas.setAttribute("aria-hidden","true");
-    Object.assign(canvas.style,{position:"fixed",inset:"0",width:"100%",height:"100%",pointerEvents:"none",zIndex:"2",opacity:document.documentElement.dataset.theme==="dark"?"0.62":"0.24"});
+    Object.assign(canvas.style,{position:"fixed",inset:"0",width:"100%",height:"100%",pointerEvents:"none",zIndex:"0",opacity:document.documentElement.dataset.theme==="dark"?"0.62":"0.24"});
     document.body.prepend(canvas);const ctx=canvas.getContext("2d",{alpha:true});if(!ctx)return;
     let w=0,h=0,dpr=1,last=0,particles=[];
     const resize=()=>{dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);const n=Math.min(72,Math.max(24,Math.round(w*h/20000)));particles=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,r:.6+Math.random()*1.2,vx:(Math.random()-.5)*.15,vy:-.07-Math.random()*.16,a:.2+Math.random()*.4,p:Math.random()*6.28}));};
@@ -13,10 +13,13 @@
       for(let j=i+1;j<particles.length;j++){const q=particles[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<100){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle="rgba("+line+","+(1-d/100)*(dark?.12:.05)+")";ctx.lineWidth=.6;ctx.stroke();}}}requestAnimationFrame(draw);};
     resize();addEventListener("resize",resize,{passive:true});requestAnimationFrame(draw);
   };installParticleField();
-  const qr=$(".site-footer .footer-qr");if(qr){const section=document.createElement("section");section.className="qr-showcase";section.innerHTML='<div class="wrap qr-showcase-inner"><div><span class="eyebrow">STAY CONNECTED</span><h2>Take Davonium with you.</h2><p>Scan the official Davonium QR code to open our website on your phone.</p><a class="text-link" href="https://www.davoniumtech.com/">Visit davoniumtech.com →</a></div><div class="qr-showcase-code"></div></div>';section.querySelector(".qr-showcase-code").append(qr);document.querySelector(".site-footer")?.before(section);}
+  const qr=$(".site-footer .footer-qr");if(qr){const section=document.createElement("section");section.className="qr-showcase";section.setAttribute("aria-labelledby","qr-showcase-title");section.innerHTML='<div class="wrap qr-showcase-inner"><div class="qr-showcase-copy"><span class="eyebrow">DAVONIUM · SCAN & CONNECT</span><h2 id="qr-showcase-title">One scan brings you to Davonium.</h2><p>Open your phone camera or QR scanner and point it at the code. The complete Davonium website is one scan away.</p><a class="text-link" href="https://www.davoniumtech.com/">Open the website now →</a></div><div class="qr-showcase-code"><span class="qr-scan-label">SCAN TO VISIT</span></div></div>';section.querySelector(".qr-showcase-code").append(qr);document.querySelector(".site-footer")?.before(section);}
   const reject=$('[data-cookie-choice="reject"]'),agree=$('[data-cookie-choice="accept"]');if(reject)reject.textContent="Reject";if(agree)agree.textContent="Agree";$('[data-cookie-choice="custom"]')?.remove();
-  toggle?.addEventListener("click",()=>{const opened=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(opened));toggle.setAttribute("aria-label",opened?"Close navigation":"Open navigation");});
-  $$(".primary-nav a").forEach(a=>a.addEventListener("click",()=>{nav?.classList.remove("open");toggle?.setAttribute("aria-expanded","false");}));
+  const setMenu=open=>{if(!nav||!toggle)return;nav.classList.toggle("open",open);toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");toggle.textContent=open?"×":"☰";};
+  toggle?.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();setMenu(!nav.classList.contains("open"));});
+  nav?.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false);});
+  document.addEventListener("click",e=>{if(nav?.classList.contains("open")&&!nav.contains(e.target)&&!toggle?.contains(e.target))setMenu(false);});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav?.classList.contains("open")){setMenu(false);toggle?.focus();}});
 
   const banner=$("#cookie-banner"), prefsKey="davonium-storage-preferences";
   const readPrefs=()=>{try{return JSON.parse(localStorage.getItem(prefsKey)||"null")}catch{return null}};
