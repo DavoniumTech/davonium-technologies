@@ -13,6 +13,7 @@ const CORE = [
   "./assets/css/corporate.css",
   "./assets/css/support-widget.css",
   "./assets/css/pwa.css",
+  "./assets/css/visual-system.css",
   "./assets/js/corporate.js",
   "./assets/js/support-widget.js",
   "./assets/js/pwa-shell.js",
