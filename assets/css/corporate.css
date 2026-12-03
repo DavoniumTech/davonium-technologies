@@ -143,7 +143,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #42a5ff;outline-offset:3p
 
 /* DVNM cosmic visual system: restrained particle ambience and premium night palette. */
 body{position:relative;isolation:isolate;background:var(--surface)}
-body>#dvnm-particle-field{z-index:0!important}
+body>#dvnm-particle-field{z-index:2!important}
 body>.site-header,body>main,body>.site-footer,body>.qr-showcase{position:relative;z-index:1}
 :root[data-theme=dark]{--ink:#edf5ff;--muted:#a9bdd5;--line:#294567;--surface:#08172c;--soft:#102b49;--navy:#030b18;--blue:#59a9ff;--cyan:#42e4e6;--shadow:0 24px 80px rgba(0,0,0,.48);background:#050f20}
 :root[data-theme=dark] body{background:radial-gradient(ellipse at 50% -15%,#12345b 0,transparent 48%),linear-gradient(180deg,#061326,#030b18 68%,#07182b)}
