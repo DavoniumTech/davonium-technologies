@@ -289,3 +289,19 @@ body{font-size:16px;line-height:1.65}
 :root[data-theme=dark] .pricing-table tr{box-shadow:none;border-color:#2a4261}
 :root[data-theme=dark] .pricing-table td:nth-child(2):before{color:var(--ink)}
 :root[data-theme=dark] .referral-cta{background:linear-gradient(120deg,#06172e,#0b3b61)}
+
+/* Homepage hero depth pass: larger sculptural objects, soft lighting and layered motion */
+.hero-visual{min-height:470px;isolation:isolate}
+.hero-visual:before,.hero-visual:after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:42% 58% 61% 39%;filter:drop-shadow(0 24px 32px #1c5d9a22)}
+.hero-visual:before{width:154px;height:154px;left:2%;top:7%;background:radial-gradient(circle at 28% 24%,#ffffff 0,#9be4ff 10%,#2589d9 42%,#123c80 78%,#09244d 100%);box-shadow:inset -18px -20px 30px #071d4a77,inset 12px 12px 24px #ffffffa8,0 25px 55px #1764e844;transform:rotate(-24deg);animation:dvnmHeroFloat 8s ease-in-out infinite}
+.hero-visual:after{width:94px;height:94px;right:3%;bottom:8%;background:radial-gradient(circle at 30% 25%,#fff 0,#a5f2ed 12%,#27b9c6 45%,#08728e 78%,#06465f 100%);box-shadow:inset -12px -14px 20px #063e5e88,inset 8px 8px 18px #ffffffaa,0 18px 40px #16b8cc55;transform:rotate(19deg);animation:dvnmHeroFloat 6.5s ease-in-out infinite reverse}
+.hero-core{width:250px;height:250px;border-radius:54px;background:linear-gradient(145deg,#fff 0%,#eaf4ff 52%,#c8e1fa 100%);box-shadow:0 42px 95px #276bb43d,inset 0 2px 0 #fff;transform:rotate(-5deg);position:relative}
+.hero-core:after{content:"";position:absolute;inset:-13px;border:1px solid #4da5e566;border-radius:62px;transform:rotate(12deg)}
+.hero-core .brand-logo{width:174px;height:174px;flex-basis:174px;border-radius:36px;filter:drop-shadow(0 18px 25px #0a3b7940)}
+.orbit{width:96%;height:72%;border-width:2px;border-color:#4f9de988;box-shadow:0 0 30px #4b9de822}
+.orbit.two{width:112%;height:52%;border-width:2px;border-color:#16b8cc99}
+.float-chip{padding:15px 19px;border-radius:14px;font-size:12px;box-shadow:0 18px 45px #163e7222,0 2px 0 #fff inset}
+.float-chip.top{top:24px;right:-8px}.float-chip.bottom{bottom:22px;left:-8px}
+@keyframes dvnmHeroFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -16px;rotate:7deg}}
+@media(max-width:760px){.hero-visual{min-height:370px}.hero-core{width:200px;height:200px;border-radius:42px}.hero-core .brand-logo{width:140px;height:140px;flex-basis:140px}.hero-visual:before{width:105px;height:105px;left:0;top:5%}.hero-visual:after{width:72px;height:72px;right:0;bottom:6%}.float-chip.top{right:0;top:12px}.float-chip.bottom{left:0;bottom:10px}}
+@media(prefers-reduced-motion:reduce){.hero-visual:before,.hero-visual:after{animation:none}}
