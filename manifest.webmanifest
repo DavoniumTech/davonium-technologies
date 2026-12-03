@@ -24,7 +24,7 @@
       "src": "/assets/icons/davonium-app.svg",
       "sizes": "512x512",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ],
   "prefer_related_applications": false
