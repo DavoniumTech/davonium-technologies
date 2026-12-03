@@ -64,3 +64,48 @@
  .stat span{font-size:9px}
  .stat b{font-size:21px}
 }
+
+/* Workspace refinement: reduce visual spread and strengthen mobile hierarchy */
+.topbar{padding:0 clamp(12px,2.4vw,30px);gap:12px}
+.topbar .brand{min-width:0}
+.topbar-right{flex-wrap:wrap;justify-content:flex-end}
+.app-layout{min-width:0}
+.main-area{width:100%;max-width:1500px;margin:0 auto;padding:clamp(18px,2.5vw,34px) clamp(14px,2.6vw,40px) 64px}
+.page-top{align-items:flex-start;flex-wrap:wrap;margin-bottom:20px}
+.page-top>div{min-width:0}
+.page-top h1{font-size:clamp(23px,2.4vw,31px);letter-spacing:-.8px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{min-width:0;padding:17px}
+.stat b{font-size:clamp(22px,2.5vw,30px);overflow-wrap:anywhere}
+.panel{min-width:0;padding:clamp(14px,1.8vw,22px);border-radius:14px}
+.panel-head{flex-wrap:wrap}
+.table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+table{min-width:620px}
+.field-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.field{min-width:0}
+.field input,.field select,.field textarea{min-width:0}
+.toolbar{align-items:center}
+.toolbar input{min-width:0;flex:1 1 180px}
+.toolbar select{min-width:0;flex:0 1 180px}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.app-layout{grid-template-columns:215px minmax(0,1fr)}}
+@media(max-width:760px){
+ .topbar{height:64px;padding:0 12px}
+ .topbar-right{gap:6px}
+ .role-label{display:none}
+ .app-layout{display:block;min-height:calc(100vh - 64px)}
+ .main-area{padding:18px 13px 48px}
+ .page-top{gap:12px}
+ .page-top h1{font-size:24px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .stat{padding:13px}
+ .stat b{font-size:24px}
+ .split-grid,.editor{grid-template-columns:minmax(0,1fr)}
+ .panel{padding:14px}
+ .panel-head{align-items:flex-start}
+ .field-grid{grid-template-columns:minmax(0,1fr)}
+ .field.full{grid-column:auto}
+ .toolbar{display:grid;grid-template-columns:1fr}
+ .toolbar input,.toolbar select{width:100%;min-width:0}
+ .login-screen{min-height:100svh}
+}
+@media(max-width:380px){.stats{grid-template-columns:1fr}.topbar .brand{font-size:11px}.main-area{padding-inline:10px}}
