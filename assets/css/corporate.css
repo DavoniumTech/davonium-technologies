@@ -274,3 +274,18 @@ body{font-size:16px;line-height:1.65}
 .pricing-category h2{font-size:clamp(25px,3vw,36px)}
 .pricing-terms p{font-size:14px;line-height:1.8}
 @media(max-width:560px){.pricing-table tr{padding:16px;gap:0 10px}.pricing-table td{font-size:14px}.pricing-table td:first-child{font-size:16px}.pricing-toolbar{padding:18px}.currency-switch{width:100%}.currency-choice{flex:1}}
+
+
+/* Final contrast pass for both appearance modes. */
+.quick-contact-inner{flex-direction:column;text-align:center;justify-content:center}
+.quick-contact-actions{justify-content:center}
+.quick-contact-inner>div:first-child{max-width:760px}
+:root[data-theme=dark] .status.warn{background:#493719;color:#ffdda0}
+:root[data-theme=dark] .pricing-note{background:#302718;border-color:#705326;color:#f4dca8}
+:root[data-theme=dark] .float-chip{background:#10243d;color:#e7f0fc;border-color:#355271}
+:root[data-theme=dark] .hero-core{background:linear-gradient(145deg,#18314f,#10233d);border-color:#355271}
+:root[data-theme=dark] .industry-entry-panel{background:linear-gradient(115deg,#142946,#0d1b31)}
+:root[data-theme=dark] .card,:root[data-theme=dark] .detail-card,:root[data-theme=dark] .faq-list details{box-shadow:none}
+:root[data-theme=dark] .pricing-table tr{box-shadow:none;border-color:#2a4261}
+:root[data-theme=dark] .pricing-table td:nth-child(2):before{color:var(--ink)}
+:root[data-theme=dark] .referral-cta{background:linear-gradient(120deg,#06172e,#0b3b61)}
