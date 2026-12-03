@@ -4,7 +4,7 @@
   const el = (tag, cls, text) => { const n=document.createElement(tag); if(cls)n.className=cls; if(text!==undefined)n.textContent=text; return n; };
   const launch=el("button","support-launch");
   launch.type="button"; launch.setAttribute("aria-haspopup","dialog"); launch.setAttribute("aria-controls","dvnm-chat");
-  launch.innerHTML='<span class="support-launch-mark" aria-hidden="true">D</span><span>Chat with support</span><span class="support-launch-arrow" aria-hidden="true">↗</span>';
+  launch.innerHTML='<span class="brand-logo small support-launch-mark" aria-hidden="true"></span><span>Chat with support</span><span class="support-launch-arrow" aria-hidden="true">↗</span>';
   const overlay=el("div","support-overlay"); overlay.id="dvnm-chat"; overlay.setAttribute("aria-hidden","true");
   const panel=el("section","support-panel"); panel.setAttribute("role","dialog"); panel.setAttribute("aria-modal","true"); panel.setAttribute("aria-labelledby","dvnm-chat-title");
   const head=el("header","support-head"), identity=el("div","support-identity"), actions=el("div","support-head-actions");
@@ -25,7 +25,7 @@
   let busy=false, history=[], previousFocus=null, controller=null;
   const bubble=(kind,text)=>{
     const wrap=el("article","support-message "+kind), body=el("div","support-bubble",text);
-    if(kind==="bot") wrap.append(el("span","support-avatar","D"),body); else wrap.append(body);
+    if(kind==="bot") wrap.append(el("span","brand-logo small support-avatar"),body); else wrap.append(body);
     messages.append(wrap); messages.scrollTop=messages.scrollHeight; return wrap;
   };
   const welcome=()=>bubble("bot","Hello! I’m DVNM Bot, the Davonium Technologies support assistant. What would you like to know about our company, products or services?");
@@ -33,7 +33,7 @@
   const open=()=>{previousFocus=document.activeElement;overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.body.classList.add("chat-open");launch.hidden=true;input.focus();};
   const shut=()=>{if(controller)controller.abort();controller=null;setBusy(false);overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");document.body.classList.remove("chat-open");launch.hidden=false;reset();if(previousFocus&&previousFocus.focus)previousFocus.focus();};
   const setBusy=v=>{busy=v;input.disabled=v;send.disabled=v;clear.disabled=v;panel.classList.toggle("is-thinking",v);};
-  const thinking=()=>{const n=el("article","support-message bot support-thinking");n.innerHTML='<span class="support-avatar">D</span><span class="thinking-orb" aria-hidden="true"><i></i><i></i><i></i></span><span class="thinking-label">DVNM Bot is thinking</span>';messages.append(n);messages.scrollTop=messages.scrollHeight;return n;};
+  const thinking=()=>{const n=el("article","support-message bot support-thinking");n.innerHTML='<span class="brand-logo small support-avatar"></span><span class="thinking-orb" aria-hidden="true"><i></i><i></i><i></i></span><span class="thinking-label">DVNM Bot is thinking</span>';messages.append(n);messages.scrollTop=messages.scrollHeight;return n;};
   welcome(); launch.addEventListener("click",open); close.addEventListener("click",shut); clear.addEventListener("click",reset);
   overlay.addEventListener("click",e=>{if(e.target===overlay)shut();});
   input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,150)+"px";});
