@@ -72,3 +72,11 @@ body.chat-open{overflow:hidden}.support-launch{position:fixed;right:22px;bottom:
 .support-whatsapp:hover{background:#0d7546;border-color:#0d7546}
 .support-whatsapp:focus-visible{outline:3px solid #7ad6aa;outline-offset:3px}
 @media(max-width:520px){.support-head-actions{gap:6px}.support-whatsapp{padding:0 9px;font-size:10px}.support-clear{padding:0 8px;font-size:10px}}
+
+/* Direct WhatsApp shortcut paired with the support launcher */
+.support-launch{right:82px}
+.support-whatsapp-float{position:fixed;right:20px;bottom:24px;z-index:81;width:54px;height:54px;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:#fff;color:#18a957;box-shadow:0 10px 32px #102c2633;transition:transform .2s,box-shadow .2s}
+.support-whatsapp-float svg{width:30px;height:30px}
+.support-whatsapp-float:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 15px 38px #102c2644}
+.support-whatsapp-float:focus-visible{outline:3px solid #18a957;outline-offset:4px}
+@media(max-width:600px){.support-launch{right:72px;bottom:14px;min-height:50px}.support-whatsapp-float{right:12px;bottom:14px;width:50px;height:50px}.support-whatsapp-float svg{width:27px;height:27px}}
