@@ -80,3 +80,9 @@ body.chat-open{overflow:hidden}.support-launch{position:fixed;right:22px;bottom:
 .support-whatsapp-float:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 15px 38px #102c2644}
 .support-whatsapp-float:focus-visible{outline:3px solid #18a957;outline-offset:4px}
 @media(max-width:600px){.support-launch{right:72px;bottom:14px;min-height:50px}.support-whatsapp-float{right:12px;bottom:14px;width:50px;height:50px}.support-whatsapp-float svg{width:27px;height:27px}}
+
+/* One intentional floating support dock: DVNM chat and WhatsApp stay side by side. */
+.support-launch-group{position:fixed;right:22px;bottom:22px;z-index:82;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px)}
+.support-launch-group .support-launch{position:relative;right:auto;bottom:auto;z-index:auto;flex:0 1 auto;white-space:nowrap}
+.support-launch-group .support-whatsapp-float{position:relative;right:auto;bottom:auto;z-index:auto;flex:0 0 54px;width:54px;height:54px}
+@media(max-width:600px){.support-launch-group{right:12px;bottom:14px;gap:8px}.support-launch-group .support-launch{min-height:50px;padding:6px 13px 6px 7px;font-size:12px;gap:8px}.support-launch-group .support-launch-mark{width:32px;height:32px;flex-basis:32px}.support-launch-group .support-whatsapp-float{width:50px;height:50px;flex-basis:50px}}
