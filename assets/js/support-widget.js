@@ -19,6 +19,8 @@
   const send=el("button","support-send"); send.type="submit"; send.setAttribute("aria-label","Send message"); send.innerHTML='<span>Send</span><span aria-hidden="true">↑</span>';
   inputWrap.append(input,send); form.append(inputWrap,el("div","support-composer-note","Text support · Closing the chat clears this conversation"));
   const foot=el("div","support-foot"); foot.innerHTML='Need a person? <a href="mailto:support@davoniumtech.com">support@davoniumtech.com</a>';
+  const suggestions=el("div","support-suggestions");
+  ["What does Davonium do?","Tell me about your products","What services do you offer?","How do I start a project?"].forEach(q=>{const b=el("button","support-suggestion",q);b.type="button";b.addEventListener("click",()=>{input.value=q;form.requestSubmit()});suggestions.append(b)});
   panel.append(head,notice,suggestions,messages,form,foot); overlay.append(panel); document.body.append(launch,overlay);
   let busy=false, history=[], previousFocus=null, controller=null;
   const bubble=(kind,text)=>{
@@ -27,8 +29,6 @@
     messages.append(wrap); messages.scrollTop=messages.scrollHeight; return wrap;
   };
   const welcome=()=>bubble("bot","Hello! I’m DVNM Bot, the Davonium Technologies support assistant. What would you like to know about our company, products or services?");
-  const suggestions=el("div","support-suggestions");
-  ["What does Davonium do?","Tell me about your products","What services do you offer?","How do I start a project?"].forEach(q=>{const b=el("button","support-suggestion",q);b.type="button";b.addEventListener("click",()=>{input.value=q;form.requestSubmit()});suggestions.append(b)});
   const reset=()=>{history=[];messages.replaceChildren();suggestions.hidden=false;welcome();};
   const open=()=>{previousFocus=document.activeElement;overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.body.classList.add("chat-open");launch.hidden=true;input.focus();};
   const shut=()=>{if(controller)controller.abort();controller=null;setBusy(false);overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");document.body.classList.remove("chat-open");launch.hidden=false;reset();if(previousFocus&&previousFocus.focus)previousFocus.focus();};
