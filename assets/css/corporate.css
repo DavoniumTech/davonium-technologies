@@ -49,3 +49,39 @@
 @media(max-width:760px){.hospitality-hero{grid-template-columns:1fr;padding:24px}.hospitality-art{min-height:220px}.menu-grid{grid-template-columns:1fr}}
 
 .footer-socials{display:flex;align-items:center;gap:9px;margin-top:17px}.footer-socials a{width:38px;height:38px;display:grid;place-items:center;border:1px solid #ffffff33;border-radius:11px;color:#dcecff;background:#ffffff0c;transition:background .2s,border-color .2s,transform .2s}.footer-socials a:hover{background:#1764e8;border-color:#6eb5ff;transform:translateY(-2px)}.footer-socials svg{width:18px;height:18px;fill:currentColor}.footer-contact-line{font-size:11px;color:#aebed4;line-height:1.8}.footer-contact-line a{color:inherit}.contact-methods{display:grid;gap:12px;margin:24px 0}.contact-method{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.contact-method-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:var(--soft);color:var(--blue);font-size:18px}.contact-method b{display:block;font-size:12px}.contact-method a{font-size:12px;color:var(--blue);font-weight:700}
+/* Refinement: visible theme control beside the mobile menu */
+.header-controls{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.header-controls .theme-toggle{display:inline-grid;place-items:center}
+@media(min-width:801px){.mobile-toggle{display:none}}
+@media(max-width:800px){.site-header{gap:12px}.header-controls{margin-left:auto}.primary-nav{z-index:42}}
+/* Official contact and social icon row */
+.footer-social{margin-top:18px}
+.footer-social>b{display:block;color:#e8f1ff;font-size:10px;letter-spacing:.7px;margin-bottom:10px}
+.social-links{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.social-links a{width:35px;height:35px;display:grid;place-items:center;border:1px solid #ffffff35;border-radius:10px;color:#dceaff;background:#ffffff0a;transition:background .18s,border-color .18s,transform .18s}
+.social-links a:hover{background:#1764e8;border-color:#5ba3ff;transform:translateY(-2px)}
+.social-links svg{width:17px;height:17px;fill:currentColor}
+.footer-brand>p{margin:10px 0}
+.footer-brand>p a{color:#c9d8ed}
+.footer-brand>p a:hover{color:white}
+/* Full-screen, accessible privacy and storage preferences */
+.cookie-overlay{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:clamp(12px,3vw,28px);background:rgba(3,12,28,.76);backdrop-filter:blur(9px)}
+.cookie-overlay[hidden]{display:none}
+.cookie-backdrop{position:absolute;inset:0}
+.cookie-dialog{position:relative;z-index:1;width:min(760px,100%);max-height:min(88dvh,820px);overflow:auto;padding:clamp(22px,4vw,42px);border:1px solid color-mix(in srgb,var(--line) 80%,#8bbdff);border-radius:24px;background:var(--surface);color:var(--ink);box-shadow:0 34px 110px #0008}
+.cookie-dialog-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.cookie-lock{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--soft);color:var(--blue);font-size:22px}
+.cookie-dialog h2{font:800 clamp(25px,4vw,36px)/1.12 Manrope,sans-serif;letter-spacing:-1.2px;margin:22px 0 10px}
+.cookie-intro{max-width:650px;color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 22px}
+.cookie-options{display:grid;gap:9px}
+.cookie-option{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 16px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
+.cookie-option b{display:block;font-size:12px}
+.cookie-option p{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.6}
+.cookie-option input{width:19px;height:19px;accent-color:var(--blue);flex:0 0 auto}
+.cookie-option.is-unavailable{opacity:.68}
+.cookie-required{white-space:nowrap;color:var(--blue);font-size:10px;font-weight:800}
+.cookie-dialog-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.cookie-dialog-actions button{min-height:44px;padding:0 17px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:11px;font-weight:800}
+.cookie-dialog-actions .cookie-accept{background:var(--blue);border-color:var(--blue);color:#fff}
+.cookie-footnote{margin:17px 0 0;color:var(--muted);font-size:10px;line-height:1.6}
+@media(max-width:560px){.cookie-dialog{padding:22px 17px;border-radius:18px}.cookie-option{align-items:flex-start;padding:13px}.cookie-dialog-actions{display:grid;grid-template-columns:1fr}.cookie-dialog-actions button{width:100%}}
