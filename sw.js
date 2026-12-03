@@ -1,4 +1,4 @@
-const CACHE_NAME = "davonium-shell-v6";
+const CACHE_NAME = "davonium-shell-v7";
 const SHELL = [
   "./",
   "./index.html",
@@ -8,6 +8,16 @@ const SHELL = [
   "./showcase.html",
   "./knowledge.html",
   "./contact.html",
+  "./docs/index.html",
+  "./docs/guides/company-overview.html",
+  "./docs/guides/getting-started.html",
+  "./docs/guides/services-and-scope.html",
+  "./docs/guides/product-status.html",
+  "./docs/guides/security-privacy.html",
+  "./docs/guides/website-quality-seo.html",
+  "./docs/guides/support-and-contact.html",
+  "./docs/guides/pwa-installation.html",
+  "./docs/guides/hospitality-showcase.html",
   "./offline.html",
   "./manifest.webmanifest",
   "./showcase/hospitality/index.html",
@@ -19,7 +29,9 @@ const SHELL = [
   "./assets/js/corporate.js",
   "./assets/js/support-widget.js",
   "./assets/js/pwa-shell.js",
-  "./assets/icons/davonium-app.svg"
+  "./assets/icons/davonium-app.svg",
+  "./assets/qr/davonium-website.svg",
+  "./assets/qr/hospitality-showcase.svg"
 ];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
