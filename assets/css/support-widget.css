@@ -46,3 +46,12 @@ body.chat-open{overflow:hidden}.support-launch{position:fixed;right:22px;bottom:
 .support-contact-link{display:inline-flex;align-items:center;padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--blue);font-size:11px;font-weight:800;text-decoration:none}
 .support-contact-link:hover{border-color:var(--blue);background:var(--soft)}.support-bubble a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px){.support-contact-card{margin-left:0;max-width:100%}.support-contact-link{font-size:10px;padding:7px 9px}}
+
+/* DVNM Bot: keep normal UI quiet; only the active thinking dots animate. */
+.support-avatar,.support-launch-mark{box-shadow:none!important;filter:none!important;animation:none!important}
+.support-launch{box-shadow:0 8px 24px #0b397c28!important}
+.support-launch:hover{box-shadow:0 10px 28px #0b397c35!important}
+.support-message.bot .support-bubble{box-shadow:none!important;filter:none!important}
+.support-contact-card{display:none!important}
+.support-panel.is-thinking .support-identity .brand-logo{animation:none!important;box-shadow:none!important}
+.support-thinking .thinking-orb i{box-shadow:0 0 12px #1b9fe5}
