@@ -46,7 +46,7 @@
   form?.addEventListener("submit",async e=>{
     e.preventDefault();const status=$("#enquiry-status"),submit=form.querySelector("button[type=submit]");
     if(!window.DAVONIUM_BACKEND){status.textContent="The enquiry service is not configured.";return}
-    submit.disabled=true;status.textContent="Sending your enquiry securely…";
+    submit.disabled=true;form.setAttribute("aria-busy","true");submit.dataset.originalLabel=submit.textContent;submit.textContent="Sending…";status.textContent="Sending your enquiry securely…";
     const data=Object.fromEntries(new FormData(form).entries());
     data.privacy_consent=$("#privacy-consent")?.checked||false;data.marketing_opt_in=false;
     data.source_path=location.pathname;data.referrer=document.referrer||"";
@@ -54,7 +54,7 @@
       const response=await fetch(window.DAVONIUM_BACKEND.functionsBaseUrl+"/submit-enquiry",{method:"POST",headers:{"Content-Type":"application/json","apikey":window.DAVONIUM_BACKEND.publishableKey,"Authorization":"Bearer "+window.DAVONIUM_BACKEND.publishableKey},body:JSON.stringify(data)});
       const result=await response.json();if(!response.ok)throw new Error(result.error||"The enquiry could not be sent.");
       form.reset();status.textContent="Thank you. Your enquiry has been received. Our team will follow up using your preferred contact method.";
-    }catch(err){status.textContent=err.message||"We could not send the enquiry. Please email support@davoniumtech.com."}
-    finally{submit.disabled=false}
+    }catch(err){status.textContent=!navigator.onLine?"You appear to be offline. Your details are still in this form. Reconnect and send again, or email support@davoniumtech.com.":(err.message||"We could not send the enquiry. Your details remain in the form. Please email support@davoniumtech.com if the issue continues.")}
+    finally{form.removeAttribute("aria-busy");submit.disabled=false;submit.textContent=submit.dataset.originalLabel||"Send enquiry →";}
   });
 })();
