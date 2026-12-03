@@ -34,7 +34,7 @@ DVNM Bot is a company-support assistant, not a general-purpose chatbot.
 
 The in-memory cache is local to each Edge Function instance; it is not a shared Redis cache.
 
-The visitor limit is 10 requests per visitor per day with a 10-second cooldown. The provider budget remains capped at 35 AI calls per day and 15 per minute to preserve headroom under OpenRouter's free-tier limits. The current free-model fallback chain starts with NVIDIA Nemotron 3 Ultra, then ERNIE 5.5 Flash Preview, then OpenRouter's free router. Availability and quality can vary by provider.
+The visitor limit is 10 requests per visitor per day with a 5-second cooldown. The provider budget remains capped at 35 AI calls per day and 15 per minute to preserve headroom under OpenRouter's free-tier limits. The current free-model fallback chain starts with NVIDIA Nemotron 3 Ultra, then ERNIE 5.5 Flash Preview, then OpenRouter's free router. Availability and quality can vary by provider.
 
 ## Private staff workspace
 Open /admin/ after deployment. Access requires an active Supabase Auth account registered in admin_users.
