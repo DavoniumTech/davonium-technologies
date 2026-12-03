@@ -9,12 +9,19 @@
   let preferences=readPrefs();
   const theme=$(".theme-toggle");
   const applyTheme=value=>{
-    document.documentElement.dataset.theme=value;
-    if(theme)theme.setAttribute("aria-label",value==="dark"?"Switch to light mode":"Switch to dark mode");
-    if(preferences?.functional){try{localStorage.setItem("davonium-theme",value)}catch{}}
+    const next=value==="dark"?"dark":"light";
+    document.documentElement.dataset.theme=next;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content",next==="dark"?"#09172b":"#f7f9fd");
+    if(theme){
+      theme.setAttribute("aria-label",next==="dark"?"Switch to light mode":"Switch to dark mode");
+      theme.setAttribute("aria-pressed",String(next==="dark"));
+      theme.setAttribute("title",next==="dark"?"Switch to light mode":"Switch to dark mode");
+      theme.textContent=next==="dark"?"☀":"☾";
+    }
+    try{localStorage.setItem("davonium-theme",next)}catch{}
   };
   let initialTheme="light";
-  if(preferences?.functional){try{initialTheme=localStorage.getItem("davonium-theme")||"light"}catch{}}
+  try{initialTheme=localStorage.getItem("davonium-theme")==="dark"?"dark":"light"}catch{}
   applyTheme(initialTheme);
   theme?.addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
 
@@ -37,8 +44,7 @@
     preferences={essential:true,functional:choice==="accept"||choice==="custom",analytics:false,marketing:false,updatedAt:new Date().toISOString()};
     if(choice==="custom")preferences.functional=!!$("#cookie-functional")?.checked;
     try{localStorage.setItem(prefsKey,JSON.stringify(preferences))}catch{}
-    if(!preferences.functional){try{localStorage.removeItem("davonium-theme")}catch{}}
-    applyTheme(preferences.functional?document.documentElement.dataset.theme:"light");
+    applyTheme(document.documentElement.dataset.theme);
     closePrefs();
   }));
 
