@@ -116,6 +116,14 @@
   $("login-form").addEventListener("submit",async e=>{e.preventDefault();$("login-status").textContent="Signing in…";const {data,error}=await db.auth.signInWithPassword({email:$("login-email").value,password:$("login-password").value});if(error){$("login-status").textContent=error.message;return}await start(data.session)});
   $("signout").addEventListener("click",async()=>{await db.auth.signOut();role="";showLogin()});
   $("workspace-nav").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(b)activate(b.dataset.view)});
+  const layout=document.querySelector(".app-layout"),sidebarToggle=$("sidebar-toggle"),sidebarBackdrop=$("sidebar-backdrop");
+  const closeSidebar=()=>{layout?.classList.remove("sidebar-open");sidebarToggle?.setAttribute("aria-expanded","false");sidebarToggle?.setAttribute("aria-label","Open workspace navigation")};
+  sidebarToggle?.addEventListener("click",()=>{const open=layout.classList.toggle("sidebar-open");sidebarToggle.setAttribute("aria-expanded",String(open));sidebarToggle.setAttribute("aria-label",open?"Close workspace navigation":"Open workspace navigation")});
+  sidebarBackdrop?.addEventListener("click",closeSidebar);
+  $("workspace-nav").addEventListener("click",e=>{if(e.target.closest("[data-view]"))closeSidebar()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSidebar()});
+  window.addEventListener("resize",()=>{if(window.innerWidth>760)closeSidebar()});
+
   $("refresh-view").addEventListener("click",()=>loadView(currentView).then(()=>setStatus("Workspace refreshed.")).catch(e=>setStatus(e.message)));
   $("theme-toggle").addEventListener("click",()=>{const v=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=v;try{localStorage.setItem("davonium-admin-theme",v)}catch{}});
   try{document.documentElement.dataset.theme=localStorage.getItem("davonium-admin-theme")||"light"}catch{}
