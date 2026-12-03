@@ -7,7 +7,7 @@
     Object.assign(canvas.style,{position:"fixed",inset:"0",width:"100%",height:"100%",pointerEvents:"none",zIndex:"0",opacity:document.documentElement.dataset.theme==="dark"?"0.68":"0.32"});
     document.body.prepend(canvas);const ctx=canvas.getContext("2d",{alpha:true});if(!ctx)return;
     let w=0,h=0,dpr=1,last=0,particles=[];
-    const resize=()=>{dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);const n=Math.min(92,Math.max(34,Math.round(w*h/16500)));particles=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,r:2.15+Math.random()*2.05,vx:(Math.random()-.5)*.15,vy:-.07-Math.random()*.16,a:.26+Math.random()*.42,p:Math.random()*6.28}));};
+    const resize=()=>{dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);const n=Math.min(92,Math.max(34,Math.round(w*h/16500)));particles=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,r:2.65+Math.random()*2.35,vx:(Math.random()-.5)*.15,vy:-.07-Math.random()*.16,a:.26+Math.random()*.42,p:Math.random()*6.28}));};
     const draw=t=>{if(document.hidden){last=t;requestAnimationFrame(draw);return;}if(t-last<32){requestAnimationFrame(draw);return;}last=t;ctx.clearRect(0,0,w,h);const dark=document.documentElement.dataset.theme==="dark",dot=dark?"116,202,255":"37,117,201",line=dark?"85,181,255":"65,143,207";
       for(let i=0;i<particles.length;i++){const p=particles[i];p.x+=p.vx;p.y+=p.vy;if(p.y<-8){p.y=h+8;p.x=Math.random()*w;}if(p.x<-8)p.x=w+8;if(p.x>w+8)p.x=-8;p.p+=.012;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle="rgba("+dot+","+(p.a*(.72+.28*Math.sin(p.p)))+")";ctx.shadowColor="rgba("+dot+",.65)";ctx.shadowBlur=8;ctx.fill();ctx.shadowBlur=0;
       for(let j=i+1;j<particles.length;j++){const q=particles[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<100){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle="rgba("+line+","+(1-d/100)*(dark?.12:.05)+")";ctx.lineWidth=.6;ctx.stroke();}}}requestAnimationFrame(draw);};
@@ -21,6 +21,13 @@
   document.addEventListener("click",e=>{if(nav?.classList.contains("open")&&!nav.contains(e.target)&&!toggle?.contains(e.target))setMenu(false);});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav?.classList.contains("open")){setMenu(false);toggle?.focus();}});
 
+  // Lightweight, one-time reveal for a calmer sense of depth while scrolling.
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){
+    const revealTargets=$(".section,.page-hero,.industry-entry-panel,.cta-band,.pro-section");
+    revealTargets.forEach(node=>node.classList.add("dvnm-reveal"));
+    const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target);}}),{threshold:.08,rootMargin:"0px 0px -35px 0px"});
+    revealTargets.forEach(node=>revealObserver.observe(node));
+  }
   const banner=$("#cookie-banner"), prefsKey="davonium-storage-preferences";
   const readPrefs=()=>{try{return JSON.parse(localStorage.getItem(prefsKey)||"null")}catch{return null}};
   let preferences=readPrefs();
