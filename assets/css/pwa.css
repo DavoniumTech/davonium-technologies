@@ -19,7 +19,10 @@
 .pwa-universe:before{content:"";position:absolute;inset:8%;border-radius:50%;background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 34px,#75caff12 35px 36px,transparent 37px 72px);mask-image:radial-gradient(ellipse,black 10%,transparent 72%);animation:universeBreath 7s ease-in-out infinite}
 .pwa-nebula{background:conic-gradient(from 20deg,transparent,#1687ff45 12%,transparent 28%,#27d8e533 42%,transparent 58%,#a66bff30 76%,transparent);filter:blur(25px)}
 .pwa-ring{width:min(76vw,650px);border-color:#9adfff66;box-shadow:0 0 70px #168bff35,inset 0 0 70px #168bff22}
-.pwa-splash-logo{border-radius:0;background-color:transparent;box-shadow:0 0 46px #36a9ff88,0 0 120px #147aff44}
+.pwa-splash-logo{border-radius:28px;background-color:#071a37;background-image:var(--davonium-logo);background-repeat:no-repeat;background-size:cover;overflow:hidden;box-shadow:0 0 46px #36a9ff88,0 0 120px #147aff44}
 .pwa-splash-content h1{text-shadow:0 0 26px #5bcfff66}
 @keyframes universeBreath{0%,100%{opacity:.28;transform:scale(.94)}50%{opacity:.9;transform:scale(1.04)}}
 @media(prefers-reduced-motion:reduce){.pwa-universe:before{animation:none}}
+
+/* Prevent a white flash before the installed-app launch screen is painted. */
+html.pwa-launching body{background:#020712}html.pwa-launching body>*:not(.pwa-splash){visibility:hidden}html.pwa-launching .pwa-splash{visibility:visible}
