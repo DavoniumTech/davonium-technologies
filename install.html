@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071a37">
+<meta name="description" content="Install Davonium Technologies and understand offline access and browser storage.">
+<link rel="canonical" href="https://www.davoniumtech.com/install.html">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/assets/icons/davonium-app.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/davonium-app-192.svg">
+<link rel="stylesheet" href="/assets/css/brand.css">
+<link rel="stylesheet" href="/assets/css/corporate.css">
+<link rel="stylesheet" href="/assets/css/pwa.css">
+<script src="/assets/js/corporate.js" defer></script>
+<script src="/assets/js/pwa-shell.js" defer></script>
+<title>Install Davonium | Davonium Technologies</title>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Davonium Technologies home"><span class="brand-logo"></span><span class="brand-copy">Davonium<br><b>Technologies</b><small>USEFUL TECHNOLOGY, BUILT WITH CARE</small></span></a>
+  <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+    <a href="/">Home</a><a href="/products.html">Products</a><a href="/services.html">Services</a><a href="/showcase.html">Showcase</a><a href="/docs/index.html">Docs</a>
+  </nav>
+  <div class="header-controls">
+    <button class="theme-toggle" type="button" aria-label="Switch theme">☾</button>
+    <button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">☰</button>
+  </div>
+</header>
+<main id="main" class="wrap install-page">
+  <div class="install-intro">
+    <span class="eyebrow">DAVONIUM · APP INSTALLATION</span>
+    <h1>Take Davonium with you.</h1>
+    <p class="install-lead">Install the website as an app for a cleaner launch experience and quicker access. The browser controls the final installation confirmation, so you stay in control.</p>
+  </div>
+
+  <div class="install-grid">
+    <section class="install-card">
+      <h2>Quick install</h2>
+      <p id="install-status" role="status">When your browser confirms that installation is available, an Install Davonium panel appears at the bottom of the page. Tap Install to open the browser's own confirmation.</p>
+      <ol>
+        <li><strong>Android · Chrome or Edge:</strong> use the Install Davonium panel, or open the browser menu and choose Install app / Add to Home screen.</li>
+        <li><strong>iPhone or iPad · Safari:</strong> tap Share, choose Add to Home Screen, enable Open as Web App if offered, then tap Add.</li>
+        <li><strong>Desktop · Chrome or Edge:</strong> use the install icon in the address bar, or open the browser menu and choose Install Davonium.</li>
+      </ol>
+      <div class="install-note">Browsers decide when to offer installation. A first visit may not trigger the prompt immediately; some browsers wait for a little interaction or time on the site. You can always use the browser's own menu.</div>
+    </section>
+
+    <section class="install-card">
+      <h2>Offline access</h2>
+      <p>Davonium saves its essential app shell and selected pages on this device. Pages you open while online can also be saved for a later visit.</p>
+      <ul>
+        <li>The homepage, installation guide and essential styles/scripts are prepared for offline use.</li>
+        <li>Previously opened same-site pages may remain available after your connection drops.</li>
+        <li>WhatsApp, live enquiries, external photographs, web fonts and other online services still need an internet connection.</li>
+      </ul>
+      <div class="install-note">Offline access is a helpful fallback, not a promise that every page or external service works without internet.</div>
+    </section>
+
+    <section class="install-card">
+      <h2>Device storage</h2>
+      <p>Check the browser's available storage and optionally ask it to protect Davonium's saved offline files from routine automatic cleanup.</p>
+      <div class="install-storage-value"><span>Storage used</span><strong id="storage-used">Checking…</strong></div>
+      <div class="install-storage-value"><span>Estimated available quota</span><strong id="storage-quota">Checking…</strong></div>
+      <div class="install-storage-value"><span>Persistent storage</span><strong id="storage-persisted">Checking…</strong></div>
+      <div class="install-storage-actions">
+        <button id="storage-allow" type="button">Allow more reliable storage</button>
+        <button id="storage-decline" type="button">Not now</button>
+      </div>
+      <p id="storage-status" class="install-note" role="status">No storage permission has been requested. Choose Allow only if you want the browser to try to preserve this site's offline data.</p>
+    </section>
+
+    <section class="install-card">
+      <h2>Your choice and privacy</h2>
+      <p>Installing Davonium is optional. You can dismiss the install panel, decline the browser's install prompt, or remove the installed app later using your device's normal app controls.</p>
+      <p>Persistent storage is also optional. The browser may approve or decline the request. This setting does not upload your files or grant Davonium access to other apps or device storage.</p>
+      <a class="button" href="/">Return to Davonium</a>
+    </section>
+  </div>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="footer-bottom"><span>© <span id="year"></span> Davonium Technologies.</span><span>Useful Technology, Built with Care.</span></div></div></footer>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const formatBytes = value => {
+    if (!Number.isFinite(value)) return "Not available";
+    const units = ["B","KB","MB","GB"];
+    let n = value, i = 0;
+    while (n >= 1024 && i < units.length - 1) { n /= 1024; i++; }
+    return n.toFixed(i === 0 ? 0 : 1) + " " + units[i];
+  };
+  async function refreshStorage() {
+    if (!navigator.storage || !navigator.storage.estimate) {
+      byId("storage-used").textContent = "Not supported";
+      byId("storage-quota").textContent = "Not supported";
+      byId("storage-persisted").textContent = "Not supported";
+      byId("storage-status").textContent = "This browser does not expose storage estimates. Davonium can still use normal browser caching.";
+      byId("storage-allow").disabled = true;
+      return;
+    }
+    try {
+      const estimate = await navigator.storage.estimate();
+      byId("storage-used").textContent = formatBytes(estimate.usage);
+      byId("storage-quota").textContent = formatBytes(estimate.quota);
+      if (navigator.storage.persisted) {
+        const persisted = await navigator.storage.persisted();
+        byId("storage-persisted").textContent = persisted ? "Already protected" : "Not protected";
+        if (persisted) byId("storage-status").textContent = "The browser already reports persistent storage for this site.";
+      } else {
+        byId("storage-persisted").textContent = "Not supported";
+      }
+    } catch (_) {
+      byId("storage-used").textContent = "Unavailable";
+      byId("storage-quota").textContent = "Unavailable";
+      byId("storage-persisted").textContent = "Unknown";
+    }
+  }
+  byId("storage-allow").addEventListener("click", async () => {
+    if (!navigator.storage || !navigator.storage.persist) {
+      byId("storage-status").textContent = "This browser does not support a persistent-storage request. Normal offline caching can still work.";
+      return;
+    }
+    byId("storage-status").textContent = "Asking the browser to preserve this site's offline data…";
+    try {
+      const granted = await navigator.storage.persist();
+      byId("storage-persisted").textContent = granted ? "Protected" : "Not granted";
+      byId("storage-status").textContent = granted
+        ? "The browser approved persistent storage for Davonium."
+        : "The browser did not grant persistent storage. You can continue using the site normally.";
+    } catch (_) {
+      byId("storage-status").textContent = "The browser could not complete the request. No change was made.";
+    }
+    refreshStorage();
+  });
+  byId("storage-decline").addEventListener("click", () => {
+    byId("storage-status").textContent = "No storage permission was requested. Davonium will continue using normal browser storage.";
+  });
+  byId("year").textContent = new Date().getFullYear();
+  refreshStorage();
+})();
+</script>
+</body>
+</html>
