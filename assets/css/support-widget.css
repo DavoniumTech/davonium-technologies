@@ -28,3 +28,16 @@ body.chat-open{overflow:hidden}.support-launch{position:fixed;right:22px;bottom:
 @keyframes dvnmOrbWave{0%{opacity:.8;transform:scale(.75)}100%{opacity:0;transform:scale(1.65)}}
 @media(max-width:600px){.support-panel{height:100dvh}.support-head{padding-left:14px;padding-right:12px}.support-messages{padding-bottom:20px}.support-form{padding-bottom:max(8px,env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.support-thinking .thinking-orb,.support-thinking .thinking-orb:before,.support-thinking .thinking-orb:after{animation:none}}
+
+
+.support-launch-mark{background-image:var(--davonium-logo);background-size:cover;background-position:center;background-color:#fff;border-radius:50%;box-shadow:0 0 22px #9eeeffaa}
+.support-avatar{width:32px;height:32px;flex:0 0 32px;border-radius:10px;background-image:var(--davonium-logo);background-size:cover;background-position:center;background-color:var(--surface);box-shadow:0 0 18px #168be733}
+.support-suggestions{width:min(900px,100%);margin:0 auto;padding:16px clamp(18px,4vw,36px) 0;display:flex;flex-wrap:wrap;gap:9px}
+.support-suggestions[hidden]{display:none}
+.support-suggestion{min-height:40px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:11px;font-weight:700;transition:border-color .2s,background .2s,transform .2s}
+.support-suggestion:hover{border-color:#64b5ef;background:var(--soft);transform:translateY(-1px)}
+.support-panel.is-thinking .support-identity .brand-logo{animation:dvnmLogoGlow 1.4s ease-in-out infinite}
+.support-panel.is-thinking .support-avatar{animation:dvnmLogoGlow 1.4s ease-in-out infinite}
+@keyframes dvnmLogoGlow{0%,100%{box-shadow:0 0 8px #1b9fe544;filter:saturate(.9)}50%{box-shadow:0 0 26px #27bfffaa,0 0 48px #168bff44;filter:saturate(1.35)}}
+@media(max-width:600px){.support-suggestions{padding:12px 13px 0;gap:7px}.support-suggestion{min-height:42px;padding:9px 12px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.support-panel.is-thinking .support-identity .brand-logo,.support-panel.is-thinking .support-avatar{animation:none}}
