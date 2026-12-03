@@ -627,3 +627,69 @@ input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(
   .hero:before,.page-hero:before,.hero:after,.page-hero:after{animation:none!important}
   .primary-nav>a,.primary-nav>a:after,.hero-core .brand-logo{transition:none!important}
 }
+
+
+/* DAVONIUM EXPERIENCE LAYER
+   CSS-only depth, soft wave lighting and restrained motion. No animation library. */
+:root{
+  --dvnm-violet:#8066ff;
+  --dvnm-blue:#287ceb;
+  --dvnm-cyan:#20d4d0;
+  --dvnm-gradient:linear-gradient(105deg,var(--dvnm-violet),var(--dvnm-blue) 52%,var(--dvnm-cyan));
+  --dvnm-ease:cubic-bezier(.2,.75,.25,1);
+}
+.hero h1 em,.page-hero h1 em,.section-heading h2 em,.section-title em{
+  background:var(--dvnm-gradient);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero{isolation:isolate}
+.hero:before,.hero:after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;
+}
+.hero:before{
+  width:min(76vw,900px);height:230px;left:-16%;bottom:-150px;
+  border:1px solid #3b9ce522;
+  box-shadow:0 -14px 0 -13px #3b9ce51a,0 -30px 0 -29px #3b9ce518,
+             0 -48px 0 -47px #3b9ce514,0 -68px 0 -67px #3b9ce510;
+  transform:rotate(-8deg);
+}
+.hero:after{
+  width:min(55vw,620px);height:170px;right:-13%;top:-115px;
+  border:1px solid #20bfcf25;
+  box-shadow:0 16px 0 -15px #20bfcf20,0 34px 0 -33px #20bfcf18,
+             0 54px 0 -53px #20bfcf14;
+  transform:rotate(-13deg);
+}
+:root[data-theme=dark] .hero:before{border-color:#69b8ff24;box-shadow:0 -14px 0 -13px #69b8ff18,0 -30px 0 -29px #69b8ff14,0 -48px 0 -47px #69b8ff10}
+:root[data-theme=dark] .hero:after{border-color:#20d4d025}
+.hero-core,.hero-core .brand-logo{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.hero-core .brand-logo{filter:drop-shadow(0 16px 26px rgba(30,104,190,.2))!important}
+.orbit{border-color:color-mix(in srgb,var(--blue) 34%,transparent);opacity:.72}
+.orbit.two{border-color:color-mix(in srgb,var(--cyan) 36%,transparent);opacity:.72}
+.card,.industry-card,.detail-card,.pro-service,.pro-discipline-card{
+  transform-style:preserve-3d;transition:transform .28s var(--dvnm-ease),border-color .28s var(--dvnm-ease),box-shadow .28s var(--dvnm-ease);
+}
+.button{position:relative;isolation:isolate;overflow:hidden;transition:transform .22s var(--dvnm-ease),box-shadow .22s var(--dvnm-ease),background .22s}
+.button:after{
+  content:"";position:absolute;inset:-2px auto -2px -55%;width:36%;
+  background:linear-gradient(90deg,transparent,#ffffff40,transparent);
+  transform:skewX(-20deg);transition:left .55s var(--dvnm-ease);pointer-events:none;z-index:-1;
+}
+@media(hover:hover) and (pointer:fine){
+  .card:hover,.industry-card:hover,.detail-card:hover,.pro-service:hover,.pro-discipline-card:hover{
+    transform:translateY(-5px) perspective(900px) rotateX(.7deg);
+    box-shadow:0 18px 42px rgba(20,54,100,.10);
+  }
+  .button:hover:after{left:125%}
+  .hero-visual .orbit{animation:dvnmOrbitDrift 24s ease-in-out infinite alternate}
+  .hero-visual .orbit.two{animation-duration:30s;animation-direction:alternate-reverse}
+}
+@keyframes dvnmOrbitDrift{from{transform:rotate(-25deg) translateY(-3px)}to{transform:rotate(-21deg) translateY(5px)}}
+@media(max-width:760px){
+  .hero:before,.hero:after{opacity:.55}
+  .hero-visual .orbit{animation:none!important}
+  .card,.industry-card,.detail-card,.pro-service,.pro-discipline-card{transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
