@@ -132,7 +132,8 @@
 }
 @media(max-width:380px){.pro-art{height:195px!important}.pro-steps{grid-template-columns:minmax(0,1fr)!important}.pro-copy h1{font-size:39px!important}}
 @media(prefers-reduced-motion:reduce){.pro-page *{animation:none!important;transition:none!important}}
-</style></style></head>
+</style></style><style id="dvnm-pro-mobile-motion-control">@media(max-width:760px){.pro-page *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style>
+</head>
 <body class="pro-page">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><a class="brand" href="index.html" aria-label="Davonium Technologies home"><span class="brand-logo"></span><span class="brand-copy">Davonium<br><b>Technologies</b><small>USEFUL TECHNOLOGY, BUILT WITH CARE</small></span></a>
@@ -171,5 +172,3 @@
 (()=>{const form=document.getElementById("pro-enquiry-form");if(!form)return;form.addEventListener("submit",e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form);const msg=["Hello Davonium Technologies, I would like to discuss a DVNM Pro professional-services project.","Name: "+d.get("name"),"Area: "+d.get("interest"),"Goal: "+d.get("message")].join("\n");const status=document.getElementById("pro-form-status");if(status)status.textContent="WhatsApp is opening with your prepared enquiry. Review it and send when ready.";window.open("https://wa.me/2348022027903?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");});})();
 </script></body></html>
 
-
-<style id="dvnm-pro-mobile-motion-control">@media(max-width:760px){.pro-page *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}</style>
