@@ -116,11 +116,18 @@
   $("login-form").addEventListener("submit",async e=>{e.preventDefault();$("login-status").textContent="Signing in…";const {data,error}=await db.auth.signInWithPassword({email:$("login-email").value,password:$("login-password").value});if(error){$("login-status").textContent=error.message;return}await start(data.session)});
   $("signout").addEventListener("click",async()=>{await db.auth.signOut();role="";showLogin()});
   const appLayout=document.querySelector(".app-layout");
-  const sidebarToggle=$("sidebar-toggle"),sidebarBackdrop=$("sidebar-backdrop");
-  const closeSidebar=()=>{appLayout?.classList.remove("sidebar-open");sidebarToggle?.setAttribute("aria-expanded","false");sidebarToggle?.setAttribute("aria-label","Open workspace navigation")};
-  sidebarToggle?.addEventListener("click",()=>{const opened=appLayout.classList.toggle("sidebar-open");sidebarToggle.setAttribute("aria-expanded",String(opened));sidebarToggle.setAttribute("aria-label",opened?"Close workspace navigation":"Open workspace navigation")});
+  const sidebarToggle=$("sidebar-toggle"),sidebarBackdrop=$("sidebar-backdrop"),sidebar=$("workspace-sidebar");
+  const setSidebarOpen=opened=>{
+    if(window.innerWidth>760){appLayout?.classList.remove("sidebar-open");sidebar?.setAttribute("aria-hidden","false");sidebarToggle?.setAttribute("aria-expanded","false");return;}
+    appLayout?.classList.toggle("sidebar-open",opened);
+    sidebar?.setAttribute("aria-hidden",String(!opened));
+    sidebarToggle?.setAttribute("aria-expanded",String(opened));
+    sidebarToggle?.setAttribute("aria-label",opened?"Close workspace navigation":"Open workspace navigation");
+  };
+  const closeSidebar=()=>setSidebarOpen(false);
+  sidebarToggle?.addEventListener("click",()=>setSidebarOpen(!appLayout.classList.contains("sidebar-open")));
   sidebarBackdrop?.addEventListener("click",closeSidebar);
-  window.addEventListener("resize",()=>{if(window.innerWidth>760)closeSidebar()});
+  window.addEventListener("resize",()=>setSidebarOpen(false));
   $("workspace-nav").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(b){activate(b.dataset.view);closeSidebar()}});
   document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSidebar()});
 
