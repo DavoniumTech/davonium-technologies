@@ -14,12 +14,9 @@ body{font-synthesis:none;text-rendering:optimizeLegibility}
  animation:dvnmWaves 22s ease-in-out infinite alternate}
 .hero>*,.page-hero>*,.market-hero>*,.learn-hero>*,.estate-hero>*,.table-hero>*{position:relative;z-index:1}
 .hero h1 em,.page-hero h1 em,.market-hero h1 em,.learn-hero h1 em,.estate-hero h1 em{background:linear-gradient(100deg,var(--dvnm-blue),var(--dvnm-violet) 52%,var(--dvnm-cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand-logo{display:inline-block!important;flex:0 0 46px!important;width:46px!important;height:46px!important;border:0!important;border-radius:0!important;background-color:transparent!important;background-image:url("/assets/icons/davonium-d.svg")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important;box-shadow:none!important;filter:drop-shadow(0 4px 8px rgba(23,100,232,.16))!important;overflow:visible!important}
-.brand-logo.small{width:36px!important;height:36px!important;flex-basis:36px!important}
 .hero-core,.hero-core:before,.hero-core:after{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 .hero-core{width:220px;height:220px;display:grid;place-items:center}
-.hero-core .brand-logo{width:180px!important;height:180px!important;flex-basis:180px!important;filter:drop-shadow(0 16px 24px rgba(30,104,190,.2))!important}
-.pwa-splash-logo{width:100px!important;height:100px!important;margin:0 auto 20px!important;border:0!important;border-radius:0!important;background-color:transparent!important;background-image:url("/assets/icons/davonium-d.svg")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important;box-shadow:none!important;filter:drop-shadow(0 12px 24px #2988dc40)!important}
+.hero-core .brand-logo{filter:drop-shadow(0 16px 24px rgba(30,104,190,.2))!important}
 .card,.industry-card,.detail-card,.pro-service,.pro-discipline-card{position:relative;isolation:isolate;overflow:hidden;transform-style:preserve-3d;transition:transform var(--dvnm-motion) cubic-bezier(.2,.72,.2,1),box-shadow var(--dvnm-motion),border-color var(--dvnm-motion),background var(--dvnm-motion)}
 .card:before,.industry-card:before,.detail-card:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(135deg,#7c8cff12,transparent 38%,#16cfc80d 78%);opacity:.8;transition:opacity .3s}
 .card:focus-within,.industry-card:focus-within,.detail-card:focus-within{outline:2px solid color-mix(in srgb,var(--dvnm-blue) 55%,transparent);outline-offset:3px}
