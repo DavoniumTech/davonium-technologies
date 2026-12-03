@@ -62,3 +62,6 @@ body.chat-open{overflow:hidden}.support-launch{position:fixed;right:22px;bottom:
 .support-panel.is-thinking .support-identity .brand-logo,.support-panel.is-thinking .support-avatar{animation:none!important;box-shadow:none!important;filter:none!important}
 .support-message.bot .support-bubble,.support-message.user .support-bubble{box-shadow:none!important;filter:none!important}
 .support-thinking .thinking-orb i{box-shadow:0 0 12px #1b9fe5!important}
+
+.support-identity .brand-logo{box-shadow:none!important;filter:none!important;animation:none!important}
+.support-send:hover,.support-close:hover,.support-clear:hover,.support-suggestion:hover{box-shadow:none!important;filter:none!important}
