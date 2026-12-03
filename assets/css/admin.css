@@ -36,3 +36,31 @@
  .panel-head{align-items:flex-start}
 }
 @media(prefers-reduced-motion:reduce){.sidebar{transition:none}}
+
+
+/* Refined workspace density and responsive content rhythm */
+.main-area{width:100%;max-width:1680px;margin:0 auto;padding-top:28px}
+.panel{box-shadow:0 7px 26px rgba(16,43,83,.045)}
+.stats{align-items:stretch}.stat{min-width:0}
+.table-wrap{max-width:100%;border-radius:10px}
+.table-wrap table{min-width:560px}
+#workspace-nav button{min-height:42px}
+@media(max-width:760px){
+ .main-area{padding:20px 14px 52px}
+ .page-top{gap:12px;flex-wrap:wrap}
+ .page-top>div{min-width:0;flex:1}
+ .page-top .outline-btn{align-self:flex-start}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .split-grid,.editor{grid-template-columns:minmax(0,1fr)}
+ .panel{padding:15px}
+ .toolbar>*{min-width:0;flex:1 1 135px}
+ .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .table-wrap table{min-width:620px}
+}
+@media(max-width:390px){
+ .topbar .outline-btn{padding:8px 9px}
+ .topbar .icon-btn{padding:8px 10px}
+ .stats{gap:7px}
+ .stat span{font-size:9px}
+ .stat b{font-size:21px}
+}
