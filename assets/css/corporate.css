@@ -550,3 +550,80 @@ input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(
   .hero .wrap:after,.page-hero:after,.hero-interface-card,.hero-core .brand-logo{animation:none!important}
   .card,.detail-card,.industry-card,.pro-service,.pro-discipline-card{transition:none!important}
 }
+
+
+/* DAVONIUM VISUAL SYSTEM — expressive surfaces, quiet motion, low-cost rendering. */
+:root{
+  --dvnm-violet:#7566ed;
+  --dvnm-cyan:#21bfd0;
+  --dvnm-sky:#69b8ff;
+  --dvnm-lilac:#b7a9ff;
+  --dvnm-glow:rgba(42,143,220,.16);
+}
+.hero,.page-hero{position:relative;isolation:isolate;overflow:hidden}
+.hero>* ,.page-hero>*{position:relative;z-index:1}
+.hero:before,.page-hero:before{
+  content:"";position:absolute;z-index:0;pointer-events:none;
+  width:min(72vw,820px);height:min(72vw,820px);right:-17%;top:-54%;
+  border-radius:50%;
+  background:conic-gradient(from 20deg,transparent 0 12%,#5d9eff18 20%,transparent 32%,#24c6d118 47%,transparent 60%,#8977ef18 76%,transparent 88%);
+  opacity:.9;animation:dvnmAuraDrift 28s ease-in-out infinite alternate;
+}
+.hero:after,.page-hero:after{
+  content:"";position:absolute;z-index:0;pointer-events:none;inset:0;
+  background:repeating-radial-gradient(ellipse at 76% 46%,transparent 0 34px,#4d9de10c 35px 36px,transparent 37px 68px);
+  mask-image:radial-gradient(ellipse at 76% 46%,#000 0,transparent 65%);
+  opacity:.72;animation:dvnmWaveDrift 34s ease-in-out infinite alternate;
+}
+.hero h1 em,.page-hero h1 em,.section-heading h2 em,.section-title em{
+  background:linear-gradient(100deg,var(--blue) 4%,#557ce8 46%,#17aebd 88%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.eyebrow{color:var(--blue);letter-spacing:1.9px}
+.hero h1{text-wrap:balance}
+.hero .lead,.page-hero p{max-width:64ch}
+.hero-visual{isolation:isolate}
+.hero-core{position:relative;z-index:2}
+.orbit{border-color:color-mix(in srgb,var(--blue) 30%,transparent);opacity:.82}
+.orbit.two{border-color:color-mix(in srgb,var(--cyan) 38%,transparent)}
+.float-chip{border-color:#ffffffb8;box-shadow:0 18px 48px #12375c18,0 1px 0 #fff inset;backdrop-filter:blur(12px)}
+:root[data-theme=dark] .float-chip{background:#102846e8;color:#e8f4ff;border-color:#9bcfff36}
+.section-heading h2,.section-title{ text-wrap:balance }
+.card,.detail-card,.industry-card,.pro-service,.pro-discipline-card{
+  transform-style:preserve-3d;backface-visibility:hidden;
+}
+.card:focus-within,.detail-card:focus-within,.industry-card:focus-within{
+  border-color:color-mix(in srgb,var(--blue) 54%,var(--line));
+  box-shadow:0 14px 38px var(--dvnm-glow);
+}
+.card-icon{background:linear-gradient(145deg,color-mix(in srgb,var(--soft) 70%,white),var(--soft));box-shadow:inset 0 1px 0 #ffffffa8}
+.button{background-image:linear-gradient(110deg,#1764e8,#287de7 54%,#149eae);border-color:transparent;box-shadow:0 10px 24px #1764e82b}
+.button:hover{box-shadow:0 15px 32px #1764e83b}
+.button.secondary{background:transparent;background-image:none;border-color:var(--line)}
+.feature-panel{box-shadow:0 26px 70px #123a6a20}
+.feature-panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-radial-gradient(ellipse at 88% 42%,transparent 0 24px,#ffffff0d 25px 26px,transparent 27px 52px);mask-image:linear-gradient(90deg,transparent,#000)}
+.cta-band{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(112deg,#0b2450,#10568b 62%,#087f91)}
+.cta-band:after{content:"";position:absolute;z-index:-1;width:330px;height:330px;right:-90px;top:-180px;border:1px solid #ffffff2b;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 62px #ffffff06,0 0 0 100px #ffffff04}
+.site-header{backdrop-filter:blur(18px) saturate(1.35)}
+.primary-nav>a{position:relative;transition:color .18s ease}
+.primary-nav>a:after{content:"";position:absolute;left:0;right:100%;bottom:-8px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:right .2s ease}
+.primary-nav>a:hover:after,.primary-nav>a[aria-current=page]:after{right:0}
+@media(hover:hover) and (pointer:fine){
+  .card:hover,.industry-card:hover,.detail-card:hover,.pro-service:hover,.pro-discipline-card:hover{
+    transform:translateY(-5px) rotateX(1deg);
+    box-shadow:0 20px 48px rgba(20,48,85,.12);
+  }
+  .hero-core .brand-logo{transition:transform .45s cubic-bezier(.2,.75,.25,1)}
+  .hero-visual:hover .hero-core .brand-logo{transform:translateY(-5px) rotate(-2deg)}
+}
+@keyframes dvnmAuraDrift{0%{transform:translate3d(0,0,0) rotate(-8deg) scale(.96)}100%{transform:translate3d(-2%,3%,0) rotate(9deg) scale(1.04)}}
+@keyframes dvnmWaveDrift{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-1.5%,1%,0) scale(1.025)}}
+@media(max-width:760px){
+  .hero:before,.page-hero:before{width:125vw;height:125vw;right:-52%;top:-30%;opacity:.55}
+  .hero:after,.page-hero:after{opacity:.38}
+  .hero h1{letter-spacing:-2.2px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero:before,.page-hero:before,.hero:after,.page-hero:after{animation:none!important}
+  .primary-nav>a,.primary-nav>a:after,.hero-core .brand-logo{transition:none!important}
+}
