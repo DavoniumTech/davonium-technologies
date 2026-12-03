@@ -4,7 +4,7 @@
   const installParticleField=()=>{
     if(document.getElementById("dvnm-particle-field")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     const canvas=document.createElement("canvas");canvas.id="dvnm-particle-field";canvas.setAttribute("aria-hidden","true");
-    Object.assign(canvas.style,{position:"fixed",inset:"0",width:"100%",height:"100%",pointerEvents:"none",zIndex:"0",opacity:document.documentElement.dataset.theme==="dark"?"0.62":"0.24"});
+    Object.assign(canvas.style,{position:"fixed",inset:"0",width:"100%",height:"100%",pointerEvents:"none",zIndex:"2",opacity:document.documentElement.dataset.theme==="dark"?"0.62":"0.24"});
     document.body.prepend(canvas);const ctx=canvas.getContext("2d",{alpha:true});if(!ctx)return;
     let w=0,h=0,dpr=1,last=0,particles=[];
     const resize=()=>{dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);const n=Math.min(72,Math.max(24,Math.round(w*h/20000)));particles=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,r:.6+Math.random()*1.2,vx:(Math.random()-.5)*.15,vy:-.07-Math.random()*.16,a:.2+Math.random()*.4,p:Math.random()*6.28}));};
@@ -25,6 +25,7 @@
   const applyTheme=value=>{
     const next=value==="dark"?"dark":"light";
     document.documentElement.dataset.theme=next;
+    const particleCanvas=document.getElementById("dvnm-particle-field");if(particleCanvas)particleCanvas.style.opacity=next==="dark"?"0.62":"0.24";
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content",next==="dark"?"#09172b":"#f7f9fd");
     if(theme){
       theme.setAttribute("aria-label",next==="dark"?"Switch to light mode":"Switch to dark mode");
