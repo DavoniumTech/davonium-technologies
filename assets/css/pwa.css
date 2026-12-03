@@ -138,3 +138,16 @@ html.pwa-launching body{background:#020712}html.pwa-launching body>*:not(.pwa-sp
   box-shadow:none!important;filter:drop-shadow(0 10px 20px #168bff55);
 }
 @media(max-width:520px){.pwa-splash-logo{width:78px;height:78px}}
+
+
+/* Standalone Davonium D: no tile, no black square, no rounded container. */
+.pwa-splash-logo{
+  display:block;width:92px;height:92px;margin:0 auto 18px;
+  border:0!important;border-radius:0!important;
+  background-color:transparent!important;
+  background-image:var(--davonium-logo)!important;
+  background-repeat:no-repeat;background-position:center;background-size:contain;
+  box-shadow:none!important;filter:drop-shadow(0 12px 24px #168bff35);
+  overflow:visible!important;
+}
+.pwa-splash-content .pwa-splash-logo{border:0!important;border-radius:0!important}
