@@ -1,6 +1,7 @@
 (() => {
   const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
   const nav=$("#primary-nav"), toggle=$(".mobile-toggle");
+  const isPricingPage=/\/pricing\.html$/.test(location.pathname);
   const installParticleField=()=>{
     if(document.getElementById("dvnm-particle-field")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     const canvas=document.createElement("canvas");canvas.id="dvnm-particle-field";canvas.setAttribute("aria-hidden","true");
@@ -12,7 +13,7 @@
       for(let i=0;i<particles.length;i++){const p=particles[i];p.x+=p.vx;p.y+=p.vy;if(p.y<-8){p.y=h+8;p.x=Math.random()*w;}if(p.x<-8)p.x=w+8;if(p.x>w+8)p.x=-8;p.p+=.012;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle="rgba("+dot+","+(p.a*(.72+.28*Math.sin(p.p)))+")";ctx.shadowColor="rgba("+dot+",.65)";ctx.shadowBlur=8;ctx.fill();ctx.shadowBlur=0;
       for(let j=i+1;j<particles.length;j++){const q=particles[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<100){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle="rgba("+line+","+(1-d/100)*(dark?.12:.05)+")";ctx.lineWidth=.6;ctx.stroke();}}}requestAnimationFrame(draw);};
     resize();addEventListener("resize",resize,{passive:true});requestAnimationFrame(draw);
-  };installParticleField();
+  };if(!isPricingPage)installParticleField();
   const qr=$(".site-footer .footer-qr");if(qr){const section=document.createElement("section");section.className="qr-showcase";section.setAttribute("aria-labelledby","qr-showcase-title");section.innerHTML='<div class="wrap qr-showcase-inner"><div class="qr-showcase-copy"><span class="eyebrow">DAVONIUM · SCAN & CONNECT</span><h2 id="qr-showcase-title">One scan brings you to Davonium.</h2><p>Open your phone camera or QR scanner and point it at the code. The complete Davonium website is one scan away.</p><a class="text-link" href="https://www.davoniumtech.com/">Open the website now →</a></div><div class="qr-showcase-code"><span class="qr-scan-label">SCAN TO VISIT</span></div></div>';section.querySelector(".qr-showcase-code").append(qr);document.querySelector(".site-footer")?.before(section);}
   const reject=$('[data-cookie-choice="reject"]'),agree=$('[data-cookie-choice="accept"]');if(reject)reject.textContent="Reject";if(agree)agree.textContent="Agree";$('[data-cookie-choice="custom"]')?.remove();
   const setMenu=open=>{if(!nav||!toggle)return;nav.classList.toggle("open",open);toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");toggle.textContent=open?"×":"☰";};
@@ -21,8 +22,33 @@
   document.addEventListener("click",e=>{if(nav?.classList.contains("open")&&!nav.contains(e.target)&&!toggle?.contains(e.target))setMenu(false);});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav?.classList.contains("open")){setMenu(false);toggle?.focus();}});
 
+  // Make linked service, product and industry cards behave like their primary action.
+  const actionableCards=$(".card,.industry-card,.detail-card,.pro-service,.pro-discipline-card");
+  const primaryCardLink=card=>[...card.querySelectorAll("a[href]")].find(link=>{
+    const href=link.getAttribute("href");
+    return href&&href!=="#"&&!href.startsWith("javascript:");
+  });
+  actionableCards.forEach(card=>{
+    const link=primaryCardLink(card);
+    if(!link)return;
+    card.dataset.cardAction="true";
+    card.tabIndex=0;
+    const heading=card.querySelector("h2,h3,h4,b");
+    if(heading&&!card.hasAttribute("aria-label"))card.setAttribute("aria-label","Open "+heading.textContent.trim());
+  });
+  document.addEventListener("click",event=>{
+    const card=event.target.closest("[data-card-action]");
+    if(!card||event.target.closest("a,button,input,select,textarea,summary,label"))return;
+    primaryCardLink(card)?.click();
+  });
+  document.addEventListener("keydown",event=>{
+    if((event.key==="Enter"||event.key===" ")&&event.target.matches("[data-card-action]")){
+      event.preventDefault();primaryCardLink(event.target)?.click();
+    }
+  });
+
   // Lightweight, one-time reveal for a calmer sense of depth while scrolling.
-  if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){
+  if(!isPricingPage&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){
     const revealTargets=$$(".section,.page-hero,.industry-entry-panel,.cta-band,.pro-section");
     revealTargets.forEach(node=>node.classList.add("dvnm-reveal"));
     const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target);}}),{threshold:.08,rootMargin:"0px 0px -35px 0px"});
