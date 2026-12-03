@@ -54,9 +54,9 @@
     try{
       controller=new AbortController();
       const response=await fetch(cfg.functionsBaseUrl+"/dvnm-bot",{method:"POST",signal:controller.signal,headers:{"Content-Type":"application/json","apikey":cfg.publishableKey,"Authorization":"Bearer "+cfg.publishableKey},body:JSON.stringify({message:question,history:priorHistory})});
-      const data=await response.json();wait.remove();if(!response.ok)throw new Error(data.error||"The support assistant is temporarily unavailable.");
-      const answer=data.answer||"I could not prepare an answer. Please email support@davoniumtech.com.";bubble("bot",answer);history.push({role:"assistant",content:answer});
-    }catch(error){wait.remove();if(error.name!=="AbortError"){const message=!navigator.onLine?"You appear to be offline. Reconnect to use live support, or email support@davoniumtech.com.":(error.message||"The assistant is unavailable.")+" You can contact support@davoniumtech.com.";bubble("bot",message);history.push({role:"assistant",content:message});}}
+      const data=await response.json();wait.remove();if(!response.ok||data.daily_limit===true||data.code==="DAILY_LIMIT")throw new Error(data.error||"Live AI usage limit reached.");
+      const answer=data.answer||localAnswer(question);bubble("bot",answer);history.push({role:"assistant",content:answer});
+    }catch(error){wait.remove();if(error.name!=="AbortError"){const message=localAnswer(question);bubble("bot",message);history.push({role:"assistant",content:message});}}
     finally{controller=null;setBusy(false);if(overlay.classList.contains("open"))input.focus();}
   });
 })();
