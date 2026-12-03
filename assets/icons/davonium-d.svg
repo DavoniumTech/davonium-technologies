@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Davonium D logo">
+  <defs>
+    <linearGradient id="davoniumD" x1="70" y1="70" x2="440" y2="440" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7A62FF"/>
+      <stop offset=".48" stop-color="#287CEB"/>
+      <stop offset="1" stop-color="#20D4D0"/>
+    </linearGradient>
+    <linearGradient id="davoniumDHighlight" x1="120" y1="95" x2="365" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity=".34"/>
+      <stop offset=".42" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="1" stop-color="#061A38" stop-opacity=".12"/>
+    </linearGradient>
+    <filter id="davoniumDGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+  </defs>
+  <path d="M94 64H235C364 64 438 137 438 256S364 448 235 448H94V64Z" fill="url(#davoniumD)" fill-rule="evenodd"/>
+  <path d="M188 151V361H235C307 361 345 323 345 256S307 151 235 151H188Z" fill="#FFFFFF" fill-opacity=".0"/>
+  <path d="M94 64H235C364 64 438 137 438 256S364 448 235 448H94V64ZM188 151V361H235C307 361 345 323 345 256S307 151 235 151H188Z" fill="url(#davoniumD)" fill-rule="evenodd"/>
+  <path d="M94 64H235C364 64 438 137 438 256S364 448 235 448H94V64ZM188 151V361H235C307 361 345 323 345 256S307 151 235 151H188Z" fill="url(#davoniumDHighlight)" fill-rule="evenodd"/>
+</svg>
