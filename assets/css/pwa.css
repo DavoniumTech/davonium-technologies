@@ -26,3 +26,16 @@
 
 /* Prevent a white flash before the installed-app launch screen is painted. */
 html.pwa-launching body{background:#020712}html.pwa-launching body>*:not(.pwa-splash){visibility:hidden}html.pwa-launching .pwa-splash{visibility:visible}
+
+/* Davonium launch identity: dimensional technology artwork and useful context. */
+.pwa-splash{background:radial-gradient(ellipse at 50% 44%,#174d80 0,#0a2344 39%,#061326 72%,#030914 100%)}
+.pwa-splash-tech{position:absolute;z-index:0;width:min(82vw,650px);aspect-ratio:320/220;color:#72d9ff;opacity:.48;filter:drop-shadow(0 0 18px #38aaff55);animation:splashTechFloat 7s ease-in-out infinite}
+.pwa-splash-tech svg{width:100%;height:100%;overflow:visible}.pwa-splash-tech rect{filter:drop-shadow(0 0 18px #51c9ff66)}
+.pwa-splash-content{z-index:1;max-width:560px}.pwa-splash-logo{width:82px;height:82px;margin-bottom:18px}
+.pwa-splash-content h1{font-size:clamp(30px,6vw,46px);letter-spacing:4px}
+.pwa-splash-content>p{max-width:440px;margin:13px auto 15px;color:#d2eaff;font-size:clamp(11px,2vw,14px);font-weight:700;letter-spacing:.7px;text-transform:none;line-height:1.7}
+.pwa-splash-purpose{margin:0 auto 23px;color:#7de4e1;font:800 9px/1.7 Manrope,sans-serif;letter-spacing:2px}
+.pwa-splash-purpose i{color:#fff;font-style:normal;padding:0 5px}.pwa-splash-note{display:block;margin-top:12px;color:#a8c7e5;font-size:10px;letter-spacing:.7px}
+@keyframes splashTechFloat{0%,100%{transform:translateY(7px) rotate(-3deg) scale(.96)}50%{transform:translateY(-9px) rotate(2deg) scale(1.02)}}
+@media(max-width:520px){.pwa-splash-tech{width:112vw;opacity:.3}.pwa-splash-content{padding:22px}.pwa-splash-purpose{font-size:8px;letter-spacing:1.3px}}
+@media(prefers-reduced-motion:reduce){.pwa-splash-tech{animation:none}}
