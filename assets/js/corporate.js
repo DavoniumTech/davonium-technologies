@@ -23,7 +23,7 @@
 
   // Lightweight, one-time reveal for a calmer sense of depth while scrolling.
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){
-    const revealTargets=$(".section,.page-hero,.industry-entry-panel,.cta-band,.pro-section");
+    const revealTargets=$$(".section,.page-hero,.industry-entry-panel,.cta-band,.pro-section");
     revealTargets.forEach(node=>node.classList.add("dvnm-reveal"));
     const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target);}}),{threshold:.08,rootMargin:"0px 0px -35px 0px"});
     revealTargets.forEach(node=>revealObserver.observe(node));
