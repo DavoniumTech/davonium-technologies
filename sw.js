@@ -1,5 +1,5 @@
 /* Davonium Technologies PWA service worker — resilient offline shell. */
-const CACHE_NAME = "davonium-shell-v31";
+const CACHE_NAME = "davonium-shell-v32";
 const APP_SCOPE = self.registration.scope;
 const assetUrl = path => new URL(path.replace(/^\.\//, ""), APP_SCOPE).href;
 
@@ -93,7 +93,6 @@ self.addEventListener("install", event => {
     // Cache each file independently: one unavailable optional resource must not
     // prevent the service worker from installing for everyone.
     await Promise.all(CORE.map(path => cacheOne(cache, path)));
-    await Promise.allSettled(OPTIONAL.map(path => cacheOne(cache, path)));
     await self.skipWaiting();
   })());
 });
@@ -117,22 +116,26 @@ self.addEventListener("fetch", event => {
   if (url.pathname.includes("/functions/") || url.pathname.includes("/auth/")) return;
 
   if (request.mode === "navigate") {
+    const cachePromise = caches.open(CACHE_NAME);
+    const refreshPromise = cachePromise.then(async cache => {
+      const response = await fetch(request, { cache: "no-store" });
+      if (response.ok && (response.type === "basic" || response.type === "default")) {
+        await cache.put(request, response.clone()).catch(() => {});
+      }
+      return response;
+    });
+    event.waitUntil(refreshPromise.then(() => {}).catch(() => {}));
     event.respondWith((async () => {
-      const cache = await caches.open(CACHE_NAME);
+      const cache = await cachePromise;
+      const cached = await cache.match(request, { ignoreSearch: true });
+      if (cached) return cached;
       try {
-        const response = await fetch(request, { cache: "no-store" });
-        if (response.ok && (response.type === "basic" || response.type === "default")) {
-          await cache.put(request, response.clone()).catch(() => {});
-        }
-        return response;
+        return await refreshPromise;
       } catch (_) {
-        const exact = await cache.match(request, { ignoreSearch: true });
-        if (exact) return exact;
-
         if (url.pathname.endsWith("/")) {
           const nestedIndex = await cache.match(new URL("index.html", url.href).href);
           if (nestedIndex) return nestedIndex;
-        } else if (!/\.[a-z0-9]{1,8}$/i.test(url.pathname)) {
+        } else if (!/\\.[a-z0-9]{1,8}$/i.test(url.pathname)) {
           const extensionless = await cache.match(url.pathname + ".html");
           if (extensionless) return extensionless;
         }
