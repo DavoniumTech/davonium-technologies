@@ -683,6 +683,164 @@
     "Make a referral on WhatsApp →":"通过 WhatsApp 提交推荐 →"
   });
 
+  const S = {
+  "Skip to content": "Saltar al contenido",
+  "Home": "Inicio",
+  "Products": "Productos",
+  "Services": "Servicios",
+  "Pricing": "Precios",
+  "Showcase": "Muestra",
+  "Docs": "Documentación",
+  "Knowledge": "Conocimiento",
+  "Contact": "Contacto",
+  "Start an enquiry →": "Enviar una consulta →",
+  "Start an enquiry": "Enviar una consulta",
+  "TECHNOLOGY WITH PURPOSE": "TECNOLOGÍA CON PROPÓSITO",
+  "Digital Products,": "Productos digitales,",
+  "Engineered for": "Diseñados para",
+  "Impact.": "Generar impacto.",
+  "Useful Technology, Built with Care.": "Tecnología útil, creada con dedicación.",
+  "We design and engineer websites, software, applications and practical digital experiences that help people and organisations move forward.": "Diseñamos y desarrollamos sitios web, software, aplicaciones y experiencias digitales prácticas que ayudan a las personas y organizaciones a avanzar.",
+  "Explore our services →": "Explora nuestros servicios →",
+  "Tell us what you need": "Cuéntanos qué necesitas",
+  "THE DAVONIUM APPROACH": "EL ENFOQUE DE DAVONIUM",
+  "From a clear idea to a": "De una idea clara a una",
+  "useful experience.": "experiencia útil.",
+  "Strategy · Design · Engineering": "Estrategia · Diseño · Ingeniería",
+  "Built around real people and real work": "Creado para personas y necesidades reales",
+  "TALK TO DAVONIUM": "HABLA CON DAVONIUM",
+  "Need help or ready to start?": "¿Necesitas ayuda o quieres empezar?",
+  "Reach our team directly. You can ask a question, discuss a service or tell us about a project.": "Contacta directamente con nuestro equipo. Puedes hacer una pregunta, hablar sobre un servicio o contarnos tu proyecto.",
+  "OUR PRODUCT FAMILY": "NUESTRA FAMILIA DE PRODUCTOS",
+  "Digital products with a purpose.": "Productos digitales con propósito.",
+  "COMMUNICATION": "COMUNICACIÓN",
+  "LEARNING": "APRENDIZAJE",
+  "WHOLESALE & DISTRIBUTION": "VENTA AL POR MAYOR Y DISTRIBUCIÓN",
+  "EDUCATION": "EDUCACIÓN",
+  "Who it helps:": "A quién ayuda:",
+  "Getting started:": "Cómo empezar:",
+  "Active improvement": "En mejora continua",
+  "In development": "En desarrollo",
+  "Improvement in progress": "Mejoras en curso",
+  "Visit Marvel Chat ↗": "Visitar Marvel Chat ↗",
+  "Visit LectureNex ↗": "Visitar LectureNex ↗",
+  "Explore product details and status →": "Ver detalles y estado de los productos →",
+  "DAVONIUM / ENGINEERING APPROACH": "DAVONIUM / ENFOQUE DE INGENIERÍA",
+  "Choose the outcome.": "Elige el resultado.",
+  "Then choose the technology.": "Después, elige la tecnología.",
+  "Clear scope · Usable design · Responsible delivery": "Alcance claro · Diseño práctico · Entrega responsable",
+  "SOLUTIONS FOR REAL NEEDS": "SOLUCIONES PARA NECESIDADES REALES",
+  "Thoughtful technology.": "Tecnología bien pensada.",
+  "Practical outcomes.": "Resultados prácticos.",
+  "Business websites and digital presence": "Sitios web empresariales y presencia digital",
+  "Product catalogues and ordering journeys": "Catálogos de productos y procesos de pedido",
+  "Booking and service workflows": "Reservas y procesos de servicio",
+  "Business operations and custom software": "Operaciones empresariales y software a medida",
+  "Improvements and integrations": "Mejoras e integraciones",
+  "Explore service areas →": "Explorar nuestros servicios →",
+  "FIVE INDUSTRY SHOWCASES": "CINCO DEMOSTRACIONES SECTORIALES",
+  "Five industries.": "Cinco sectores.",
+  "One world of possibilities.": "Un mundo de posibilidades.",
+  "HOW WE HELP": "CÓMO AYUDAMOS",
+  "From first idea to dependable delivery.": "De la primera idea a una entrega fiable.",
+  "Digital presence": "Presencia digital",
+  "Products & ordering": "Productos y pedidos",
+  "Booking & services": "Reservas y servicios",
+  "Business operations": "Operaciones empresariales",
+  "Custom software": "Software a medida",
+  "Improvement & integration": "Mejoras e integración",
+  "See deliverables and scope boundaries →": "Consultar entregables y límites del proyecto →",
+  "KNOWLEDGE CENTRE": "CENTRO DE CONOCIMIENTO",
+  "Useful knowledge.": "Conocimiento útil.",
+  "Local and global.": "Local y global.",
+  "Guides & tutorials": "Guías y tutoriales",
+  "Technology insights": "Perspectivas tecnológicas",
+  "Africa & global perspectives": "Perspectivas de África y del mundo",
+  "Digital skills": "Competencias digitales",
+  "QUICK ANSWERS": "RESPUESTAS RÁPIDAS",
+  "Frequently asked questions": "Preguntas frecuentes",
+  "Explore all frequently asked questions →": "Ver todas las preguntas frecuentes →",
+  "Have a challenge worth solving?": "¿Tienes un reto que merece una solución?",
+  "Start a conversation →": "Iniciar una conversación →",
+  "Follow Davonium": "Sigue a Davonium",
+  "Visit Davonium": "Visita Davonium",
+  "Scan to open our website": "Escanea para abrir nuestro sitio web",
+  "Company": "Empresa",
+  "About Davonium": "Sobre Davonium",
+  "Industry showcases": "Demostraciones sectoriales",
+  "Contact support": "Contactar con soporte",
+  "Explore": "Explorar",
+  "Pricing & quotations": "Precios y presupuestos",
+  "Knowledge Centre": "Centro de conocimiento",
+  "Documentation (Docs)": "Documentación",
+  "Documentation": "Documentación",
+  "Support": "Soporte",
+  "Help & support": "Ayuda y soporte",
+  "Start a project": "Iniciar un proyecto",
+  "Install & offline": "Instalación y uso sin conexión",
+  "Staff workspace": "Espacio de trabajo del equipo",
+  "Cookie preferences": "Preferencias de cookies",
+  "FAQs": "Preguntas frecuentes",
+  "Terms of use": "Términos de uso",
+  "Privacy policy": "Política de privacidad",
+  "Referral programme": "Programa de recomendaciones",
+  "Davonium Technologies. All rights reserved.": "Davonium Technologies. Todos los derechos reservados.",
+  "Designed and engineered with care.": "Diseñado y desarrollado con dedicación.",
+  "YOUR PRIVACY, YOUR CHOICE": "TU PRIVACIDAD, TU ELECCIÓN",
+  "Cookies & storage preferences": "Preferencias de cookies y almacenamiento",
+  "Essential storage": "Almacenamiento esencial",
+  "Always active": "Siempre activo",
+  "Functional preferences": "Preferencias funcionales",
+  "Analytics": "Analítica",
+  "Not active": "No activo",
+  "Advertising & marketing": "Publicidad y marketing",
+  "Essential only": "Solo lo esencial",
+  "Save my choices": "Guardar mis preferencias",
+  "Allow preferences": "Aceptar preferencias",
+  "Cookies": "Cookies",
+  "Skip": "Omitir",
+  "Reject": "Rechazar",
+  "Agree": "Aceptar",
+  "CONTACT DAVONIUM": "CONTACTAR CON DAVONIUM",
+  "Tell us what you are": "Cuéntanos qué quieres",
+  "working toward.": "conseguir.",
+  "Talk to our team.": "Habla con nuestro equipo.",
+  "Phone": "Teléfono",
+  "Company support assistant": "Asistente de soporte de la empresa",
+  "Project enquiry": "Consulta sobre un proyecto",
+  "Your name": "Tu nombre",
+  "Required": "Obligatorio",
+  "Email address": "Correo electrónico",
+  "Phone / WhatsApp": "Teléfono / WhatsApp",
+  "Optional": "Opcional",
+  "Organisation": "Organización",
+  "What do you need?": "¿Qué necesitas?",
+  "Select a service": "Selecciona un servicio",
+  "Products, catalogue and ordering": "Productos, catálogo y pedidos",
+  "Booking and services": "Reservas y servicios",
+  "Custom software and applications": "Software y aplicaciones a medida",
+  "Improvement and integration": "Mejoras e integración",
+  "Product support": "Soporte de productos",
+  "Other enquiry": "Otra consulta",
+  "Preferred contact": "Medio de contacto preferido",
+  "Email": "Correo electrónico",
+  "Tell us about your requirements": "Cuéntanos tus necesidades",
+  "Leave this empty": "Deja este campo vacío",
+  "Send enquiry →": "Enviar consulta →",
+  "SERVICES": "SERVICIOS",
+  "Solutions shaped around": "Soluciones diseñadas en torno a",
+  "the work.": "tu trabajo.",
+  "Tell us what you need →": "Cuéntanos qué necesitas →",
+  "WhatsApp Business setup": "Configuración de WhatsApp Business",
+  "Google Business Profile": "Perfil de Empresa de Google",
+  "Social graphics and flyers": "Diseños para redes sociales y folletos",
+  "Profiles, menus and QR": "Perfiles, menús y códigos QR",
+  "English": "Inglés",
+  "Hausa": "Hausa",
+  "Arabic": "Árabe",
+  "Simplified Chinese": "Chino simplificado",
+  "Spanish": "Español"
+};
   const attrs = ["placeholder","title","aria-label","alt","value"];
   const normalize = value => (value || "").replace(/\s+/g," ").trim();
   const translateNode = (node, language) => {
@@ -694,7 +852,7 @@
     if (language === "en") { node.nodeValue = original; return; }
     const key = normalize(original);
     if (!key) return;
-    const translated = language === "ar" ? A[key] : language === "zh" ? Z[key] : H[key];
+    const translated = language === "ar" ? A[key] : language === "zh" ? Z[key] : language === "es" ? S[key] : H[key];
     const leading = (original.match(/^\s*/) || [""])[0];
     const trailing = (original.match(/\s*$/) || [""])[0];
     node.nodeValue = leading + (translated || original.trim()) + trailing;
@@ -708,7 +866,7 @@
         if (!element.hasAttribute(dataName)) element.setAttribute(dataName, element.getAttribute(attr));
         const original = element.getAttribute(dataName);
         if (attr === "value" && !element.matches("input,textarea,button,option")) return;
-        const translated = language === "en" ? original : ((language === "ar" ? A[normalize(original)] : language === "zh" ? Z[normalize(original)] : H[normalize(original)]) || original);
+        const translated = language === "en" ? original : ((language === "ar" ? A[normalize(original)] : language === "zh" ? Z[normalize(original)] : language === "es" ? S[normalize(original)] : H[normalize(original)]) || original);
         if (element.getAttribute(attr) !== translated) element.setAttribute(attr, translated);
       });
     }
@@ -718,21 +876,21 @@
     });
   };
   const applyLanguage = language => {
-    const lang = ["ha","ar","zh"].includes(language) ? language : "en";
+    const lang = ["ha","ar","zh","es"].includes(language) ? language : "en";
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     translateElement(document.body, lang);
     const title = document.querySelector("title");
     if (title) {
       if (!title.dataset.dvnmEn) title.dataset.dvnmEn = title.textContent;
-      title.textContent = lang === "ar" ? (A[normalize(title.dataset.dvnmEn)] || title.dataset.dvnmEn) : lang === "zh" ? (Z[normalize(title.dataset.dvnmEn)] || title.dataset.dvnmEn) : lang === "ha" ? (H[normalize(title.dataset.dvnmEn)] || title.dataset.dvnmEn) : title.dataset.dvnmEn;
+      title.textContent = lang === "ar" ? (A[normalize(title.dataset.dvnmEn)] || title.dataset.dvnmEn) : lang === "zh" ? (Z[normalize(title.dataset.dvnmEn)] || title.dataset.dvnmEn) : lang === "ha" ? (H[normalize(title.dataset.dvnmEn)] || title.dataset.dvnmEn) : lang === "es" ? (S[normalize(title.dataset.dvnmEn)] || title.dataset.dvnmEn) : title.dataset.dvnmEn;
     }
     document.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"]').forEach(meta => {
       if (!meta.dataset.dvnmEn) meta.dataset.dvnmEn = meta.content;
-      meta.content = lang === "ar" ? (A[normalize(meta.dataset.dvnmEn)] || meta.dataset.dvnmEn) : lang === "zh" ? (Z[normalize(meta.dataset.dvnmEn)] || meta.dataset.dvnmEn) : lang === "ha" ? (H[normalize(meta.dataset.dvnmEn)] || meta.dataset.dvnmEn) : meta.dataset.dvnmEn;
+      meta.content = lang === "ar" ? (A[normalize(meta.dataset.dvnmEn)] || meta.dataset.dvnmEn) : lang === "zh" ? (Z[normalize(meta.dataset.dvnmEn)] || meta.dataset.dvnmEn) : lang === "ha" ? (H[normalize(meta.dataset.dvnmEn)] || meta.dataset.dvnmEn) : lang === "es" ? (S[normalize(meta.dataset.dvnmEn)] || meta.dataset.dvnmEn) : meta.dataset.dvnmEn;
     });
     const button = document.getElementById("dvnm-language-button");
-    if (button) { button.textContent = lang === "ha" ? "HA" : lang === "ar" ? "عربي" : lang === "zh" ? "中文" : "EN"; button.setAttribute("aria-label", lang === "ha" ? "Canza harshe. Yanzu Hausa." : lang === "ar" ? "تغيير اللغة. اللغة الحالية العربية." : lang === "zh" ? "更改语言。当前语言为中文。" : "Change language. Current language English."); button.setAttribute("aria-expanded","false"); }
+    if (button) { button.textContent = lang === "ha" ? "HA" : lang === "ar" ? "عربي" : lang === "zh" ? "中文" : lang === "es" ? "ES" : "EN"; button.setAttribute("aria-label", lang === "ha" ? "Canza harshe. Yanzu Hausa." : lang === "ar" ? "تغيير اللغة. اللغة الحالية العربية." : lang === "zh" ? "更改语言。当前语言为中文。" : lang === "es" ? "Cambiar idioma. El idioma actual es español." : "Change language. Current language English."); button.setAttribute("aria-expanded","false"); }
     const menu = document.getElementById("dvnm-language-menu");
     if (menu) menu.hidden = true;
     document.querySelectorAll("[data-dvnm-language-option]").forEach(option => option.setAttribute("aria-pressed", String(option.dataset.dvnmLanguageOption === lang)));
@@ -745,14 +903,14 @@
     if (document.getElementById("dvnm-language-control")) return;
     const host = document.querySelector(".header-controls") || document.querySelector(".site-header") || document.querySelector("header") || document.body;
     const style = document.createElement("style");
-    style.textContent = `.dvnm-language-control{position:relative;display:inline-flex;align-items:center;z-index:120}.header-controls .dvnm-language-control{margin-inline-end:6px}.dvnm-language-button{min-width:38px;height:34px;padding:0 9px;border:1px solid var(--blue,#1764e8);border-radius:10px;background:var(--surface,#fff);color:var(--ink,#14233f);font:700 11px/1 inherit;letter-spacing:.04em;cursor:pointer;box-shadow:0 3px 12px rgba(10,30,60,.07)}.dvnm-language-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:132px;padding:5px;border:1px solid rgba(90,130,180,.22);border-radius:12px;background:var(--surface,#fff);color:var(--ink,#14233f);box-shadow:0 12px 32px rgba(10,30,60,.3);z-index:300}.dvnm-language-menu[hidden]{display:none}.dvnm-language-menu button{display:block;width:100%;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink,#14233f);text-align:left;font:600 13px/1.2 inherit;cursor:pointer}.dvnm-language-menu button:hover,.dvnm-language-menu button[aria-pressed=true]{background:var(--soft,#edf4ff)}html[dir=rtl] body{direction:rtl;text-align:right}html[lang=ar] body{font-family:"Noto Naskh Arabic",Tahoma,Arial,sans-serif;line-height:1.8}html[dir=rtl] .site-header,html[dir=rtl] .primary-nav,html[dir=rtl] .header-controls,html[dir=rtl] .nav-actions{direction:rtl}html[dir=rtl] .primary-nav{flex-direction:row-reverse}html[dir=rtl] .hero-grid,html[dir=rtl] .section-heading,html[dir=rtl] .grid,html[dir=rtl] .card,html[dir=rtl] .footer-grid{direction:rtl}html[dir=rtl] .dvnm-language-menu{right:auto;left:0}html[dir=rtl] .dvnm-language-menu button{text-align:right}html[dir=rtl] .hero-actions,html[dir=rtl] .button{direction:rtl}html[dir=rtl] input,html[dir=rtl] textarea,html[dir=rtl] select{direction:rtl;text-align:right}:root[data-theme=dark] .dvnm-language-button{background:#142946;color:#ffffff;border:1px solid #78c7ff;box-shadow:0 0 0 1px #78c7ff55,0 4px 16px #0008}:root[data-theme=dark] .dvnm-language-menu{background:#10223c;border:1px solid #78c7ff88;color:#f4f8ff}:root[data-theme=dark] .dvnm-language-menu button{color:#f4f8ff}:root[data-theme=dark] .dvnm-language-menu button:hover,:root[data-theme=dark] .dvnm-language-menu button[aria-pressed=true]{background:#1d4168}body>#dvnm-language-control{position:fixed;top:10px;right:12px}html[dir=rtl] body>#dvnm-language-control{right:auto;left:12px}.site-header>.dvnm-language-control{margin-left:auto}@media(max-width:760px){.header-controls .dvnm-language-control{margin-inline-end:2px}.dvnm-language-button{height:32px;min-width:36px}}`
+    style.textContent = `.dvnm-language-control{position:relative;display:inline-flex;align-items:center;z-index:120}.header-controls .dvnm-language-control{margin-inline-end:6px}.dvnm-language-button{width:39px;min-width:39px;height:39px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface,#fff);color:var(--ink,#14233f);font:700 11px/1 inherit;letter-spacing:.04em;cursor:pointer;box-shadow:0 3px 12px rgba(10,30,60,.07)}.dvnm-language-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:132px;padding:5px;border:1px solid rgba(90,130,180,.22);border-radius:12px;background:var(--surface,#fff);color:var(--ink,#14233f);box-shadow:0 12px 32px rgba(10,30,60,.3);z-index:300}.dvnm-language-menu[hidden]{display:none}.dvnm-language-menu button{display:block;width:100%;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink,#14233f);text-align:left;font:600 13px/1.2 inherit;cursor:pointer}.dvnm-language-menu button:hover,.dvnm-language-menu button[aria-pressed=true]{background:var(--soft,#edf4ff)}html[dir=rtl] body{direction:rtl;text-align:right}html[lang=ar] body{font-family:"Noto Naskh Arabic",Tahoma,Arial,sans-serif;line-height:1.8}html[dir=rtl] .site-header,html[dir=rtl] .primary-nav,html[dir=rtl] .header-controls,html[dir=rtl] .nav-actions{direction:rtl}html[dir=rtl] .primary-nav{flex-direction:row-reverse}html[dir=rtl] .hero-grid,html[dir=rtl] .section-heading,html[dir=rtl] .grid,html[dir=rtl] .card,html[dir=rtl] .footer-grid{direction:rtl}html[dir=rtl] .dvnm-language-menu{right:auto;left:0}html[dir=rtl] .dvnm-language-menu button{text-align:right}html[dir=rtl] .hero-actions,html[dir=rtl] .button{direction:rtl}html[dir=rtl] input,html[dir=rtl] textarea,html[dir=rtl] select{direction:rtl;text-align:right}:root[data-theme=dark] .dvnm-language-button{background:#142946;color:#ffffff;border:1px solid #78c7ff;box-shadow:0 0 0 1px #78c7ff55,0 4px 16px #0008}:root[data-theme=dark] .dvnm-language-menu{background:#10223c;border:1px solid #78c7ff88;color:#f4f8ff}:root[data-theme=dark] .dvnm-language-menu button{color:#f4f8ff}:root[data-theme=dark] .dvnm-language-menu button:hover,:root[data-theme=dark] .dvnm-language-menu button[aria-pressed=true]{background:#1d4168}body>#dvnm-language-control{position:fixed;top:10px;right:12px}html[dir=rtl] body>#dvnm-language-control{right:auto;left:12px}.site-header>.dvnm-language-control{margin-left:auto}@media(max-width:760px){.header-controls .dvnm-language-control{margin-inline-end:2px}.dvnm-language-button{width:39px;height:39px;min-width:39px}}`
     style.textContent += "/* Language layout safeguards: preserve the responsive site shell in RTL languages. */\nhtml[dir=rtl],html[dir=rtl] body{max-width:100%;overflow-x:clip}\nhtml[dir=rtl] body{direction:rtl;text-align:right}\nhtml[dir=rtl] .site-header{direction:ltr;flex-direction:row}\nhtml[dir=rtl] .brand{direction:ltr;flex:0 1 auto;min-width:0}\nhtml[dir=rtl] .header-controls{direction:ltr;flex:0 0 auto;margin-inline-start:0;margin-inline-end:0}\nhtml[dir=rtl] .primary-nav{direction:rtl;flex-direction:row-reverse;min-width:0}\nhtml[dir=rtl] .primary-nav>a,html[dir=rtl] .primary-nav .nav-actions{direction:rtl}\nhtml[dir=rtl] main,html[dir=rtl] main>section,html[dir=rtl] .wrap,html[dir=rtl] .section,html[dir=rtl] .page-hero{min-width:0;max-width:100%}\nhtml[dir=rtl] .hero-grid,html[dir=rtl] .split,html[dir=rtl] .contact-layout,html[dir=rtl] .section-heading,html[dir=rtl] .footer-grid{min-width:0}\nhtml[dir=rtl] .hero-grid>*,html[dir=rtl] .grid>*,html[dir=rtl] .footer-grid>*{min-width:0}\nhtml[dir=rtl] p,html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3,html[dir=rtl] li,html[dir=rtl] label{overflow-wrap:anywhere}\nhtml[dir=rtl] .hero h1,html[dir=rtl] .page-hero h1,html[dir=rtl] .section-heading h2{letter-spacing:normal}\nhtml[dir=rtl] .hero-actions,html[dir=rtl] .quick-contact-actions,html[dir=rtl] .nav-actions{flex-wrap:wrap}\nhtml[dir=rtl] input,html[dir=rtl] textarea,html[dir=rtl] select{max-width:100%;box-sizing:border-box}\nhtml[dir=rtl] .dvnm-language-control{direction:ltr}\nhtml[dir=rtl] .dvnm-language-menu{direction:rtl}\n@media(max-width:800px){\n html[dir=rtl] .site-header{direction:ltr;justify-content:space-between;gap:8px;padding-inline:12px}\n html[dir=rtl] .brand{max-width:calc(100% - 150px);gap:8px}\n html[dir=rtl] .brand-copy small{letter-spacing:.5px;font-size:7px}\n html[dir=rtl] .primary-nav{display:none;position:fixed;left:0;right:0;top:72px;height:auto;max-height:calc(100dvh - 72px);overflow-y:auto;overflow-x:hidden;padding:14px 20px 22px;align-items:stretch;flex-direction:column!important;gap:0;background:var(--surface);text-align:right;direction:rtl;z-index:130}\n html[dir=rtl] .primary-nav.open{display:flex!important}\n html[dir=rtl] .primary-nav>a{display:block;width:100%;padding:13px 0;text-align:right;white-space:normal}\n html[dir=rtl] .primary-nav .nav-actions{display:flex;justify-content:flex-start;padding-top:14px}\n html[dir=rtl] .primary-nav .nav-actions .button{max-width:100%;white-space:normal}\n html[dir=rtl] .hero-grid{grid-template-columns:minmax(0,1fr)}\n html[dir=rtl] .grid.products,html[dir=rtl] .grid.services,html[dir=rtl] .grid.industries,html[dir=rtl] .detail-grid{grid-template-columns:minmax(0,1fr)}\n html[dir=rtl] .hero-visual{max-width:100%;min-width:0}\n html[dir=rtl] .hero h1,html[dir=rtl] .page-hero h1{font-size:clamp(32px,9vw,48px);line-height:1.2}\n html[dir=rtl] .section{padding-block:52px}\n html[dir=rtl] .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}\n}\n@media(max-width:420px){\n html[dir=rtl] .site-header{padding-inline:9px}\n html[dir=rtl] .brand-copy small{display:none}\n html[dir=rtl] .header-controls{gap:5px}\n html[dir=rtl] .dvnm-language-button{min-width:34px;padding-inline:6px}\n html[dir=rtl] .footer-grid{grid-template-columns:minmax(0,1fr)}\n html[dir=rtl] .hero-actions .button{width:100%;max-width:100%}\n}";
     style.textContent += "html[lang=zh] body{font-family:'Noto Sans SC','Microsoft YaHei',Arial,sans-serif;line-height:1.75}";
     document.head.append(style);
     const control = document.createElement("div");
     control.id = "dvnm-language-control";
     control.className = "dvnm-language-control";
-    control.innerHTML = '<button id="dvnm-language-button" class="dvnm-language-button" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Change language">EN</button><div id="dvnm-language-menu" class="dvnm-language-menu" role="menu" hidden><button type="button" role="menuitemradio" data-dvnm-language-option="en" aria-pressed="true">English</button><button type="button" role="menuitemradio" data-dvnm-language-option="ha" aria-pressed="false">Hausa</button><button type="button" role="menuitemradio" data-dvnm-language-option="ar" aria-pressed="false" lang="ar">العربية</button><button type="button" role="menuitemradio" data-dvnm-language-option="zh" aria-pressed="false" lang="zh">简体中文</button></div>';
+    control.innerHTML = '<button id="dvnm-language-button" class="dvnm-language-button" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Change language">EN</button><div id="dvnm-language-menu" class="dvnm-language-menu" role="menu" hidden><button type="button" role="menuitemradio" data-dvnm-language-option="en" aria-pressed="true">English</button><button type="button" role="menuitemradio" data-dvnm-language-option="ha" aria-pressed="false">Hausa</button><button type="button" role="menuitemradio" data-dvnm-language-option="ar" aria-pressed="false" lang="ar">العربية</button><button type="button" role="menuitemradio" data-dvnm-language-option="zh" aria-pressed="false" lang="zh">简体中文</button><button type="button" role="menuitemradio" data-dvnm-language-option="es" aria-pressed="false" lang="es">Español</button></div>';
     if (host.matches(".header-controls")) host.prepend(control); else host.append(control);
     const button = control.querySelector("#dvnm-language-button"), menu = control.querySelector("#dvnm-language-menu");
     button.addEventListener("click", () => { menu.hidden = !menu.hidden; button.setAttribute("aria-expanded", String(!menu.hidden)); });
@@ -764,7 +922,7 @@
   const start = () => {
     installControl();
     let saved = "en";
-    try { saved = ["ha","ar","zh"].includes(localStorage.getItem(STORAGE_KEY)) ? localStorage.getItem(STORAGE_KEY) : "en"; } catch {}
+    try { saved = ["ha","ar","zh","es"].includes(localStorage.getItem(STORAGE_KEY)) ? localStorage.getItem(STORAGE_KEY) : "en"; } catch {}
     applyLanguage(saved);
     const observer = new MutationObserver(records => {
       const language = document.documentElement.dataset.language || "en";
