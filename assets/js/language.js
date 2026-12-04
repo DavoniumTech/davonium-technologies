@@ -185,6 +185,30 @@
     "Desktop · Chrome or Edge:":"Kwamfuta · Chrome ko Edge:"
   });
 
+
+  Object.assign(H, {
+    "Choose the outcome, then choose the technology. We help organisations create practical digital experiences—from websites, catalogues, booking journeys and custom applications to WhatsApp Business, Google Business Profiles, social graphics and business collateral.":"Zaɓi sakamakon da kuke so, sannan ku zaɓi fasahar da ta dace. Muna taimaka wa ƙungiyoyi su ƙirƙiri hanyoyin dijital masu amfani—daga shafukan yanar gizo, kundin kayayyaki, tsarin ajiyar wuri da manhajoji na musamman zuwa WhatsApp Business, Google Business Profiles, hotunan sada zumunta da kayan tallafin kasuwanci.",
+    "01 · Digital presence":"01 · Kasancewa a intanet",
+    "02 · Products, catalogue & ordering":"02 · Kayayyaki, kundin kaya da oda",
+    "03 · Booking & services":"03 · Ajiyar wuri da ayyuka",
+    "04 · Business operations":"04 · Ayyukan kasuwanci",
+    "05 · Custom software & applications":"05 · Manhajoji da aikace-aikace na musamman",
+    "06 · Improvement & integration":"06 · Ingantawa da haɗawa",
+    "07 · Digital business setup & creative materials":"07 · Kafa kasuwancin dijital da kayan ƙirƙira",
+    "Our products have different development stages. Marvel Chat has an initial build and is under active improvement; Ready2Go Learning and DVNM TradeFlow remain in development; LectureNex is undergoing ongoing improvement. Check the Products page for the latest public status.":"Kayayyakinmu suna da matakan haɓakawa daban-daban. Marvel Chat yana da sigar farko kuma ana ci gaba da inganta shi; Ready2Go Learning da DVNM TradeFlow suna kan haɓakawa; ana ci gaba da inganta LectureNex. Duba shafin Kayayyaki domin sabon matsayin da aka sanar ga jama'a.",
+    "We keep information for as long as reasonably necessary for the purpose for which it was provided, applicable legal obligations, dispute resolution and legitimate business records. We use reasonable safeguards, but no internet transmission or storage system can be guaranteed completely secure.":"Muna adana bayanai muddin hakan ya zama dole bisa dalilin da aka bayar da su, wajibai na doka, warware takaddama da sahihan bayanan kasuwanci. Muna amfani da matakan kariya masu dacewa, amma babu hanyar aika ko adana bayanai ta intanet da za a iya tabbatar da cikakken tsaronta.",
+    "This website describes Davonium Technologies, its products, services, sample work and published starting prices. We aim to keep information useful and current, but pages may change and content may contain illustrative examples. A website description is not itself a binding project quotation.":"Wannan shafi yana bayyana Davonium Technologies, kayayyaki, ayyuka, misalan aiki da farashin farawa da aka wallafa. Muna ƙoƙarin kiyaye bayanai masu amfani kuma na yanzu, amma shafuka na iya canzawa kuma abun ciki na iya ƙunsar misalai. Bayanin shafi ba ƙiyasin aikin da ya zama wajibi bisa doka ba ne.",
+    "Submitting an enquiry does not create a contract or guarantee acceptance, availability, a delivery date or a particular outcome. Work begins only after the scope, price, responsibilities, payment terms, timeline and relevant conditions have been agreed in writing by the parties.":"Aika buƙata ba ya ƙirƙirar kwangila ko tabbatar da karɓar aiki, samuwa, ranar isarwa ko wani sakamako na musamman. Aiki zai fara ne kawai bayan ɓangarorin sun amince da iyakar aiki, farashi, nauyin kowane ɓangare, sharuɗɗan biya, jadawali da sauran sharuɗɗa a rubuce.",
+    "Unless a written agreement says otherwise, website text, branding, designs, software and other materials remain owned by their respective rights holders. Client-specific deliverables, licences, source-code access and transfer arrangements are governed by the applicable project agreement.":"Sai dai idan yarjejeniya a rubuce ta ce akasin haka, rubutun shafi, alama, zane-zane, manhajoji da sauran kayan aiki suna hannun masu haƙƙinsu. Abubuwan da aka ƙera musamman ga kwastoma, lasisi, damar samun lambar tushe da tsarin miƙawa suna ƙarƙashin yarjejeniyar aikin da ta dace.",
+    "Davonium has not yet published a standard commission rate, cash reward, discount, qualifying project value or payout schedule. Please do not assume that a reward applies unless Davonium issues written campaign terms and confirms your referral before it is accepted.":"Davonium ba ta wallafa ƙayyadadden kaso na ladan tura kwastoma, ladan kuɗi, rangwame, ƙimar aikin da zai cancanta ko jadawalin biya ba tukuna. Kada ku ɗauka cewa akwai lada sai Davonium ta fitar da sharuɗɗan kamfen a rubuce kuma ta tabbatar da gabatarwarku kafin karɓa.",
+    "Install the website as an app for a cleaner launch experience and quicker access. The browser controls the final installation confirmation, so you stay in control.":"Girka shafin a matsayin manhaja domin samun sauƙin buɗewa da saurin shiga. Burauza ce ke sarrafa tabbatarwar girkawa ta ƙarshe, don haka ku ne kuke da iko.",
+    "When your browser confirms that installation is available, an Install Davonium panel appears at the bottom of the page. Tap Install to open the browser's own confirmation.":"Idan burauzarku ta tabbatar cewa ana iya girkawa, allon Install Davonium zai bayyana a ƙasan shafi. Taɓa Install domin buɗe tabbatarwar burauzar.",
+    "use the Install Davonium panel, or open the browser menu and choose Install app / Add to Home screen.":"Yi amfani da allon Install Davonium, ko buɗe menu na burauza sannan zaɓi Install app / Add to Home screen.",
+    "©":"©",
+    "Davonium":"Davonium",
+    "Technologies":"Technologies"
+  });
+
   const attrs = ["placeholder","title","aria-label","alt","value"];
   const normalize = value => (value || "").replace(/\s+/g," ").trim();
   const translateNode = (node, language) => {
