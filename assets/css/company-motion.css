@@ -1,0 +1,18 @@
+/* Davonium company-wide animated waveform layer. Showcase pages intentionally do not load this file. */
+:root{--dvnm-wave-blue:rgba(40,124,235,.12);--dvnm-wave-cyan:rgba(22,207,200,.10)}
+body{position:relative}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;background:repeating-radial-gradient(ellipse 78% 28% at 12% 104%,transparent 0 30px,var(--dvnm-wave-blue) 31px 32px,transparent 33px 62px),repeating-radial-gradient(ellipse 70% 24% at 92% -8%,transparent 0 34px,var(--dvnm-wave-cyan) 35px 36px,transparent 37px 68px);mask-image:linear-gradient(to bottom,black 0%,transparent 76%);animation:dvnmGlobalWave 19s ease-in-out infinite alternate}
+body>*{position:relative}
+.site-header,main,.site-footer{z-index:1}
+.hero,.page-hero{isolation:isolate;overflow:hidden}
+.hero:after,.page-hero:after{content:"";position:absolute;z-index:0;pointer-events:none;inset:-18% -8%;background:repeating-radial-gradient(ellipse at 78% 48%,transparent 0 22px,rgba(40,124,235,.13) 23px 24px,transparent 25px 48px);mask-image:radial-gradient(ellipse at 78% 48%,black 0%,transparent 72%);animation:dvnmPageWave 16s ease-in-out infinite alternate}
+.hero>*,.page-hero>*{position:relative;z-index:1}
+.quick-contact-inner{position:relative}
+.quick-contact-brand{width:58px;height:58px;flex:0 0 58px;border-radius:16px;background-color:#071a37;box-shadow:0 12px 30px rgba(23,100,232,.22)}
+.quick-contact-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cta-band{position:relative;overflow:hidden}
+.cta-band:after{content:"";width:74px;height:74px;flex:0 0 74px;border-radius:18px;background:#071a37 url("/assets/icons/davonium-app.svg") center/cover no-repeat;box-shadow:0 12px 32px #071a3740}
+@keyframes dvnmGlobalWave{from{background-position:0 0,0 0}to{background-position:0 28px,0 -24px}}
+@keyframes dvnmPageWave{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-1.5%,1.2%,0) scale(1.025)}}
+@media(max-width:640px){body:before{opacity:.34}.quick-contact-brand{width:48px;height:48px;flex-basis:48px;border-radius:13px}.cta-band:after{width:54px;height:54px;flex-basis:54px;border-radius:14px;margin-top:18px}}
+@media(prefers-reduced-motion:reduce){body:before,.hero:after,.page-hero:after{animation:none!important}}
