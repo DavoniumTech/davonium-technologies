@@ -1,0 +1,3 @@
+# Keep the homepage URL clean and canonical.
+/index.html / 301
+/index / 301
