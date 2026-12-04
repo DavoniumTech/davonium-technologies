@@ -317,6 +317,17 @@
     "Send message":"Aika saƙo"
   });
 
+
+  Object.assign(H, {
+    "Installation and offline access | Davonium Technologies Docs":"Shigarwa da amfani ba tare da intanet ba | Takardun Davonium Technologies",
+    "Security and privacy | Davonium Technologies Docs":"Tsaro da sirri | Takardun Davonium Technologies",
+    "Getting started | Davonium Technologies Docs":"Farawa | Takardun Davonium Technologies",
+    "Product status and availability | Davonium Technologies Docs":"Matsayin kaya da samuwa | Takardun Davonium Technologies",
+    "Project handover and maintenance | Davonium Technologies Docs":"Miƙa aiki da kulawa | Takardun Davonium Technologies",
+    "Property website planning | Davonium Technologies Docs":"Tsara shafin gidaje | Takardun Davonium Technologies",
+    "Social media graphics and content | Davonium Technologies Docs":"Hotunan sada zumunta da abun ciki | Takardun Davonium Technologies"
+  });
+
   const attrs = ["placeholder","title","aria-label","alt","value"];
   const normalize = value => (value || "").replace(/\s+/g," ").trim();
   const translateNode = (node, language) => {
