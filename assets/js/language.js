@@ -24,8 +24,8 @@
     if (!node || !node.parentElement) return;
     const parent = node.parentElement;
     if (parent.closest("script,style,noscript,code,pre,svg,[data-no-translate]")) return;
-    if (!node.hasAttribute("data-dvnm-en")) node.setAttribute("data-dvnm-en", node.nodeValue);
-    const original = node.getAttribute("data-dvnm-en");
+    if (node.__dvnmOriginal === undefined) node.__dvnmOriginal = node.nodeValue;
+    const original = node.__dvnmOriginal;
     if (language === "en") { node.nodeValue = original; return; }
     const key = normalize(original);
     if (!key) return;
@@ -80,6 +80,9 @@
   const installControl = () => {
     if (document.getElementById("dvnm-language-control")) return;
     const host = document.querySelector(".header-controls") || document.querySelector(".site-header") || document.querySelector("header") || document.body;
+    const style = document.createElement("style");
+    style.textContent = `.dvnm-language-control{position:relative;display:inline-flex;align-items:center;z-index:120}.header-controls .dvnm-language-control{margin-inline-end:6px}.dvnm-language-button{min-width:38px;height:34px;padding:0 9px;border:1px solid rgba(90,130,180,.28);border-radius:10px;background:var(--surface,#fff);color:var(--text,#12233e);font:700 11px/1 inherit;letter-spacing:.04em;cursor:pointer;box-shadow:0 3px 12px rgba(10,30,60,.07)}.dvnm-language-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:132px;padding:5px;border:1px solid rgba(90,130,180,.22);border-radius:12px;background:var(--surface,#fff);box-shadow:0 12px 32px rgba(10,30,60,.16);z-index:300}.dvnm-language-menu[hidden]{display:none}.dvnm-language-menu button{display:block;width:100%;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:var(--text,#12233e);text-align:left;font:600 13px/1.2 inherit;cursor:pointer}.dvnm-language-menu button:hover,.dvnm-language-menu button[aria-pressed=true]{background:rgba(70,135,210,.12)}body>#dvnm-language-control{position:fixed;top:10px;right:12px}.site-header>.dvnm-language-control{margin-left:auto}@media(max-width:760px){.header-controls .dvnm-language-control{margin-inline-end:2px}.dvnm-language-button{height:32px;min-width:36px}}`;
+    document.head.append(style);
     const control = document.createElement("div");
     control.id = "dvnm-language-control";
     control.className = "dvnm-language-control";
