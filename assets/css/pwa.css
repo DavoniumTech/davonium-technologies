@@ -180,3 +180,14 @@ html.pwa-launching body{background:#020712}html.pwa-launching body>*:not(.pwa-sp
 
 /* Original glowing particle field, contained within the launch screen only. */
 .pwa-splash-particles{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.78}
+
+/* Rebuilt minimal Davonium launch screen — brand-first, quiet, and non-blocking. */
+.pwa-splash-clean{background:radial-gradient(ellipse at 50% 42%,#12345d 0%,#081a33 48%,#050d1c 100%);display:grid;place-items:center;opacity:1;transition:opacity .18s ease}
+.pwa-splash-clean:before,.pwa-splash-clean:after,.pwa-splash-clean .pwa-splash-tech,.pwa-splash-clean .pwa-splash-particles{display:none!important}
+.pwa-splash-clean-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:18px;padding:28px;text-align:center}
+.pwa-splash-clean-logo{display:block;width:88px;height:88px;object-fit:contain;border-radius:21px;box-shadow:0 18px 48px #0005,0 0 0 1px #ffffff20}
+.pwa-splash-clean-name{font:800 12px/1.4 Manrope,Arial,sans-serif;letter-spacing:.2em;color:#f5f8ff}
+.pwa-splash-clean-line{width:76px;height:2px;border-radius:9px;background:linear-gradient(90deg,#4ca8ff,#8ce8ff);opacity:.9}
+.pwa-splash-clean-caption{font:500 12px/1.5 "DM Sans",Arial,sans-serif;letter-spacing:.03em;color:#b9cce4}
+.pwa-splash-clean .pwa-splash-skip{top:max(18px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));border-radius:10px;padding:9px 13px;font-size:12px}
+@media(prefers-reduced-motion:reduce){.pwa-splash-clean{transition:none}}
