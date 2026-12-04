@@ -435,7 +435,7 @@
         if (!element.hasAttribute(dataName)) element.setAttribute(dataName, element.getAttribute(attr));
         const original = element.getAttribute(dataName);
         if (attr === "value" && !element.matches("input,textarea,button,option")) return;
-        const translated = language === "en" ? original : ((lang === "ar" ? A[normalize(original)] : H[normalize(original)]) || original);
+        const translated = language === "en" ? original : ((language === "ar" ? A[normalize(original)] : H[normalize(original)]) || original);
         if (element.getAttribute(attr) !== translated) element.setAttribute(attr, translated);
       });
     }
