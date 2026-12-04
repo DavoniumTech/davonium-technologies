@@ -27,7 +27,8 @@
 
       // Restore the original Davonium floating-particle effect, scoped to the splash only.
       // The Showcase experiences remain excluded, and the animation is stopped on dismissal.
-      let dismissed = false;\n      const isShowcasePath = /^\\/(?:showcase(?:\\/|\\.html)|dvnm-pro\\.html)/i.test(location.pathname);
+      let dismissed = false;
+      const isShowcasePath = /^\/(?:showcase(?:\/|\.html)|dvnm-pro\.html)/i.test(location.pathname);
       if (!isShowcasePath) {
         const canvas = document.createElement("canvas");
         canvas.className = "pwa-splash-particles";
