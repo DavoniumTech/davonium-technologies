@@ -343,8 +343,9 @@
         const dataName = "data-dvnm-en-" + attr;
         if (!element.hasAttribute(dataName)) element.setAttribute(dataName, element.getAttribute(attr));
         const original = element.getAttribute(dataName);
-        if (language === "en") element.setAttribute(attr, original);
-        else if (H[normalize(original)]) element.setAttribute(attr, H[normalize(original)]);
+        if (attr === "value" && !element.matches("input,textarea,button,option")) return;
+        const translated = language === "en" ? original : (H[normalize(original)] || original);
+        if (element.getAttribute(attr) !== translated) element.setAttribute(attr, translated);
       });
     }
     element.childNodes.forEach(child => {
@@ -401,12 +402,15 @@
     applyLanguage(saved);
     const observer = new MutationObserver(records => {
       const language = document.documentElement.dataset.language || "en";
-      records.forEach(record => record.addedNodes.forEach(node => {
-        if (node.nodeType === Node.TEXT_NODE) translateNode(node, language);
-        else if (node.nodeType === Node.ELEMENT_NODE && node.id !== "dvnm-language-control") translateElement(node, language);
-      }));
+      records.forEach(record => {
+        if (record.type === "attributes") { translateElement(record.target, language); return; }
+        record.addedNodes.forEach(node => {
+          if (node.nodeType === Node.TEXT_NODE) translateNode(node, language);
+          else if (node.nodeType === Node.ELEMENT_NODE && node.id !== "dvnm-language-control") translateElement(node, language);
+        });
+      });
     });
-    observer.observe(document.body, { childList: true, subtree: true });
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-label","placeholder","title","alt","value"] });
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
   else start();
