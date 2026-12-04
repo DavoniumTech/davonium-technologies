@@ -267,6 +267,24 @@
     "Davonium Staff Workspace":"Wurin Aikin Ma'aikatan Davonium"
   });
 
+
+  Object.assign(H, {
+    "Search documentation":"Nemi takardu",
+    "About Davonium":"Game da Davonium",
+    "Documentation | Davonium Technologies Docs":"Takardu | Davonium Technologies",
+    "Contact Davonium Technologies | Davonium Technologies":"Tuntuɓi Davonium Technologies | Davonium Technologies",
+    "Services | Davonium Technologies":"Ayyuka | Davonium Technologies",
+    "Products and platforms | Davonium Technologies":"Kayayyaki da dandamali | Davonium Technologies",
+    "Pricing and quotations | Davonium Technologies":"Farashi da ƙiyasin kuɗi | Davonium Technologies",
+    "Frequently asked questions | Davonium Technologies":"Tambayoyin da ake yawan yi | Davonium Technologies",
+    "Knowledge Centre | Davonium Technologies":"Cibiyar Ilimi | Davonium Technologies",
+    "Privacy policy | Davonium Technologies":"Manufar sirri | Davonium Technologies",
+    "Terms of use | Davonium Technologies":"Sharuɗɗan amfani | Davonium Technologies",
+    "Referral programme | Davonium Technologies":"Shirin tura kwastoma | Davonium Technologies",
+    "Install Davonium | Davonium Technologies":"Girka Davonium | Davonium Technologies",
+    "You're offline | Davonium Technologies":"Ba ku da intanet | Davonium Technologies"
+  });
+
   const attrs = ["placeholder","title","aria-label","alt","value"];
   const normalize = value => (value || "").replace(/\s+/g," ").trim();
   const translateNode = (node, language) => {
@@ -287,7 +305,7 @@
   };
   const translateElement = (element, language) => {
     if (!element || element.closest("script,style,noscript,code,pre,svg,[data-no-translate]")) return;
-    if (element.matches("input,textarea,button,option")) {
+    {
       attrs.forEach(attr => {
         if (!element.hasAttribute(attr)) return;
         const dataName = "data-dvnm-en-" + attr;
@@ -336,7 +354,7 @@
     control.id = "dvnm-language-control";
     control.className = "dvnm-language-control";
     control.innerHTML = '<button id="dvnm-language-button" class="dvnm-language-button" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Change language">EN</button><div id="dvnm-language-menu" class="dvnm-language-menu" role="menu" hidden><button type="button" role="menuitemradio" data-dvnm-language-option="en" aria-pressed="true">English</button><button type="button" role="menuitemradio" data-dvnm-language-option="ha" aria-pressed="false">Hausa</button></div>';
-    host.append(control);
+    if (host.matches(".header-controls")) host.prepend(control); else host.append(control);
     const button = control.querySelector("#dvnm-language-button"), menu = control.querySelector("#dvnm-language-menu");
     button.addEventListener("click", () => { menu.hidden = !menu.hidden; button.setAttribute("aria-expanded", String(!menu.hidden)); });
     control.querySelectorAll("[data-dvnm-language-option]").forEach(option => option.addEventListener("click", () => applyLanguage(option.dataset.dvnmLanguageOption)));
