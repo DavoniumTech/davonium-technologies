@@ -209,6 +209,45 @@
     "Technologies":"Technologies"
   });
 
+
+  Object.assign(H, {
+    "Documentation | Davonium Technologies Docs":"Takardu | Davonium Technologies",
+    "Start a project | Davonium Technologies Docs":"Fara aiki | Takardun Davonium Technologies",
+    "About Davonium | Davonium Technologies Docs":"Game da Davonium | Takardun Davonium Technologies",
+    "Services and project scope | Davonium Technologies Docs":"Ayyuka da iyakar aiki | Takardun Davonium Technologies",
+    "Bookings and hospitality | Davonium Technologies Docs":"Ajiyar wuri da masauki | Takardun Davonium Technologies",
+    "Business profile setup | Davonium Technologies Docs":"Kafa bayanan kasuwanci | Takardun Davonium Technologies",
+    "Commerce and ordering | Davonium Technologies Docs":"Kasuwanci da oda | Takardun Davonium Technologies",
+    "Digital brand assets | Davonium Technologies Docs":"Kayan alamar dijital | Takardun Davonium Technologies",
+    "Digital service pricing and quotations | Davonium Technologies Docs":"Farashin sabis na dijital da ƙiyasin kuɗi | Takardun Davonium Technologies",
+    "DVNM Table hospitality showcase | Davonium Technologies Docs":"Nunen masauki na DVNM Table | Takardun Davonium Technologies",
+    "Product status and availability | Davonium Technologies Docs":"Matsayin kaya da samuwa | Takardun Davonium Technologies",
+    "Project handover and maintenance | Davonium Technologies Docs":"Miƙa aiki da kulawa | Takardun Davonium Technologies",
+    "Property website planning | Davonium Technologies Docs":"Tsara shafin gidaje | Takardun Davonium Technologies",
+    "SEO and performance | Davonium Technologies Docs":"SEO da saurin aiki | Takardun Davonium Technologies",
+    "Social media graphics and content | Davonium Technologies Docs":"Hotunan sada zumunta da abun ciki | Takardun Davonium Technologies",
+    "/ Start a project":"/ Fara aiki",
+    "/ About Davonium":"/ Game da Davonium",
+    "/ Services and project scope":"/ Ayyuka da iyakar aiki",
+    "/ Bookings and hospitality":"/ Ajiyar wuri da masauki",
+    "/ Business profile setup":"/ Kafa bayanan kasuwanci",
+    "/ Commerce and ordering":"/ Kasuwanci da oda",
+    "/ Digital brand assets":"/ Kayan alamar dijital",
+    "/ Digital service pricing and quotations":"/ Farashin sabis na dijital da ƙiyasin kuɗi",
+    "/ Hospitality website concept":"/ Misalin shafin masauki",
+    "/ Product status and availability":"/ Matsayin kaya da samuwa",
+    "/ Project handover and maintenance":"/ Miƙa aiki da kulawa",
+    "/ Property website planning":"/ Tsara shafin gidaje",
+    "/ SEO and performance":"/ SEO da saurin aiki",
+    "/ Social media graphics and content":"/ Hotunan sada zumunta da abun ciki",
+    "A website scope may include information architecture, responsive page design, content integration, enquiry pathways, on-page metadata, accessibility checks and launch handover. Domain, hosting, paid services, advanced CMS features and ongoing maintenance are included only when agreed.":"Iyakacin aikin shafi na iya haɗa tsarin bayanai, zane mai dacewa da na'urori, haɗa abun ciki, hanyoyin buƙata, bayanan shafi, gwajin sauƙin amfani da miƙa aikin ƙaddamarwa. Ana haɗa sunan yanki, masaukin shafi, ayyukan biya, fasalolin CMS na ci gaba da kulawa ta ci gaba ne kawai idan an amince.",
+    "Use a consistent name, handle, brand image, biography, website and contact route. Assign account ownership to the business, enable multi-factor authentication and keep recovery details current.":"Yi amfani da suna, sunan asusu, hoton alama, tarihin taƙaitaccen bayani, shafin yanar gizo da hanyar tuntuɓa masu daidaito. Ba kasuwanci mallakar asusu, kunna tabbatarwa ta hanyoyi da dama kuma sabunta bayanan dawo da asusu.",
+    "Design product discovery and order journeys responsibly":"Tsara gano kaya da hanyoyin oda cikin alhaki",
+    "Need a project-specific recommendation?":"Kuna buƙatar shawara ta musamman kan aiki?",
+    "Hospitality website concept":"Misalin shafin masauki",
+    "Davonium Technologies Docs":"Takardun Davonium Technologies"
+  });
+
   const attrs = ["placeholder","title","aria-label","alt","value"];
   const normalize = value => (value || "").replace(/\s+/g," ").trim();
   const translateNode = (node, language) => {
