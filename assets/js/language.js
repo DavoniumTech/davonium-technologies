@@ -328,6 +328,50 @@
     "Social media graphics and content | Davonium Technologies Docs":"Hotunan sada zumunta da abun ciki | Takardun Davonium Technologies"
   });
 
+
+  Object.assign(H, {
+    "DVNM · INDUSTRY SHOWCASE BOARD":"DVNM · ALLON NUNA FANNONI",
+    "Five industries.":"Fannoni biyar.",
+    "One thoughtful approach.":"Hanya guda mai zurfin tunani.",
+    "Explore five complete, independent industry experiences—each with its own visual language, useful journeys and clear next steps.":"Ku binciki cikakkun misalan fannoni guda biyar masu zaman kansu—kowanne yana da nasa salo, hanyoyin amfani da matakai bayyanannu.",
+    "THE FIVE DIRECTIONS":"FANNONI GUDA BIYAR",
+    "Choose an industry to explore.":"Zaɓi fannin da kuke son bincika.",
+    "Each industry opens its own complete, independent experience. Explore property, education, hospitality, retail and professional services through purpose-built pages with distinct visual identities.":"Kowane fanni yana buɗe nasa cikakken shafi mai zaman kansa. Ku binciki gidaje, ilimi, masauki da abinci, kasuwanci da ayyukan ƙwararru ta shafuka masu salo na musamman.",
+    "01 · PROPERTY":"01 · GIDAJE",
+    "Property discovery, searchable listings, location details, agent profiles and inspection enquiries.":"Neman gidaje, jerin kadarori masu sauƙin bincike, bayanan wurare, bayanan wakilai da buƙatun ziyartar kadarori.",
+    "Featured build · Available":"Fitaccen samfuri · Akwai",
+    "A dedicated property discovery experience":"Shafi na musamman don gano kadarori",
+    "Visit the complete page →":"Ziyarci cikakken shafin →",
+    "02 · LEARNING":"02 · KOYO",
+    "A dedicated education experience for students, educators and institutions, with course discovery, learning pathways, study resources and clear guidance.":"Shafin ilimi na musamman ga ɗalibai, malamai da cibiyoyi, tare da gano kwasa-kwasai, hanyoyin koyo, kayan karatu da jagora bayyananne.",
+    "Featured showcase · Available":"Fitaccen nuni · Akwai",
+    "Explore the education experience":"Binciki tsarin ilimin",
+    "03 · FOOD & GUESTS":"03 · ABINCI DA BAƘI",
+    "A standalone restaurant experience with rich photography, menu discovery, private dining and guest enquiry interactions.":"Shafin gidan abinci mai zaman kansa tare da hotuna masu kyau, duba menu, liyafa ta musamman da hulɗar tambayoyin baƙi.",
+    "04 · COMMERCE":"04 · KASUWANCI",
+    "A distinctive retail showcase with editorial product photography, collections, product variants, a sample shopping bag and a simulated order journey.":"Nunin kasuwanci na musamman tare da hotunan kayayyaki, tarin kayayyaki, zaɓuɓɓukan kaya, kwandon sayayya na misali da tsarin yin oda na gwaji.",
+    "Explore the independent retail experience":"Binciki tsarin kasuwancin dillali mai zaman kansa",
+    "05 · PROFESSIONAL":"05 · AYYUKAN ƘWARARRU",
+    "Professional service discovery, expertise profiles, appointment enquiries and client workflows.":"Gano ayyukan ƙwararru, bayanan ƙwarewa, buƙatun alƙawari da hanyoyin gudanar da hulɗar abokan ciniki.",
+    "Professional services, expertise and client journeys":"Ayyukan ƙwararru, ƙwarewa da hanyoyin abokan ciniki",
+    "Showcase status is not a delivery promise.":"Matsayin nuni ba alƙawarin isar da aiki ba ne.",
+    "These are product and design directions. A real client implementation would be scoped around verified content, operations, integrations, accessibility and security requirements.":"Waɗannan misalan samfura ne da hanyoyin ƙira. Aikin gaske ga abokin ciniki zai dogara da ingantaccen abun ciki, ayyuka, haɗe-haɗe, sauƙin amfani da buƙatun tsaro.",
+    "Discuss an industry website or platform →":"Tattauna shafin yanar gizo ko dandamalin wani fanni →",
+    "Have an industry experience in mind?":"Kuna da ra'ayin tsarin wani fanni?",
+    "Tell us about the people, tasks and outcomes your website or platform should support.":"Ku gaya mana mutanen da za su yi amfani da shafin, ayyukan da zai taimaka da sakamakon da kuke so.",
+    "Discuss your project →":"Tattauna aikinku →",
+    "Industry showcases":"Nunin fannoni",
+    "Scan to open our website":"Duba lambar domin buɗe shafinmu",
+    "Company":"Kamfani",
+    "Explore":"Bincika",
+    "Documentation":"Takardu",
+    "Support":"Tallafi",
+    "FAQs":"Tambayoyi akai-akai",
+    "Terms of use":"Sharuɗɗan amfani",
+    "Privacy policy":"Manufar sirri",
+    "Referral programme":"Shirin bayar da shawarwari"
+  });
+
   const attrs = ["placeholder","title","aria-label","alt","value"];
   const normalize = value => (value || "").replace(/\s+/g," ").trim();
   const translateNode = (node, language) => {
