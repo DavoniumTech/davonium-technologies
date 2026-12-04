@@ -248,6 +248,25 @@
     "Davonium Technologies Docs":"Takardun Davonium Technologies"
   });
 
+
+  Object.assign(H, {
+    "Mobile applications | Davonium Technologies Docs":"Aikace-aikacen wayar hannu | Takardun Davonium Technologies",
+    "Support and contact | Davonium Technologies Docs":"Tallafi da tuntuɓa | Takardun Davonium Technologies",
+    "Web applications | Davonium Technologies Docs":"Aikace-aikacen yanar gizo | Takardun Davonium Technologies",
+    "Website quality and search | Davonium Technologies Docs":"Ingancin shafi da bincike | Takardun Davonium Technologies",
+    "Websites and accessibility | Davonium Technologies Docs":"Shafukan yanar gizo da sauƙin amfani | Takardun Davonium Technologies",
+    "/ Mobile applications":"/ Aikace-aikacen wayar hannu",
+    "/ Support and contact":"/ Tallafi da tuntuɓa",
+    "/ Web applications":"/ Aikace-aikacen yanar gizo",
+    "/ Website quality and search":"/ Ingancin shafi da bincike",
+    "/ Websites and accessibility":"/ Shafukan yanar gizo da sauƙin amfani",
+    "Start with the main user problem and the smallest coherent set of screens that solves it. Define whether the app needs accounts, notifications, camera access, offline support, location, payments or device storage. Request only permissions that are necessary and explain their purpose.":"Fara da babbar matsalar mai amfani da ƙaramin jerin fuska-fuska masu haɗin kai da za su warware ta. Bayyana ko manhajar tana buƙatar asusu, sanarwa, damar kyamara, tallafin amfani ba tare da intanet ba, wuri, biyan kuɗi ko ajiyar na'ura. Nemi izinin da ake buƙata kawai kuma bayyana dalilinsa.",
+    "Consider screen sizes, text scaling, touch target sizes, keyboard behaviour, safe areas, orientation and accessibility. Important actions should remain reachable with one hand where possible. Test loading, empty, error and success states—not only the ideal path.":"Yi la'akari da girman fuska, faɗaɗa rubutu, girman wuraren taɓawa, yadda madannai ke aiki, wuraren aminci, juyawar na'ura da sauƙin amfani. Ya kamata a iya isa ga muhimman ayyuka da hannu ɗaya idan zai yiwu. Gwada yanayin lodi, babu bayanai, kuskure da nasara—ba hanyar da ta dace kawai ba.",
+    "Decide which information can be read offline, which actions must wait for a connection and how changes are synchronised. Show clear status when content may be stale. Never imply that an offline payment, booking or submission has been completed when it has not reached the service.":"Yanke shawarar bayanan da za a iya karantawa ba tare da intanet ba, ayyukan da za su jira haɗi da yadda za a daidaita canje-canje. Nuna matsayi a fili idan abun ciki na iya zama tsoho. Kada a nuna cewa an kammala biyan kuɗi, ajiyar wuri ko aika buƙata ba tare da intanet ba idan bai kai ga sabis ba.",
+    "Prepare app icons, screenshots, store descriptions, privacy disclosures, support details, versioning and a process for responding to crashes or security issues. Confirm platform requirements and test on representative physical devices before release.":"Shirya gumakan manhaja, hotunan allo, bayanin shago, bayanan sirri, bayanan tallafi, lambobin sigar manhaja da hanyar amsa matsalolin faɗuwa ko tsaro. Tabbatar da buƙatun dandamali kuma gwada a na'urorin zahiri masu wakiltar masu amfani kafin fitarwa.",
+    "Davonium Staff Workspace":"Wurin Aikin Ma'aikatan Davonium"
+  });
+
   const attrs = ["placeholder","title","aria-label","alt","value"];
   const normalize = value => (value || "").replace(/\s+/g," ").trim();
   const translateNode = (node, language) => {
