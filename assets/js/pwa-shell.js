@@ -34,7 +34,7 @@
         window.setTimeout(() => splash.remove(), 420);
       };
       splash.querySelector("button").addEventListener("click", dismiss);
-      window.setTimeout(dismiss, 2850);
+      window.setTimeout(dismiss, 1850);
     }
   } else {
     document.documentElement.classList.remove("pwa-launching");
