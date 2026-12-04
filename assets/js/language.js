@@ -285,6 +285,38 @@
     "You're offline | Davonium Technologies":"Ba ku da intanet | Davonium Technologies"
   });
 
+
+  Object.assign(H, {
+    "Davonium Technologies home":"Shafin farko na Davonium Technologies",
+    "Main navigation":"Babban menu na kewaya shafi",
+    "Switch to dark mode":"Canza zuwa yanayin duhu",
+    "Switch theme":"Canza salo",
+    "Open navigation":"Buɗe menu",
+    "Close navigation":"Rufe menu",
+    "Davonium Technologies visual identity and delivery approach":"Alamar Davonium Technologies da tsarin isar da aiki",
+    "Davonium Technologies logo":"Tambarin Davonium Technologies",
+    "Official Davonium social channels":"Tashoshin sada zumunta na hukuma na Davonium",
+    "Instagram":"Instagram",
+    "Facebook":"Facebook",
+    "YouTube":"YouTube",
+    "Visit Davonium Technologies":"Ziyarci Davonium Technologies",
+    "Scan to visit Davonium Technologies":"Duba lambar domin ziyartar Davonium Technologies",
+    "Allow functional preferences":"Ba da izinin zaɓuɓɓukan aiki",
+    "whatsapp":"WhatsApp",
+    "phone":"Waya",
+    "What are you trying to achieve? Who will use it? What should it help them do?":"Me kuke ƙoƙarin cimmawa? Wa zai yi amfani da shi? Wane aiki ya kamata ya taimaka musu su yi?",
+    "Davonium contact channels":"Hanyoyin tuntuɓar Davonium",
+    "Call +234 707 260 4426":"Kira +234 707 260 4426",
+    "WhatsApp +234 802 202 7903":"WhatsApp +234 802 202 7903",
+    "WhatsApp Davonium":"WhatsApp Davonium",
+    "Display currency":"Kuɗin da za a nuna",
+    "Scan to visit Davonium":"Duba lambar domin ziyartar Davonium",
+    "Your message":"Saƙonku",
+    "Open Davonium company support chat":"Buɗe tattaunawar tallafin kamfanin Davonium",
+    "Close support chat":"Rufe tattaunawar tallafi",
+    "Send message":"Aika saƙo"
+  });
+
   const attrs = ["placeholder","title","aria-label","alt","value"];
   const normalize = value => (value || "").replace(/\s+/g," ").trim();
   const translateNode = (node, language) => {
