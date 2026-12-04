@@ -842,6 +842,129 @@
   "Spanish": "Español"
 };
   const attrs = ["placeholder","title","aria-label","alt","value"];
+  const F = {
+  "Skip to content": "Aller au contenu",
+  "Home": "Accueil",
+  "Products": "Produits",
+  "Services": "Services",
+  "Pricing": "Tarifs",
+  "Showcase": "Vitrines",
+  "Docs": "Documentation",
+  "Knowledge": "Centre de connaissances",
+  "Contact": "Contact",
+  "Start an enquiry →": "Faire une demande →",
+  "Start an enquiry": "Faire une demande",
+  "TECHNOLOGY WITH PURPOSE": "La technologie avec un objectif",
+  "Digital Products,": "Produits numériques,",
+  "Engineered for": "Conçus pour",
+  "Impact.": "avoir un impact.",
+  "Useful Technology, Built with Care.": "Une technologie utile, conçue avec soin.",
+  "We design and engineer websites, software, applications and practical digital experiences that help people and organisations move forward.": "Nous concevons des sites web, des logiciels, des applications et des expériences numériques utiles qui aident les personnes et les organisations à progresser.",
+  "Explore our services →": "Découvrir nos services →",
+  "Tell us what you need": "Parlez-nous de vos besoins",
+  "THE DAVONIUM APPROACH": "L’APPROCHE DAVONIUM",
+  "From a clear idea to a": "D’une idée claire à une",
+  "useful experience.": "expérience utile.",
+  "Strategy · Design · Engineering": "Stratégie · Design · Ingénierie",
+  "Built around real people and real work": "Pensé pour les personnes et les besoins réels",
+  "TALK TO DAVONIUM": "CONTACTER DAVONIUM",
+  "Need help or ready to start?": "Besoin d’aide ou prêt à commencer ?",
+  "Reach our team directly. You can ask a question, discuss a service or tell us about a project.": "Contactez directement notre équipe pour poser une question, discuter d’un service ou présenter un projet.",
+  "OUR PRODUCT FAMILY": "NOS PRODUITS",
+  "Digital products with a purpose.": "Des produits numériques qui ont du sens.",
+  "Our products address focused needs across communication, learning, education and business workflows. We distinguish active development from verified public experiences.": "Nos produits répondent à des besoins précis en communication, apprentissage, éducation et gestion d’entreprise. Nous distinguons les développements en cours des services publics vérifiés.",
+  "COMMUNICATION": "COMMUNICATION",
+  "LEARNING": "APPRENTISSAGE",
+  "EDUCATION": "ÉDUCATION",
+  "Who it helps:": "À qui cela s’adresse :",
+  "Getting started:": "Pour commencer :",
+  "Active improvement": "Amélioration en cours",
+  "In development": "En développement",
+  "OUR SERVICES": "NOS SERVICES",
+  "HOW WE HELP": "COMMENT NOUS AIDONS",
+  "From first idea to dependable delivery.": "De la première idée à une réalisation fiable.",
+  "KNOWLEDGE CENTRE": "CENTRE DE CONNAISSANCES",
+  "Useful knowledge.": "Des connaissances utiles.",
+  "Local and global.": "Locales et internationales.",
+  "Learn across places and perspectives.": "Apprendre à travers les lieux et les perspectives.",
+  "A developing knowledge space for practical technology, digital skills, software, entrepreneurship and useful digital experiences. Our intended coverage spans Africa and the wider world.": "Un espace de connaissances en développement consacré aux technologies pratiques, aux compétences numériques, aux logiciels, à l’entrepreneuriat et aux expériences numériques utiles. Notre ambition couvre l’Afrique et le monde entier.",
+  "Knowledge themes": "Thèmes de connaissance",
+  "Digital foundations": "Fondamentaux du numérique",
+  "Websites, domains, hosting, security basics, accessibility and search visibility.": "Sites web, domaines, hébergement, sécurité de base, accessibilité et visibilité dans les moteurs de recherche.",
+  "Software & product thinking": "Logiciels et conception de produits",
+  "Requirements, user journeys, testing, release stages and maintainable software.": "Besoins, parcours utilisateurs, tests, étapes de lancement et logiciels faciles à maintenir.",
+  "Digital business": "Entreprise numérique",
+  "Online presence, customer journeys, commerce workflows and business operations.": "Présence en ligne, parcours clients, commerce et opérations commerciales.",
+  "AI & responsible automation": "IA et automatisation responsable",
+  "Practical AI applications, human oversight, privacy and realistic capability claims.": "Applications pratiques de l’IA, supervision humaine, confidentialité et capacités présentées avec réalisme.",
+  "Frequently asked questions": "Questions fréquentes",
+  "Quick answers": "Réponses rapides",
+  "Africa": "Afrique",
+  "Asia": "Asie",
+  "Europe": "Europe",
+  "North America": "Amérique du Nord",
+  "South America": "Amérique du Sud",
+  "Oceania": "Océanie",
+  "Antarctica": "Antarctique",
+  "Digital services, local innovation, connectivity, skills and business technology.": "Services numériques, innovation locale, connectivité, compétences et technologies d’entreprise.",
+  "Technology ecosystems, manufacturing, digital commerce and education.": "Écosystèmes technologiques, industrie, commerce numérique et éducation.",
+  "Software practice, digital public services, design and responsible technology.": "Pratiques logicielles, services publics numériques, design et technologie responsable.",
+  "Product development, platforms, entrepreneurship and emerging technology.": "Développement de produits, plateformes, entrepreneuriat et technologies émergentes.",
+  "Digital inclusion, commerce, innovation and regional technology ecosystems.": "Inclusion numérique, commerce, innovation et écosystèmes technologiques régionaux.",
+  "Connected communities, digital services, education and applied technology.": "Communautés connectées, services numériques, éducation et technologies appliquées.",
+  "Research technology, communications and the infrastructure that supports scientific work.": "Technologies de recherche, communications et infrastructures au service de la recherche scientifique.",
+  "Guides & tutorials": "Guides et tutoriels",
+  "Clear explanations for practical digital tasks.": "Des explications claires pour les tâches numériques du quotidien.",
+  "Technology insights": "Regards sur la technologie",
+  "Product, software and digital business perspectives.": "Perspectives sur les produits, les logiciels et les activités numériques.",
+  "Africa & global perspectives": "Perspectives africaines et mondiales",
+  "Context across regions, markets and communities.": "Des analyses adaptées aux régions, aux marchés et aux communautés.",
+  "Digital skills": "Compétences numériques",
+  "Learning pathways and useful foundational knowledge.": "Parcours d’apprentissage et connaissances fondamentales utiles.",
+  "Digital Products, Engineered for Impact.": "Produits numériques conçus pour avoir un impact.",
+  "Ideas Made Useful. Progress Made Possible.": "Des idées utiles. Des progrès possibles.",
+  "Learn the essentials": "Apprendre l’essentiel",
+  "Practical guides for getting started with digital tools, services and online work.": "Des guides pratiques pour débuter avec les outils numériques, les services et le travail en ligne.",
+  "Build with confidence": "Construire en confiance",
+  "Understand how to plan, design, test and improve a digital product.": "Comprendre comment planifier, concevoir, tester et améliorer un produit numérique.",
+  "Work smarter": "Travailler plus efficacement",
+  "Use digital workflows to organise information, serve customers and improve operations.": "Utiliser les flux numériques pour organiser l’information, servir les clients et améliorer les opérations.",
+  "Explore responsibly": "Explorer de façon responsable",
+  "Make informed choices about privacy, security, accessibility and artificial intelligence.": "Faire des choix éclairés en matière de confidentialité, de sécurité, d’accessibilité et d’intelligence artificielle.",
+  "Website planning checklist": "Liste de contrôle pour créer un site web",
+  "Start with a clear audience, purpose, page structure, content and contact path.": "Commencez par définir le public, l’objectif, la structure des pages, le contenu et le moyen de contact.",
+  "Domain names and hosting": "Noms de domaine et hébergement",
+  "Learn how a domain, DNS, hosting and HTTPS work together to make a website available.": "Découvrez comment le domaine, le DNS, l’hébergement et HTTPS fonctionnent ensemble pour rendre un site accessible.",
+  "Safer accounts and passwords": "Comptes et mots de passe plus sûrs",
+  "Use unique passwords, a password manager and multi-factor authentication wherever possible.": "Utilisez des mots de passe uniques, un gestionnaire de mots de passe et l’authentification multifacteur lorsque c’est possible.",
+  "Mobile-friendly design": "Design adapté aux mobiles",
+  "Make content readable, controls easy to tap and layouts comfortable on narrow screens.": "Rendez le contenu lisible, les commandes faciles à toucher et les mises en page adaptées aux petits écrans.",
+  "Website speed essentials": "Les bases de la vitesse web",
+  "Prioritise visible content, optimise images and avoid scripts that delay the first useful screen.": "Priorisez le contenu visible, optimisez les images et évitez les scripts qui retardent le premier affichage utile.",
+  "Accessible digital experiences": "Expériences numériques accessibles",
+  "Use semantic headings, keyboard support, clear contrast, labels and meaningful alternative text.": "Utilisez des titres structurés, la navigation au clavier, un contraste suffisant, des libellés et des textes alternatifs pertinents.",
+  "AI with human oversight": "IA sous supervision humaine",
+  "Check outputs, protect sensitive information and keep people responsible for important decisions.": "Vérifiez les résultats, protégez les informations sensibles et laissez les personnes responsables des décisions importantes.",
+  "Digital commerce basics": "Les bases du commerce numérique",
+  "Make products, prices, delivery terms, payment steps and support information clear.": "Présentez clairement les produits, les prix, les conditions de livraison, les étapes de paiement et l’assistance.",
+  "Local business visibility": "Visibilité des entreprises locales",
+  "Keep business names, contact details, opening hours and service areas accurate and consistent.": "Maintenez des noms, coordonnées, horaires et zones de service exacts et cohérents.",
+  "A practical learning path": "Un parcours d’apprentissage pratique",
+  "Begin with digital foundations, practise with a small project, test with real users and improve from feedback.": "Commencez par les fondamentaux du numérique, réalisez un petit projet, testez-le avec de vrais utilisateurs et améliorez-le grâce aux retours.",
+  "Explore the documentation": "Consulter la documentation",
+  "Read the practical guides in our documentation library.": "Consultez les guides pratiques de notre bibliothèque documentaire.",
+  "Knowledge library": "Bibliothèque de connaissances",
+  "Explore practical guides across websites, software, digital business, security and responsible technology.": "Découvrez des guides pratiques sur les sites web, les logiciels, les activités numériques, la sécurité et les technologies responsables.",
+  "Explore guides →": "Découvrir les guides →",
+  "Read guide →": "Lire le guide →",
+  "Digital Foundations": "Fondamentaux du numérique",
+  "Product & Software": "Produits et logiciels",
+  "Business & Operations": "Entreprise et opérations",
+  "Trust & Responsibility": "Confiance et responsabilité",
+  "Knowledge paths": "Parcours de connaissance",
+  "Start here": "Commencer ici",
+  "Useful learning, wherever you are.": "Des apprentissages utiles, où que vous soyez."
+};
   const normalize = value => (value || "").replace(/\s+/g," ").trim();
   const translateNode = (node, language) => {
     if (!node || !node.parentElement) return;
@@ -852,7 +975,7 @@
     if (language === "en") { node.nodeValue = original; return; }
     const key = normalize(original);
     if (!key) return;
-    const translated = language === "ar" ? A[key] : language === "zh" ? Z[key] : language === "es" ? S[key] : H[key];
+    const translated = language === "ar" ? A[key] : language === "zh" ? Z[key] : language === "es" ? S[key] : language === "fr" ? F[key] : H[key];
     const leading = (original.match(/^\s*/) || [""])[0];
     const trailing = (original.match(/\s*$/) || [""])[0];
     node.nodeValue = leading + (translated || original.trim()) + trailing;
@@ -866,7 +989,7 @@
         if (!element.hasAttribute(dataName)) element.setAttribute(dataName, element.getAttribute(attr));
         const original = element.getAttribute(dataName);
         if (attr === "value" && !element.matches("input,textarea,button,option")) return;
-        const translated = language === "en" ? original : ((language === "ar" ? A[normalize(original)] : language === "zh" ? Z[normalize(original)] : language === "es" ? S[normalize(original)] : H[normalize(original)]) || original);
+        const translated = language === "en" ? original : ((language === "ar" ? A[normalize(original)] : language === "zh" ? Z[normalize(original)] : language === "es" ? S[normalize(original)] : language === "fr" ? F[normalize(original)] : H[normalize(original)]) || original);
         if (element.getAttribute(attr) !== translated) element.setAttribute(attr, translated);
       });
     }
@@ -876,21 +999,21 @@
     });
   };
   const applyLanguage = language => {
-    const lang = ["ha","ar","zh","es"].includes(language) ? language : "en";
+    const lang = ["ha","ar","zh","es","fr"].includes(language) ? language : "en";
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     translateElement(document.body, lang);
     const title = document.querySelector("title");
     if (title) {
       if (!title.dataset.dvnmEn) title.dataset.dvnmEn = title.textContent;
-      title.textContent = lang === "ar" ? (A[normalize(title.dataset.dvnmEn)] || title.dataset.dvnmEn) : lang === "zh" ? (Z[normalize(title.dataset.dvnmEn)] || title.dataset.dvnmEn) : lang === "ha" ? (H[normalize(title.dataset.dvnmEn)] || title.dataset.dvnmEn) : lang === "es" ? (S[normalize(title.dataset.dvnmEn)] || title.dataset.dvnmEn) : title.dataset.dvnmEn;
+      title.textContent = lang === "ar" ? (A[normalize(title.dataset.dvnmEn)] || title.dataset.dvnmEn) : lang === "zh" ? (Z[normalize(title.dataset.dvnmEn)] || title.dataset.dvnmEn) : lang === "fr" ? (F[normalize(title.dataset.dvnmEn)] || title.dataset.dvnmEn) : lang === "ha" ? (H[normalize(title.dataset.dvnmEn)] || title.dataset.dvnmEn) : lang === "es" ? (S[normalize(title.dataset.dvnmEn)] || title.dataset.dvnmEn) : title.dataset.dvnmEn;
     }
     document.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"]').forEach(meta => {
       if (!meta.dataset.dvnmEn) meta.dataset.dvnmEn = meta.content;
-      meta.content = lang === "ar" ? (A[normalize(meta.dataset.dvnmEn)] || meta.dataset.dvnmEn) : lang === "zh" ? (Z[normalize(meta.dataset.dvnmEn)] || meta.dataset.dvnmEn) : lang === "ha" ? (H[normalize(meta.dataset.dvnmEn)] || meta.dataset.dvnmEn) : lang === "es" ? (S[normalize(meta.dataset.dvnmEn)] || meta.dataset.dvnmEn) : meta.dataset.dvnmEn;
+      meta.content = lang === "ar" ? (A[normalize(meta.dataset.dvnmEn)] || meta.dataset.dvnmEn) : lang === "zh" ? (Z[normalize(meta.dataset.dvnmEn)] || meta.dataset.dvnmEn) : lang === "fr" ? (F[normalize(meta.dataset.dvnmEn)] || meta.dataset.dvnmEn) : lang === "ha" ? (H[normalize(meta.dataset.dvnmEn)] || meta.dataset.dvnmEn) : lang === "es" ? (S[normalize(meta.dataset.dvnmEn)] || meta.dataset.dvnmEn) : meta.dataset.dvnmEn;
     });
     const button = document.getElementById("dvnm-language-button");
-    if (button) { button.textContent = lang === "ha" ? "HA" : lang === "ar" ? "عربي" : lang === "zh" ? "中文" : lang === "es" ? "ES" : "EN"; button.setAttribute("aria-label", lang === "ha" ? "Canza harshe. Yanzu Hausa." : lang === "ar" ? "تغيير اللغة. اللغة الحالية العربية." : lang === "zh" ? "更改语言。当前语言为中文。" : lang === "es" ? "Cambiar idioma. El idioma actual es español." : "Change language. Current language English."); button.setAttribute("aria-expanded","false"); }
+    if (button) { button.textContent = lang === "ha" ? "HA" : lang === "ar" ? "عربي" : lang === "zh" ? "中文" : lang === "es" ? "ES" : lang === "fr" ? "FR" : "EN"; button.setAttribute("aria-label", lang === "ha" ? "Canza harshe. Yanzu Hausa." : lang === "ar" ? "تغيير اللغة. اللغة الحالية العربية." : lang === "zh" ? "更改语言。当前语言为中文。" : lang === "es" ? "Cambiar idioma. El idioma actual es español." : lang === "fr" ? "Changer de langue. Langue actuelle : français." : "Change language. Current language English."); button.setAttribute("aria-expanded","false"); }
     const menu = document.getElementById("dvnm-language-menu");
     if (menu) menu.hidden = true;
     document.querySelectorAll("[data-dvnm-language-option]").forEach(option => option.setAttribute("aria-pressed", String(option.dataset.dvnmLanguageOption === lang)));
@@ -903,14 +1026,14 @@
     if (document.getElementById("dvnm-language-control")) return;
     const host = document.querySelector(".header-controls") || document.querySelector(".site-header") || document.querySelector("header") || document.body;
     const style = document.createElement("style");
-    style.textContent = `.dvnm-language-control{position:relative;display:inline-flex;align-items:center;z-index:120}.header-controls .dvnm-language-control{margin-inline-end:6px}.dvnm-language-button{width:39px;min-width:39px;height:39px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface,#fff);color:var(--ink,#14233f);font:700 11px/1 "DM Sans",sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 3px 12px rgba(10,30,60,.07)}.dvnm-language-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:132px;padding:5px;border:1px solid rgba(90,130,180,.22);border-radius:12px;background:var(--surface,#fff);color:var(--ink,#14233f);box-shadow:0 12px 32px rgba(10,30,60,.3);z-index:300}.dvnm-language-menu[hidden]{display:none}.dvnm-language-menu button{display:block;width:100%;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink,#14233f);text-align:left;font:600 13px/1.2 "DM Sans",sans-serif;cursor:pointer}.dvnm-language-menu button:hover,.dvnm-language-menu button[aria-pressed=true]{background:var(--soft,#edf4ff)}html[dir=rtl] body{direction:rtl;text-align:right}html[lang=ar] body{font-family:"Noto Naskh Arabic",Tahoma,Arial,sans-serif;line-height:1.8}html[dir=rtl] .site-header,html[dir=rtl] .primary-nav,html[dir=rtl] .header-controls,html[dir=rtl] .nav-actions{direction:rtl}html[dir=rtl] .primary-nav{flex-direction:row-reverse}html[dir=rtl] .hero-grid,html[dir=rtl] .section-heading,html[dir=rtl] .grid,html[dir=rtl] .card,html[dir=rtl] .footer-grid{direction:rtl}html[dir=rtl] .dvnm-language-menu{right:auto;left:0}html[dir=rtl] .dvnm-language-menu button{text-align:right}html[dir=rtl] .hero-actions,html[dir=rtl] .button{direction:rtl}html[dir=rtl] input,html[dir=rtl] textarea,html[dir=rtl] select{direction:rtl;text-align:right}:root[data-theme=dark] .dvnm-language-button{background:#142946;color:#ffffff;border:1px solid #78c7ff;box-shadow:0 0 0 1px #78c7ff55,0 4px 16px #0008}:root[data-theme=dark] .dvnm-language-menu{background:#10223c;border:1px solid #78c7ff88;color:#f4f8ff}:root[data-theme=dark] .dvnm-language-menu button{color:#f4f8ff}:root[data-theme=dark] .dvnm-language-menu button:hover,:root[data-theme=dark] .dvnm-language-menu button[aria-pressed=true]{background:#1d4168}body>#dvnm-language-control{position:fixed;top:10px;right:12px}html[dir=rtl] body>#dvnm-language-control{right:auto;left:12px}.site-header>.dvnm-language-control{margin-left:auto}@media(max-width:760px){.header-controls .dvnm-language-control{margin-inline-end:2px}.dvnm-language-button{width:39px;height:39px;min-width:39px}}`
-    style.textContent += "/* Language layout safeguards: preserve the responsive site shell in RTL languages. */\nhtml[dir=rtl],html[dir=rtl] body{max-width:100%;overflow-x:clip}\nhtml[dir=rtl] body{direction:rtl;text-align:right}\nhtml[dir=rtl] .site-header{direction:ltr;flex-direction:row}\nhtml[dir=rtl] .brand{direction:ltr;flex:0 1 auto;min-width:0}\nhtml[dir=rtl] .header-controls{direction:ltr;flex:0 0 auto;margin-inline-start:0;margin-inline-end:0}\nhtml[dir=rtl] .primary-nav{direction:rtl;flex-direction:row-reverse;min-width:0}\nhtml[dir=rtl] .primary-nav>a,html[dir=rtl] .primary-nav .nav-actions{direction:rtl}\nhtml[dir=rtl] main,html[dir=rtl] main>section,html[dir=rtl] .wrap,html[dir=rtl] .section,html[dir=rtl] .page-hero{min-width:0;max-width:100%}\nhtml[dir=rtl] .hero-grid,html[dir=rtl] .split,html[dir=rtl] .contact-layout,html[dir=rtl] .section-heading,html[dir=rtl] .footer-grid{min-width:0}\nhtml[dir=rtl] .hero-grid>*,html[dir=rtl] .grid>*,html[dir=rtl] .footer-grid>*{min-width:0}\nhtml[dir=rtl] p,html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3,html[dir=rtl] li,html[dir=rtl] label{overflow-wrap:anywhere}\nhtml[dir=rtl] .hero h1,html[dir=rtl] .page-hero h1,html[dir=rtl] .section-heading h2{letter-spacing:normal}\nhtml[dir=rtl] .hero-actions,html[dir=rtl] .quick-contact-actions,html[dir=rtl] .nav-actions{flex-wrap:wrap}\nhtml[dir=rtl] input,html[dir=rtl] textarea,html[dir=rtl] select{max-width:100%;box-sizing:border-box}\nhtml[dir=rtl] .dvnm-language-control{direction:ltr}\nhtml[dir=rtl] .dvnm-language-menu{direction:rtl}\n@media(max-width:800px){\n html[dir=rtl] .site-header{direction:ltr;justify-content:space-between;gap:8px;padding-inline:12px}\n html[dir=rtl] .brand{max-width:calc(100% - 150px);gap:8px}\n html[dir=rtl] .brand-copy small{letter-spacing:.5px;font-size:7px}\n html[dir=rtl] .primary-nav{display:none;position:fixed;left:0;right:0;top:72px;height:auto;max-height:calc(100dvh - 72px);overflow-y:auto;overflow-x:hidden;padding:14px 20px 22px;align-items:stretch;flex-direction:column!important;gap:0;background:var(--surface);text-align:right;direction:rtl;z-index:130}\n html[dir=rtl] .primary-nav.open{display:flex!important}\n html[dir=rtl] .primary-nav>a{display:block;width:100%;padding:13px 0;text-align:right;white-space:normal}\n html[dir=rtl] .primary-nav .nav-actions{display:flex;justify-content:flex-start;padding-top:14px}\n html[dir=rtl] .primary-nav .nav-actions .button{max-width:100%;white-space:normal}\n html[dir=rtl] .hero-grid{grid-template-columns:minmax(0,1fr)}\n html[dir=rtl] .grid.products,html[dir=rtl] .grid.services,html[dir=rtl] .grid.industries,html[dir=rtl] .detail-grid{grid-template-columns:minmax(0,1fr)}\n html[dir=rtl] .hero-visual{max-width:100%;min-width:0}\n html[dir=rtl] .hero h1,html[dir=rtl] .page-hero h1{font-size:clamp(32px,9vw,48px);line-height:1.2}\n html[dir=rtl] .section{padding-block:52px}\n html[dir=rtl] .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}\n}\n@media(max-width:420px){\n html[dir=rtl] .site-header{padding-inline:9px}\n html[dir=rtl] .brand-copy small{display:none}\n html[dir=rtl] .header-controls{gap:5px}\n html[dir=rtl] .dvnm-language-button{min-width:34px;padding-inline:6px}\n html[dir=rtl] .footer-grid{grid-template-columns:minmax(0,1fr)}\n html[dir=rtl] .hero-actions .button{width:100%;max-width:100%}\n}";
-    style.textContent += "html[lang=zh] body{font-family:'Noto Sans SC','Microsoft YaHei',Arial,sans-serif;line-height:1.75}";
+    style.textContent = `.dvnm-language-control{position:relative;display:inline-flex;align-items:center;z-index:120}.header-controls .dvnm-language-control{margin-inline-end:6px}.dvnm-language-button{width:39px;min-width:39px;height:39px;min-height:39px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface,#fff);color:var(--ink,#14233f);font:700 11px/1 "DM Sans",sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 3px 12px rgba(10,30,60,.07)}.dvnm-language-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:132px;padding:5px;border:1px solid rgba(90,130,180,.22);border-radius:12px;background:var(--surface,#fff);color:var(--ink,#14233f);box-shadow:0 12px 32px rgba(10,30,60,.3);z-index:300}.dvnm-language-menu[hidden]{display:none}.dvnm-language-menu button{display:block;width:100%;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink,#14233f);text-align:left;font:600 13px/1.2 "DM Sans",sans-serif;cursor:pointer}.dvnm-language-menu button:hover,.dvnm-language-menu button[aria-pressed=true]{background:var(--soft,#edf4ff)}html[dir=rtl] body{direction:rtl;text-align:right}html[lang=ar] body{font-family:"Noto Naskh Arabic",Tahoma,Arial,sans-serif;line-height:1.8}html[dir=rtl] .site-header,html[dir=rtl] .primary-nav,html[dir=rtl] .header-controls,html[dir=rtl] .nav-actions{direction:rtl}html[dir=rtl] .primary-nav{flex-direction:row-reverse}html[dir=rtl] .hero-grid,html[dir=rtl] .section-heading,html[dir=rtl] .grid,html[dir=rtl] .card,html[dir=rtl] .footer-grid{direction:rtl}html[dir=rtl] .dvnm-language-menu{right:auto;left:0}html[dir=rtl] .dvnm-language-menu button{text-align:right}html[dir=rtl] .hero-actions,html[dir=rtl] .button{direction:rtl}html[dir=rtl] input,html[dir=rtl] textarea,html[dir=rtl] select{direction:rtl;text-align:right}:root[data-theme=dark] .dvnm-language-button{background:#142946;color:#ffffff;border:1px solid #78c7ff;box-shadow:0 0 0 1px #78c7ff55,0 4px 16px #0008}:root[data-theme=dark] .dvnm-language-menu{background:#10223c;border:1px solid #78c7ff88;color:#f4f8ff}:root[data-theme=dark] .dvnm-language-menu button{color:#f4f8ff}:root[data-theme=dark] .dvnm-language-menu button:hover,:root[data-theme=dark] .dvnm-language-menu button[aria-pressed=true]{background:#1d4168}body>#dvnm-language-control{position:fixed;top:10px;right:12px}html[dir=rtl] body>#dvnm-language-control{right:auto;left:12px}.site-header>.dvnm-language-control{margin-left:auto}@media(max-width:760px){.header-controls .dvnm-language-control{margin-inline-end:2px}.dvnm-language-button{width:39px;height:39px;min-width:39px}}`
+    style.textContent += "/* Language layout safeguards: preserve the responsive site shell in RTL languages. */\nhtml[dir=rtl],html[dir=rtl] body{max-width:100%;overflow-x:clip}\nhtml[dir=rtl] body{direction:rtl;text-align:right}\nhtml[dir=rtl] .site-header{direction:ltr;flex-direction:row}\nhtml[dir=rtl] .brand{direction:ltr;flex:0 1 auto;min-width:0}\nhtml[dir=rtl] .header-controls{direction:ltr;flex:0 0 auto;margin-inline-start:0;margin-inline-end:0}\nhtml[dir=rtl] .primary-nav{direction:rtl;flex-direction:row-reverse;min-width:0}\nhtml[dir=rtl] .primary-nav>a,html[dir=rtl] .primary-nav .nav-actions{direction:rtl}\nhtml[dir=rtl] main,html[dir=rtl] main>section,html[dir=rtl] .wrap,html[dir=rtl] .section,html[dir=rtl] .page-hero{min-width:0;max-width:100%}\nhtml[dir=rtl] .hero-grid,html[dir=rtl] .split,html[dir=rtl] .contact-layout,html[dir=rtl] .section-heading,html[dir=rtl] .footer-grid{min-width:0}\nhtml[dir=rtl] .hero-grid>*,html[dir=rtl] .grid>*,html[dir=rtl] .footer-grid>*{min-width:0}\nhtml[dir=rtl] p,html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3,html[dir=rtl] li,html[dir=rtl] label{overflow-wrap:anywhere}\nhtml[dir=rtl] .hero h1,html[dir=rtl] .page-hero h1,html[dir=rtl] .section-heading h2{letter-spacing:normal}\nhtml[dir=rtl] .hero-actions,html[dir=rtl] .quick-contact-actions,html[dir=rtl] .nav-actions{flex-wrap:wrap}\nhtml[dir=rtl] input,html[dir=rtl] textarea,html[dir=rtl] select{max-width:100%;box-sizing:border-box}\nhtml[dir=rtl] .dvnm-language-control{direction:ltr}\nhtml[dir=rtl] .dvnm-language-menu{direction:rtl}\n@media(max-width:800px){\n html[dir=rtl] .site-header{direction:ltr;justify-content:space-between;gap:8px;padding-inline:12px}\n html[dir=rtl] .brand{max-width:calc(100% - 150px);gap:8px}\n html[dir=rtl] .brand-copy small{letter-spacing:.5px;font-size:7px}\n html[dir=rtl] .primary-nav{display:none;position:fixed;left:0;right:0;top:72px;height:auto;max-height:calc(100dvh - 72px);overflow-y:auto;overflow-x:hidden;padding:14px 20px 22px;align-items:stretch;flex-direction:column!important;gap:0;background:var(--surface);text-align:right;direction:rtl;z-index:130}\n html[dir=rtl] .primary-nav.open{display:flex!important}\n html[dir=rtl] .primary-nav>a{display:block;width:100%;padding:13px 0;text-align:right;white-space:normal}\n html[dir=rtl] .primary-nav .nav-actions{display:flex;justify-content:flex-start;padding-top:14px}\n html[dir=rtl] .primary-nav .nav-actions .button{max-width:100%;white-space:normal}\n html[dir=rtl] .hero-grid{grid-template-columns:minmax(0,1fr)}\n html[dir=rtl] .grid.products,html[dir=rtl] .grid.services,html[dir=rtl] .grid.industries,html[dir=rtl] .detail-grid{grid-template-columns:minmax(0,1fr)}\n html[dir=rtl] .hero-visual{max-width:100%;min-width:0}\n html[dir=rtl] .hero h1,html[dir=rtl] .page-hero h1{font-size:clamp(32px,9vw,48px);line-height:1.2}\n html[dir=rtl] .section{padding-block:52px}\n html[dir=rtl] .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}\n}\n@media(max-width:420px){\n html[dir=rtl] .site-header{padding-inline:9px}\n html[dir=rtl] .brand-copy small{display:none}\n html[dir=rtl] .header-controls{gap:5px}\n html[dir=rtl] .dvnm-language-button{width:39px;min-width:39px;height:39px;padding:0}\n html[dir=rtl] .footer-grid{grid-template-columns:minmax(0,1fr)}\n html[dir=rtl] .hero-actions .button{width:100%;max-width:100%}\n}";
+    style.textContent += "html[lang=zh] body{font-family:'Noto Sans SC','Microsoft YaHei',Arial,sans-serif;line-height:1.75}html[lang=fr] body{font-family:'DM Sans',Arial,sans-serif}";
     document.head.append(style);
     const control = document.createElement("div");
     control.id = "dvnm-language-control";
     control.className = "dvnm-language-control";
-    control.innerHTML = '<button id="dvnm-language-button" class="dvnm-language-button" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Change language">EN</button><div id="dvnm-language-menu" class="dvnm-language-menu" role="menu" hidden><button type="button" role="menuitemradio" data-dvnm-language-option="en" aria-pressed="true">English</button><button type="button" role="menuitemradio" data-dvnm-language-option="ha" aria-pressed="false">Hausa</button><button type="button" role="menuitemradio" data-dvnm-language-option="ar" aria-pressed="false" lang="ar">العربية</button><button type="button" role="menuitemradio" data-dvnm-language-option="zh" aria-pressed="false" lang="zh">简体中文</button><button type="button" role="menuitemradio" data-dvnm-language-option="es" aria-pressed="false" lang="es">Español</button></div>';
+    control.innerHTML = '<button id="dvnm-language-button" class="dvnm-language-button" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Change language">EN</button><div id="dvnm-language-menu" class="dvnm-language-menu" role="menu" hidden><button type="button" role="menuitemradio" data-dvnm-language-option="en" aria-pressed="true">English</button><button type="button" role="menuitemradio" data-dvnm-language-option="ha" aria-pressed="false">Hausa</button><button type="button" role="menuitemradio" data-dvnm-language-option="ar" aria-pressed="false" lang="ar">العربية</button><button type="button" role="menuitemradio" data-dvnm-language-option="zh" aria-pressed="false" lang="zh">简体中文</button><button type="button" role="menuitemradio" data-dvnm-language-option="es" aria-pressed="false" lang="es">Español</button><button type="button" role="menuitemradio" data-dvnm-language-option="fr" aria-pressed="false" lang="fr">Français</button></div>';
     if (host.matches(".header-controls")) host.prepend(control); else host.append(control);
     const button = control.querySelector("#dvnm-language-button"), menu = control.querySelector("#dvnm-language-menu");
     button.addEventListener("click", () => { menu.hidden = !menu.hidden; button.setAttribute("aria-expanded", String(!menu.hidden)); });
@@ -922,7 +1045,7 @@
   const start = () => {
     installControl();
     let saved = "en";
-    try { saved = ["ha","ar","zh","es"].includes(localStorage.getItem(STORAGE_KEY)) ? localStorage.getItem(STORAGE_KEY) : "en"; } catch {}
+    try { saved = ["ha","ar","zh","es","fr"].includes(localStorage.getItem(STORAGE_KEY)) ? localStorage.getItem(STORAGE_KEY) : "en"; } catch {}
     applyLanguage(saved);
     const observer = new MutationObserver(records => {
       const language = document.documentElement.dataset.language || "en";
