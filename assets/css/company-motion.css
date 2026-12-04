@@ -16,3 +16,18 @@ body>*{position:relative}
 @keyframes dvnmPageWave{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-1.5%,1.2%,0) scale(1.025)}}
 @media(max-width:640px){body:before{opacity:.34}.quick-contact-brand{width:48px;height:48px;flex-basis:48px;border-radius:13px}.cta-band:after{width:54px;height:54px;flex-basis:54px;border-radius:14px;margin-top:18px}}
 @media(prefers-reduced-motion:reduce){body:before,.hero:after,.page-hero:after{animation:none!important}}
+
+/* Quiet interface refinement for the corporate site and documentation. */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid rgba(40,124,235,.72);outline-offset:3px}
+:where(.button,button.button){transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease,border-color .2s ease}
+:where(.button,button.button):hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(12,42,82,.14)}
+:where(.card,.service-card,.product-card,.price-card,.faq-item){border-color:color-mix(in srgb,var(--line,#dce5f0) 78%,transparent);transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+:where(.card,.service-card,.product-card,.price-card):hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(10,34,68,.09);border-color:rgba(40,124,235,.28)}
+:where(.site-header){backdrop-filter:saturate(145%) blur(14px)}
+:where(.primary-nav a){transition:color .18s ease,background-color .18s ease}
+:where(.primary-nav a:hover,[aria-current=page]){text-decoration-thickness:2px;text-underline-offset:5px}
+:where(.section,.page-hero,.hero){scroll-margin-top:90px}
+:where(input,select,textarea){transition:border-color .18s ease,box-shadow .18s ease}
+:where(input,select,textarea):focus{border-color:var(--blue,#287ceb);box-shadow:0 0 0 3px rgba(40,124,235,.12)}
+@media(max-width:760px){:where(.card,.service-card,.product-card,.price-card):hover{transform:none;box-shadow:0 10px 24px rgba(10,34,68,.07)}}
+@media(prefers-reduced-motion:reduce){:where(.button,button.button,.card,.service-card,.product-card,.price-card,.primary-nav a,input,select,textarea){transition:none!important}}
