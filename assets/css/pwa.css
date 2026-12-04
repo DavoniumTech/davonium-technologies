@@ -151,3 +151,17 @@ html.pwa-launching body{background:#020712}html.pwa-launching body>*:not(.pwa-sp
   overflow:visible!important;
 }
 .pwa-splash-content .pwa-splash-logo{border:0!important;border-radius:0!important}
+
+
+/* Restore the original rounded Davonium app tile on the launch splash. */
+.pwa-splash-logo{
+  width:92px!important;height:92px!important;flex:0 0 92px!important;
+  margin:0 auto 18px!important;padding:0!important;
+  border:1px solid #ffffff35!important;border-radius:22px!important;
+  background-color:#071a37!important;
+  background-image:url("../icons/davonium-app.svg")!important;
+  background-repeat:no-repeat!important;background-position:center!important;
+  background-size:cover!important;box-shadow:0 15px 48px #168bff55,0 0 0 8px #ffffff08!important;
+  filter:none!important;overflow:hidden!important;
+}
+@media(max-width:520px){.pwa-splash-logo{width:82px!important;height:82px!important;flex-basis:82px!important;border-radius:20px!important}}
