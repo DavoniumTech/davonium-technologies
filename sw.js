@@ -115,6 +115,12 @@ self.addEventListener("fetch", event => {
   if (url.origin !== self.location.origin || !url.pathname.startsWith(new URL(APP_SCOPE).pathname)) return;
   if (url.pathname.includes("/functions/") || url.pathname.includes("/auth/")) return;
 
+  // Normalize legacy homepage links before cache lookup so the address bar stays clean.
+  if (url.pathname === "/index.html" || url.pathname === "/index") {
+    event.respondWith(Response.redirect(new URL("/", url.origin).href, 301));
+    return;
+  }
+
   if (request.mode === "navigate") {
     const cachePromise = caches.open(CACHE_NAME);
     const refreshPromise = cachePromise.then(async cache => {
@@ -135,7 +141,7 @@ self.addEventListener("fetch", event => {
         if (url.pathname.endsWith("/")) {
           const nestedIndex = await cache.match(new URL("index.html", url.href).href);
           if (nestedIndex) return nestedIndex;
-        } else if (!/\\.[a-z0-9]{1,8}$/i.test(url.pathname)) {
+        } else if (!/\.[a-z0-9]{1,8}$/i.test(url.pathname)) {
           const extensionless = await cache.match(url.pathname + ".html");
           if (extensionless) return extensionless;
         }
