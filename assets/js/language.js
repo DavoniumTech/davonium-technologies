@@ -330,6 +330,10 @@
 
 
   Object.assign(H, {
+    "Five industry showcases | Davonium Technologies":"Nune-nunen fannoni guda biyar | Davonium Technologies",
+    "Explore Davonium industry showcases for real estate, education, hospitality, commerce and professional services, including DVNM Learn.":"Ku binciki nunin fannoni na Davonium na gidaje, ilimi, masauki da abinci, kasuwanci da ayyukan ƙwararru, ciki har da DVNM Learn.",
+    "Five industry showcases | Davonium Technologies":"Nune-nunen fannoni guda biyar | Davonium Technologies",
+    "Five industry showcases | Davonium Technologies":"Nune-nunen fannoni guda biyar | Davonium Technologies",
     "DVNM · INDUSTRY SHOWCASE BOARD":"DVNM · ALLON NUNA FANNONI",
     "Five industries.":"Fannoni biyar.",
     "One thoughtful approach.":"Hanya guda mai zurfin tunani.",
