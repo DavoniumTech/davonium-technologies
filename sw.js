@@ -151,6 +151,28 @@ self.addEventListener("fetch", event => {
     return;
   }
 
+  // Static assets use stale-while-revalidate: render a cached file immediately,
+  // then refresh it in the background so repeat visits stay fast and assets stay current.
+  if (/\\.(?:css|js|svg|png|jpe?g|webp|ico|woff2?)$/i.test(url.pathname)) {
+    const cachePromise = caches.open(CACHE_NAME);
+    const refreshPromise = cachePromise.then(async cache => {
+      const response = await fetch(request, { cache: "no-store" });
+      if (response.ok && (response.type === "basic" || response.type === "default")) {
+        await cache.put(request, response.clone()).catch(() => {});
+      }
+      return response;
+    });
+    event.waitUntil(refreshPromise.then(() => {}).catch(() => {}));
+    event.respondWith((async () => {
+      const cache = await cachePromise;
+      const cached = await cache.match(request, { ignoreSearch: true });
+      if (cached) return cached;
+      try { return await refreshPromise; }
+      catch (_) { return new Response("", { status: 503, headers: { "Cache-Control": "no-store", "X-Davonium-Offline": "1" } }); }
+    })());
+    return;
+  }
+
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     const cached = await cache.match(request, { ignoreSearch: true });
