@@ -374,6 +374,40 @@
     "Referral programme":"Shirin bayar da shawarwari"
   });
 
+  const A = {
+    "Skip to content":"انتقل إلى المحتوى",
+    "Home":"الرئيسية","Products":"المنتجات","Services":"الخدمات","Pricing":"الأسعار","Showcase":"معرض الأعمال","Docs":"الوثائق","Knowledge":"المعرفة","Contact":"اتصل بنا",
+    "Start an enquiry →":"ابدأ طلبًا ←","Start an enquiry":"ابدأ طلبًا","USEFUL TECHNOLOGY, BUILT WITH CARE":"تقنية مفيدة، صُممت بعناية",
+    "TECHNOLOGY WITH PURPOSE":"تقنية لها هدف","Digital Products,":"منتجات رقمية،","Engineered for":"صُممت من أجل","Impact.":"التأثير.","Useful Technology, Built with Care.":"تقنية مفيدة، صُممت بعناية.",
+    "We design and engineer websites, software, applications and practical digital experiences that help people and organisations move forward.":"نصمم ونطوّر المواقع والبرمجيات والتطبيقات والتجارب الرقمية العملية التي تساعد الأفراد والمؤسسات على التقدم.",
+    "Explore our services →":"اكتشف خدماتنا ←","Tell us what you need":"أخبرنا بما تحتاج إليه","THE DAVONIUM APPROACH":"منهج دافونيوم","From a clear idea to a":"من فكرة واضحة إلى","useful experience.":"تجربة مفيدة.","Strategy · Design · Engineering":"الاستراتيجية · التصميم · الهندسة","Built around real people and real work":"مصمم لخدمة الناس واحتياجات العمل الحقيقية",
+    "TALK TO DAVONIUM":"تواصل مع دافونيوم","Need help or ready to start?":"هل تحتاج إلى مساعدة أو أنت مستعد للبدء؟","Reach our team directly. You can ask a question, discuss a service or tell us about a project.":"تواصل مباشرة مع فريقنا. يمكنك طرح سؤال أو مناقشة خدمة أو إخبارنا عن مشروعك.",
+    "WhatsApp · +234 802 202 7903":"واتساب · +234 802 202 7903","Call · +234 707 260 4426":"اتصال · +234 707 260 4426",
+    "OUR PRODUCT FAMILY":"مجموعة منتجاتنا","Digital products with a purpose.":"منتجات رقمية ذات هدف.","COMMUNICATION":"الاتصالات","LEARNING":"التعلّم","WHOLESALE & DISTRIBUTION":"البيع بالجملة والتوزيع","EDUCATION":"التعليم",
+    "Who it helps:":"من يستفيد منه:","Who it is for":"الفئة المستهدفة","Getting started:":"كيفية البدء:","How to begin":"كيف تبدأ","Active improvement":"قيد التحسين المستمر","In development":"قيد التطوير","Improvement in progress":"التحسين جارٍ",
+    "Visit Marvel Chat ↗":"زيارة مارفل شات ↗","Visit LectureNex ↗":"زيارة ليكتشر نِكس ↗","Explore product details and status →":"استكشف تفاصيل المنتجات وحالتها ←",
+    "Choose the outcome.":"حدّد النتيجة المطلوبة.","Then choose the technology.":"ثم اختر التقنية المناسبة.","Clear scope · Usable design · Responsible delivery":"نطاق واضح · تصميم سهل الاستخدام · تنفيذ مسؤول",
+    "SOLUTIONS FOR REAL NEEDS":"حلول لاحتياجات حقيقية","Thoughtful technology.":"تقنية مدروسة.","Practical outcomes.":"نتائج عملية.",
+    "Business websites and digital presence":"مواقع الأعمال والحضور الرقمي","Product catalogues and ordering journeys":"كتالوجات المنتجات ورحلات الطلب","Booking and service workflows":"الحجوزات وسير عمل الخدمات","Business operations and custom software":"عمليات الأعمال والبرمجيات المخصصة","Improvements and integrations":"التحسينات والتكاملات","Explore service areas →":"استكشف مجالات الخدمات ←",
+    "FIVE INDUSTRY SHOWCASES":"معارض خمسة قطاعات","Five industries.":"خمسة قطاعات.","One world of possibilities.":"وعالم واسع من الإمكانات.","Visit the complete showcase page →":"انتقل إلى صفحة المعرض الكاملة ←",
+    "HOW WE HELP":"كيف نساعد","From first idea to dependable delivery.":"من الفكرة الأولى إلى تنفيذ موثوق.","Digital presence":"الحضور الرقمي","Products & ordering":"المنتجات والطلبات","Booking & services":"الحجوزات والخدمات","Business operations":"عمليات الأعمال","Custom software":"برمجيات مخصصة","Improvement & integration":"التحسين والتكامل","See deliverables and scope boundaries →":"اطّلع على المخرجات وحدود نطاق العمل ←",
+    "KNOWLEDGE CENTRE":"مركز المعرفة","Useful knowledge.":"معرفة مفيدة.","Local and global.":"محلية وعالمية.","Explore the Knowledge Centre →":"استكشف مركز المعرفة ←","Guides & tutorials":"الأدلة والشروحات","Technology insights":"رؤى تقنية","Africa & global perspectives":"رؤى من أفريقيا والعالم","Digital skills":"المهارات الرقمية",
+    "QUICK ANSWERS":"إجابات سريعة","Frequently asked questions":"الأسئلة الشائعة","Explore all frequently asked questions →":"استعرض جميع الأسئلة الشائعة ←","Have a challenge worth solving?":"هل لديك تحدٍ يستحق الحل؟","Start a conversation →":"ابدأ محادثة ←",
+    "Follow Davonium":"تابع دافونيوم","Visit Davonium":"زيارة دافونيوم","Scan to open our website":"امسح الرمز لفتح موقعنا","Company":"الشركة","About Davonium":"عن دافونيوم","Industry showcases":"معارض القطاعات","Contact support":"تواصل مع الدعم","Explore":"استكشف","Pricing & quotations":"الأسعار وعروض الأسعار","Knowledge Centre":"مركز المعرفة","Documentation (Docs)":"الوثائق","Documentation":"الوثائق","Support":"الدعم","Help & support":"المساعدة والدعم","Start a project":"ابدأ مشروعًا","Install & offline":"التثبيت والعمل دون اتصال","Staff workspace":"مساحة عمل الموظفين","Cookie preferences":"تفضيلات ملفات تعريف الارتباط","FAQs":"الأسئلة الشائعة","Terms of use":"شروط الاستخدام","Privacy policy":"سياسة الخصوصية","Referral programme":"برنامج الإحالة",
+    "Davonium Technologies. All rights reserved.":"دافونيوم تكنولوجيز. جميع الحقوق محفوظة.","Designed and engineered with care.":"صُمم وطُوّر بعناية.",
+    "CONTACT DAVONIUM":"تواصل مع دافونيوم","Tell us what you are":"أخبرنا بما","working toward.":"تسعى إلى تحقيقه.","Share the challenge, who needs the solution and what a useful outcome would look like. Our team can review the request and guide the next step.":"اشرح التحدي، ومن يحتاج إلى الحل، وما النتيجة العملية التي تتطلع إليها. سيراجع فريقنا طلبك ويرشدك إلى الخطوة التالية.",
+    "Talk to our team.":"تحدث إلى فريقنا.","Phone":"الهاتف","Company support assistant":"مساعد دعم الشركة","Project enquiry":"طلب مشروع","Your name":"اسمك","Required":"مطلوب","Email address":"البريد الإلكتروني","Phone / WhatsApp":"الهاتف / واتساب","Optional":"اختياري","Organisation":"المؤسسة أو الشركة","What do you need?":"ما الذي تحتاج إليه؟","Select a service":"اختر خدمة","Products, catalogue and ordering":"المنتجات والكتالوج والطلبات","Booking and services":"الحجوزات والخدمات","Business operations":"عمليات الأعمال","Custom software and applications":"البرمجيات والتطبيقات المخصصة","Improvement and integration":"التحسين والتكامل","Product support":"دعم المنتجات","Other enquiry":"استفسار آخر","Preferred contact":"وسيلة التواصل المفضلة","Email":"البريد الإلكتروني","Tell us about your requirements":"أخبرنا بمتطلباتك","Send enquiry →":"إرسال الطلب ←",
+    "SERVICES":"الخدمات","Solutions shaped around":"حلول مصممة وفق","the work.":"طبيعة العمل.","Tell us what you need →":"أخبرنا بما تحتاج إليه ←","Help people understand and trust your business.":"ساعد الناس على فهم عملك والثقة به.","Landing pages, business websites and corporate sites":"صفحات الهبوط ومواقع الأعمال والشركات","Service pages, portfolios and contact routes":"صفحات الخدمات ومعارض الأعمال ووسائل التواصل","Responsive layouts and accessible navigation":"تصاميم متجاوبة وتصفح سهل الوصول","Basic technical SEO, metadata and sitemap foundations":"أساسيات تحسين محركات البحث والبيانات الوصفية وملف خريطة الموقع",
+    "Make products easier to browse and order.":"اجعل تصفح المنتجات وطلبها أكثر سهولة.","Turn service interest into a clear request.":"حوّل الاهتمام بالخدمة إلى طلب واضح.","Make a defined workflow easier to manage.":"اجعل إدارة سير العمل المحدد أكثر سهولة.","Build software around a specific product or process.":"طوّر برمجيات تلائم منتجًا أو عملية محددة.","Improve a digital system that already exists.":"حسّن نظامًا رقميًا قائمًا بالفعل.",
+    "CLEAR PRICING · CLEAR SCOPE":"أسعار واضحة · نطاق عمل واضح","Understand the investment.":"افهم التكلفة.","Choose the right starting point.":"اختر نقطة البداية المناسبة.","Choose your display currency":"اختر العملة المعروضة","Service":"الخدمة","Typical scope":"نطاق العمل المعتاد","Request a written quotation →":"اطلب عرض سعر مكتوبًا ←","How to read these prices":"كيفية فهم هذه الأسعار","Important pricing terms":"شروط مهمة للأسعار",
+    "HELP CENTRE · DAVONIUM TECHNOLOGIES":"مركز المساعدة · دافونيوم تكنولوجيز","ANSWERS BEFORE YOU ASK":"إجابات قبل أن تسأل","Find what you need.":"اعثر على ما تحتاج إليه.","Contact Davonium →":"تواصل مع دافونيوم ←",
+    "KNOWLEDGE CENTRE":"مركز المعرفة","Learn across":"تعلّم عبر","places and perspectives.":"المناطق ووجهات النظر.","Knowledge themes":"موضوعات المعرفة","Africa":"أفريقيا","Asia":"آسيا","Europe":"أوروبا","North America":"أمريكا الشمالية","South America":"أمريكا الجنوبية","Oceania":"أوقيانوسيا","Antarctica":"القارة القطبية الجنوبية",
+    "Switch to dark mode":"التبديل إلى الوضع الداكن","Switch theme":"تغيير المظهر","Open navigation":"فتح قائمة التنقل","Close navigation":"إغلاق قائمة التنقل","Search documentation":"البحث في الوثائق","Davonium Technologies home":"الصفحة الرئيسية لدافونيوم تكنولوجيز","Main navigation":"قائمة التنقل الرئيسية",
+    "Five industry showcases | Davonium Technologies":"معارض خمسة قطاعات | دافونيوم تكنولوجيز","DVNM · INDUSTRY SHOWCASE BOARD":"دافونيوم · لوحة معارض القطاعات","One thoughtful approach.":"منهج مدروس واحد.","THE FIVE DIRECTIONS":"الاتجاهات الخمسة","Choose an industry to explore.":"اختر قطاعًا لاستكشافه.","01 · PROPERTY":"01 · العقارات","02 · LEARNING":"02 · التعلّم","03 · FOOD & GUESTS":"03 · الطعام والضيافة","04 · COMMERCE":"04 · التجارة","05 · PROFESSIONAL":"05 · الخدمات المهنية","Visit the complete page →":"زيارة الصفحة الكاملة ←","Discuss your project →":"ناقش مشروعك ←",
+    "Installation and offline access | Davonium Technologies Docs":"التثبيت والوصول دون اتصال | وثائق دافونيوم تكنولوجيز","Security and privacy | Davonium Technologies Docs":"الأمان والخصوصية | وثائق دافونيوم تكنولوجيز","Getting started | Davonium Technologies Docs":"البدء | وثائق دافونيوم تكنولوجيز","Product status and availability | Davonium Technologies Docs":"حالة المنتجات وتوفرها | وثائق دافونيوم تكنولوجيز",
+    "Davonium Staff Workspace":"مساحة عمل موظفي دافونيوم","You're offline | Davonium Technologies":"أنت غير متصل بالإنترنت | دافونيوم تكنولوجيز"
+  };
+
   const attrs = ["placeholder","title","aria-label","alt","value"];
   const normalize = value => (value || "").replace(/\s+/g," ").trim();
   const translateNode = (node, language) => {
@@ -385,7 +419,7 @@
     if (language === "en") { node.nodeValue = original; return; }
     const key = normalize(original);
     if (!key) return;
-    const translated = H[key];
+    const translated = (language === "ar" ? A[key] : H[key]);
     if (translated) {
       const leading = (original.match(/^\s*/) || [""])[0];
       const trailing = (original.match(/\s*$/) || [""])[0];
@@ -401,7 +435,7 @@
         if (!element.hasAttribute(dataName)) element.setAttribute(dataName, element.getAttribute(attr));
         const original = element.getAttribute(dataName);
         if (attr === "value" && !element.matches("input,textarea,button,option")) return;
-        const translated = language === "en" ? original : (H[normalize(original)] || original);
+        const translated = language === "en" ? original : ((lang === "ar" ? A[normalize(original)] : H[normalize(original)]) || original);
         if (element.getAttribute(attr) !== translated) element.setAttribute(attr, translated);
       });
     }
@@ -411,21 +445,21 @@
     });
   };
   const applyLanguage = language => {
-    const lang = language === "ha" ? "ha" : "en";
+    const lang = language === "ha" || language === "ar" ? language : "en";
     document.documentElement.lang = lang;
-    document.documentElement.dir = "ltr";
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     translateElement(document.body, lang);
     const title = document.querySelector("title");
     if (title) {
       if (!title.dataset.dvnmEn) title.dataset.dvnmEn = title.textContent;
-      title.textContent = lang === "ha" ? (H[normalize(title.dataset.dvnmEn)] || title.dataset.dvnmEn) : title.dataset.dvnmEn;
+      title.textContent = lang === "ar" ? (A[normalize(title.dataset.dvnmEn)] || title.dataset.dvnmEn) : lang === "ha" ? (H[normalize(title.dataset.dvnmEn)] || title.dataset.dvnmEn) : title.dataset.dvnmEn;
     }
     document.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"]').forEach(meta => {
       if (!meta.dataset.dvnmEn) meta.dataset.dvnmEn = meta.content;
-      meta.content = lang === "ha" ? (H[normalize(meta.dataset.dvnmEn)] || meta.dataset.dvnmEn) : meta.dataset.dvnmEn;
+      meta.content = lang === "ar" ? (A[normalize(meta.dataset.dvnmEn)] || meta.dataset.dvnmEn) : lang === "ha" ? (H[normalize(meta.dataset.dvnmEn)] || meta.dataset.dvnmEn) : meta.dataset.dvnmEn;
     });
     const button = document.getElementById("dvnm-language-button");
-    if (button) { button.textContent = lang === "ha" ? "HA" : "EN"; button.setAttribute("aria-label", lang === "ha" ? "Canza harshe. Yanzu Hausa." : "Change language. Current language English."); button.setAttribute("aria-expanded","false"); }
+    if (button) { button.textContent = lang === "ha" ? "HA" : lang === "ar" ? "عربي" : "EN"; button.setAttribute("aria-label", lang === "ha" ? "Canza harshe. Yanzu Hausa." : lang === "ar" ? "تغيير اللغة. اللغة الحالية العربية." : "Change language. Current language English."); button.setAttribute("aria-expanded","false"); }
     const menu = document.getElementById("dvnm-language-menu");
     if (menu) menu.hidden = true;
     document.querySelectorAll("[data-dvnm-language-option]").forEach(option => option.setAttribute("aria-pressed", String(option.dataset.dvnmLanguageOption === lang)));
@@ -438,12 +472,12 @@
     if (document.getElementById("dvnm-language-control")) return;
     const host = document.querySelector(".header-controls") || document.querySelector(".site-header") || document.querySelector("header") || document.body;
     const style = document.createElement("style");
-    style.textContent = `.dvnm-language-control{position:relative;display:inline-flex;align-items:center;z-index:120}.header-controls .dvnm-language-control{margin-inline-end:6px}.dvnm-language-button{min-width:38px;height:34px;padding:0 9px;border:1px solid var(--blue,#1764e8);border-radius:10px;background:var(--surface,#fff);color:var(--ink,#14233f);font:700 11px/1 inherit;letter-spacing:.04em;cursor:pointer;box-shadow:0 3px 12px rgba(10,30,60,.07)}.dvnm-language-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:132px;padding:5px;border:1px solid rgba(90,130,180,.22);border-radius:12px;background:var(--surface,#fff);color:var(--ink,#14233f);box-shadow:0 12px 32px rgba(10,30,60,.3);z-index:300}.dvnm-language-menu[hidden]{display:none}.dvnm-language-menu button{display:block;width:100%;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink,#14233f);text-align:left;font:600 13px/1.2 inherit;cursor:pointer}.dvnm-language-menu button:hover,.dvnm-language-menu button[aria-pressed=true]{background:var(--soft,#edf4ff)}:root[data-theme=dark] .dvnm-language-button{background:#142946;color:#ffffff;border:1px solid #78c7ff;box-shadow:0 0 0 1px #78c7ff55,0 4px 16px #0008}:root[data-theme=dark] .dvnm-language-menu{background:#10223c;border:1px solid #78c7ff88;color:#f4f8ff}:root[data-theme=dark] .dvnm-language-menu button{color:#f4f8ff}:root[data-theme=dark] .dvnm-language-menu button:hover,:root[data-theme=dark] .dvnm-language-menu button[aria-pressed=true]{background:#1d4168}body>#dvnm-language-control{position:fixed;top:10px;right:12px}.site-header>.dvnm-language-control{margin-left:auto}@media(max-width:760px){.header-controls .dvnm-language-control{margin-inline-end:2px}.dvnm-language-button{height:32px;min-width:36px}}`;
+    style.textContent = `.dvnm-language-control{position:relative;display:inline-flex;align-items:center;z-index:120}.header-controls .dvnm-language-control{margin-inline-end:6px}.dvnm-language-button{min-width:38px;height:34px;padding:0 9px;border:1px solid var(--blue,#1764e8);border-radius:10px;background:var(--surface,#fff);color:var(--ink,#14233f);font:700 11px/1 inherit;letter-spacing:.04em;cursor:pointer;box-shadow:0 3px 12px rgba(10,30,60,.07)}.dvnm-language-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:132px;padding:5px;border:1px solid rgba(90,130,180,.22);border-radius:12px;background:var(--surface,#fff);color:var(--ink,#14233f);box-shadow:0 12px 32px rgba(10,30,60,.3);z-index:300}.dvnm-language-menu[hidden]{display:none}.dvnm-language-menu button{display:block;width:100%;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink,#14233f);text-align:left;font:600 13px/1.2 inherit;cursor:pointer}.dvnm-language-menu button:hover,.dvnm-language-menu button[aria-pressed=true]{background:var(--soft,#edf4ff)}html[dir=rtl] body{direction:rtl;text-align:right}html[dir=rtl] .site-header,html[dir=rtl] .primary-nav,html[dir=rtl] .header-controls,html[dir=rtl] .nav-actions{direction:rtl}html[dir=rtl] .primary-nav{flex-direction:row-reverse}html[dir=rtl] .hero-grid,html[dir=rtl] .section-heading,html[dir=rtl] .grid,html[dir=rtl] .card,html[dir=rtl] .footer-grid{direction:rtl}html[dir=rtl] .dvnm-language-menu{right:auto;left:0}html[dir=rtl] .dvnm-language-menu button{text-align:right}html[dir=rtl] .hero-actions,html[dir=rtl] .button{direction:rtl}html[dir=rtl] input,html[dir=rtl] textarea,html[dir=rtl] select{direction:rtl;text-align:right}:root[data-theme=dark] .dvnm-language-button{background:#142946;color:#ffffff;border:1px solid #78c7ff;box-shadow:0 0 0 1px #78c7ff55,0 4px 16px #0008}:root[data-theme=dark] .dvnm-language-menu{background:#10223c;border:1px solid #78c7ff88;color:#f4f8ff}:root[data-theme=dark] .dvnm-language-menu button{color:#f4f8ff}:root[data-theme=dark] .dvnm-language-menu button:hover,:root[data-theme=dark] .dvnm-language-menu button[aria-pressed=true]{background:#1d4168}body>#dvnm-language-control{position:fixed;top:10px;right:12px}.site-header>.dvnm-language-control{margin-left:auto}@media(max-width:760px){.header-controls .dvnm-language-control{margin-inline-end:2px}.dvnm-language-button{height:32px;min-width:36px}}`;
     document.head.append(style);
     const control = document.createElement("div");
     control.id = "dvnm-language-control";
     control.className = "dvnm-language-control";
-    control.innerHTML = '<button id="dvnm-language-button" class="dvnm-language-button" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Change language">EN</button><div id="dvnm-language-menu" class="dvnm-language-menu" role="menu" hidden><button type="button" role="menuitemradio" data-dvnm-language-option="en" aria-pressed="true">English</button><button type="button" role="menuitemradio" data-dvnm-language-option="ha" aria-pressed="false">Hausa</button></div>';
+    control.innerHTML = '<button id="dvnm-language-button" class="dvnm-language-button" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Change language">EN</button><div id="dvnm-language-menu" class="dvnm-language-menu" role="menu" hidden><button type="button" role="menuitemradio" data-dvnm-language-option="en" aria-pressed="true">English</button><button type="button" role="menuitemradio" data-dvnm-language-option="ha" aria-pressed="false">Hausa</button><button type="button" role="menuitemradio" data-dvnm-language-option="ar" aria-pressed="false" lang="ar">العربية</button></div>';
     if (host.matches(".header-controls")) host.prepend(control); else host.append(control);
     const button = control.querySelector("#dvnm-language-button"), menu = control.querySelector("#dvnm-language-menu");
     button.addEventListener("click", () => { menu.hidden = !menu.hidden; button.setAttribute("aria-expanded", String(!menu.hidden)); });
@@ -455,7 +489,7 @@
   const start = () => {
     installControl();
     let saved = "en";
-    try { saved = localStorage.getItem(STORAGE_KEY) === "ha" ? "ha" : "en"; } catch {}
+    try { saved = ["ha","ar"].includes(localStorage.getItem(STORAGE_KEY)) ? localStorage.getItem(STORAGE_KEY) : "en"; } catch {}
     applyLanguage(saved);
     const observer = new MutationObserver(records => {
       const language = document.documentElement.dataset.language || "en";
