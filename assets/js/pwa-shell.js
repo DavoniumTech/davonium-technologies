@@ -44,12 +44,12 @@
             canvas.width = Math.round(width * dpr);
             canvas.height = Math.round(height * dpr);
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            const count = Math.min(92, Math.max(34, Math.round(width * height / 16500)));
+            const count = Math.min(54, Math.max(28, Math.round(width * height / 28000)));
             particles = Array.from({ length: count }, () => ({
               x: Math.random() * width, y: Math.random() * height,
-              r: 2.65 + Math.random() * 2.35,
-              vx: (Math.random() - .5) * .15, vy: -.07 - Math.random() * .16,
-              alpha: .26 + Math.random() * .42, phase: Math.random() * 6.28
+              r: 0.85 + Math.random() * 0.8,
+              vx: (Math.random() - .5) * .10, vy: -.035 - Math.random() * .09,
+              alpha: .18 + Math.random() * .28, phase: Math.random() * 6.28
             }));
           };
           const drawParticles = timestamp => {
@@ -66,15 +66,7 @@
               if (p.x > width + 8) p.x = -8;
               ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
               ctx.fillStyle = "rgba(116,202,255," + (p.alpha * (.72 + .28 * Math.sin(p.phase))) + ")";
-              ctx.shadowColor = "rgba(116,202,255,.65)"; ctx.shadowBlur = 8; ctx.fill(); ctx.shadowBlur = 0;
-              for (let j = i + 1; j < particles.length; j++) {
-                const q = particles[j], distance = Math.hypot(p.x - q.x, p.y - q.y);
-                if (distance < 100) {
-                  ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
-                  ctx.strokeStyle = "rgba(85,181,255," + ((1 - distance / 100) * .12) + ")";
-                  ctx.lineWidth = .6; ctx.stroke();
-                }
-              }
+              ctx.shadowColor = "rgba(116,202,255,.28)"; ctx.shadowBlur = 2; ctx.fill(); ctx.shadowBlur = 0;
             }
             frameId = requestAnimationFrame(drawParticles);
           };
