@@ -478,11 +478,9 @@
     const key = normalize(original);
     if (!key) return;
     const translated = (language === "ar" ? A[key] : H[key]);
-    if (translated) {
-      const leading = (original.match(/^\s*/) || [""])[0];
-      const trailing = (original.match(/\s*$/) || [""])[0];
-      node.nodeValue = leading + translated + trailing;
-    }
+    const leading = (original.match(/^\s*/) || [""])[0];
+    const trailing = (original.match(/\s*$/) || [""])[0];
+    node.nodeValue = leading + (translated || original.trim()) + trailing;
   };
   const translateElement = (element, language) => {
     if (!element || element.closest("script,style,noscript,code,pre,svg,[data-no-translate]")) return;
