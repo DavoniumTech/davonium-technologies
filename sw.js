@@ -78,7 +78,7 @@ const OPTIONAL = [
 async function cacheOne(cache, path) {
   const url = assetUrl(path);
   try {
-    const response = await fetch(url, { cache: "reload", credentials: "same-origin" });
+    const controller = new AbortController();\n    const timeout = setTimeout(() => controller.abort(), 8000);\n    let response;\n    try { response = await fetch(url, { cache: "reload", credentials: "same-origin", signal: controller.signal }); }\n    finally { clearTimeout(timeout); }
     if (!response.ok || (response.type !== "basic" && response.type !== "default")) return false;
     await cache.put(url, response.clone());
     return true;
