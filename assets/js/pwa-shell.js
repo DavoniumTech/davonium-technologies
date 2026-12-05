@@ -1,120 +1,135 @@
 (() => {
-  const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  "use strict";
+  const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let deferredInstallPrompt = null;
+  let installPanel = null;
 
-  const showToast = (message) => {
-    const old = document.querySelector(".pwa-toast");
-    if (old) old.remove();
-    const toast = document.createElement("div");
-    toast.className = "pwa-toast";
-    toast.setAttribute("role", "status");
-    toast.textContent = message;
-    document.body.append(toast);
-    window.setTimeout(() => toast.remove(), 4200);
-  };
+  function toast(message, actionLabel, action) {
+    document.querySelector(".pwa-toast")?.remove();
+    const node = document.createElement("div");
+    node.className = "pwa-toast";
+    node.setAttribute("role", "status");
+    const label = document.createElement("span");
+    label.textContent = message;
+    node.append(label);
+    if (actionLabel && action) {
+      const button = document.createElement("button");
+      button.type = "button"; button.textContent = actionLabel;
+      button.addEventListener("click", () => { node.remove(); action(); }, { once: true });
+      node.append(button);
+    }
+    document.body.append(node);
+    window.setTimeout(() => node.remove(), 6500);
+  }
 
-  // Minimal, brand-led launch: show the real app icon briefly and never hold up content.
-  if (standalone && !reduceMotion) {
-    let alreadyShown = false;
-    try { alreadyShown = sessionStorage.getItem("dvnm-splash-seen") === "1"; } catch (_) {}
-    if (!alreadyShown) {
+  function showInstallPanel() {
+    if (isStandalone() || installPanel || sessionStorage.getItem("dvnm-install-dismissed") === "1") return;
+    installPanel = document.createElement("aside");
+    installPanel.className = "pwa-install-panel";
+    installPanel.setAttribute("aria-label", "Install Davonium Technologies");
+    installPanel.innerHTML = '<div class="pwa-install-copy"><strong>Install Davonium Technologies</strong><span>Use Davonium like an app, with an offline-ready page library.</span><a href="/install.html">Installation and offline guide</a></div><div class="pwa-install-actions"><button class="pwa-install-confirm" type="button">Install app</button><button class="pwa-install-dismiss" type="button">Not now</button></div>';
+    document.body.append(installPanel);
+    const installButton = installPanel.querySelector(".pwa-install-confirm");
+    const dismissButton = installPanel.querySelector(".pwa-install-dismiss");
+    const syncButton = () => { installButton.textContent = deferredInstallPrompt ? "Install app" : "How to install"; };
+    syncButton();
+    installButton.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) {
+        window.location.href = "/install.html";
+        return;
+      }
+      const prompt = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      try {
+        await prompt.prompt();
+        const choice = await prompt.userChoice;
+        toast(choice?.outcome === "accepted" ? "Davonium installation accepted." : "Installation was not completed. You can try again from your browser menu.");
+      } catch (_) {
+        toast("Open your browser menu and choose Install app or Add to Home screen.");
+      }
+      installPanel?.remove(); installPanel = null;
+    });
+    dismissButton.addEventListener("click", () => {
+      try { sessionStorage.setItem("dvnm-install-dismissed", "1"); } catch (_) {}
+      installPanel?.remove(); installPanel = null;
+    });
+  }
+
+  // Keep the PWA controls visible even on browsers that do not emit beforeinstallprompt
+  // (including iOS Safari and some Android WebViews).
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    if (!isStandalone()) {
+      if (!installPanel) showInstallPanel();
+      const button = installPanel?.querySelector(".pwa-install-confirm");
+      if (button) button.textContent = "Install app";
+    }
+  });
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    installPanel?.remove(); installPanel = null;
+    toast("Davonium is installed. Welcome.");
+  });
+
+  async function registerWorker() {
+    if (!("serviceWorker" in navigator)) {
+      toast("Offline app support is not available in this browser.");
+      return;
+    }
+    try {
+      const registration = await navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" });
+      await navigator.serviceWorker.ready;
+      document.documentElement.dataset.pwa = "ready";
+      window.dispatchEvent(new CustomEvent("davonium:pwa-ready", { detail: { scope: registration.scope } }));
+      if (!sessionStorage.getItem("dvnm-sw-ready")) {
+        toast("Davonium offline support is ready on this device.");
+        try { sessionStorage.setItem("dvnm-sw-ready", "1"); } catch (_) {}
+      }
+      registration.addEventListener("updatefound", () => {
+        const worker = registration.installing;
+        if (!worker) return;
+        worker.addEventListener("statechange", () => {
+          if (worker.state === "installed" && navigator.serviceWorker.controller) {
+            toast("A Davonium update is ready.", "Refresh", () => window.location.reload());
+          }
+        });
+      });
+      registration.update().catch(() => {});
+    } catch (error) {
+      document.documentElement.dataset.pwa = "error";
+      window.dispatchEvent(new CustomEvent("davonium:pwa-error", { detail: { message: String(error) } }));
+      toast("Offline setup could not finish. Check your connection, then reload.");
+    }
+  }
+
+  window.addEventListener("online", () => toast("Connection restored."));
+  window.addEventListener("offline", () => toast("You are offline. Saved Davonium pages remain available."));
+  if (isStandalone() && !reducedMotion) {
+    let seen = false;
+    try { seen = sessionStorage.getItem("dvnm-splash-seen") === "1"; } catch (_) {}
+    if (!seen) {
       const splash = document.createElement("div");
       splash.className = "pwa-splash pwa-splash-clean";
       splash.setAttribute("role", "status");
-      splash.setAttribute("aria-label", "Davonium Technologies is starting");
-      splash.innerHTML = '<div class="pwa-splash-clean-content"><img class="pwa-splash-clean-logo" src="/assets/icons/davonium-app.svg" width="88" height="88" alt=""><span class="pwa-splash-clean-name">DAVONIUM TECHNOLOGIES</span><span class="pwa-splash-clean-line" aria-hidden="true"></span><span class="pwa-splash-clean-caption">Digital products. Practical progress.</span></div><button class="pwa-splash-skip" type="button" aria-label="Skip launch screen">Skip</button>';
+      splash.innerHTML = '<div class="pwa-splash-clean-content"><img class="pwa-splash-clean-logo" src="/assets/icons/davonium-app.svg" width="88" height="88" alt=""><span class="pwa-splash-clean-name">DAVONIUM TECHNOLOGIES</span><span class="pwa-splash-clean-line" aria-hidden="true"></span><span class="pwa-splash-clean-caption">Digital products. Practical progress.</span></div><button class="pwa-splash-skip" type="button">Skip</button>';
       document.body.append(splash);
-      let dismissed = false;
       const dismiss = () => {
-        if (dismissed) return;
-        dismissed = true;
         splash.classList.add("is-leaving");
         document.documentElement.classList.remove("pwa-launching");
         try { sessionStorage.setItem("dvnm-splash-seen", "1"); } catch (_) {}
         window.setTimeout(() => splash.remove(), 180);
       };
-      splash.querySelector(".pwa-splash-skip").addEventListener("click", dismiss, { once: true });
-      window.setTimeout(dismiss, 850);
+      splash.querySelector("button").addEventListener("click", dismiss, { once: true });
+      window.setTimeout(dismiss, 900);
     }
   } else {
     document.documentElement.classList.remove("pwa-launching");
   }
 
-  // Register the root-scoped worker even when this script is loaded from a showcase subfolder.
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js", { scope: "/" }).then(registration => {
-        registration.addEventListener("updatefound", () => {
-          const worker = registration.installing;
-          if (!worker) return;
-          worker.addEventListener("statechange", () => {
-            if (worker.state === "installed" && navigator.serviceWorker.controller) {
-              const toast = document.createElement("div");
-              toast.className = "pwa-toast pwa-update-toast";
-              toast.setAttribute("role", "status");
-              toast.innerHTML = '<span>A Davonium update is ready.</span><button type="button">Refresh</button>';
-              toast.querySelector("button").addEventListener("click", () => location.reload());
-              document.body.append(toast);
-            }
-          });
-        });
-      }).catch(() => {
-        // The website remains usable if service workers are unavailable or blocked.
-      });
-    });
-  }
-
-  let installPrompt = null;
-  const installDismissed = () => {
-    try { return sessionStorage.getItem("dvnm-install-dismissed") === "1"; } catch (_) { return false; }
-  };
-
-  function showInstallPanel() {
-    if (standalone || installDismissed() || document.querySelector(".pwa-install-panel")) return;
-    const panel = document.createElement("aside");
-    panel.className = "pwa-install-panel";
-    panel.setAttribute("aria-label", "Install Davonium");
-    panel.innerHTML = '<div class="pwa-install-copy"><strong>Take Davonium with you</strong><span>Install for an app-like experience and access to saved pages.</span><a href="/install.html">Quick install &amp; offline storage guide</a></div><div class="pwa-install-actions"><button class="pwa-install-confirm" type="button">Install</button><button class="pwa-install-dismiss" type="button">Not now</button></div>';
-    document.body.append(panel);
-
-    panel.querySelector(".pwa-install-dismiss").addEventListener("click", () => {
-      try { sessionStorage.setItem("dvnm-install-dismissed", "1"); } catch (_) {}
-      panel.remove();
-    });
-
-    panel.querySelector(".pwa-install-confirm").addEventListener("click", async () => {
-      if (!installPrompt) return;
-      const promptEvent = installPrompt;
-      installPrompt = null;
-      try {
-        await promptEvent.prompt();
-        const choice = await promptEvent.userChoice;
-        if (choice && choice.outcome === "accepted") {
-          showToast("Davonium installation was accepted by your browser.");
-        } else {
-          showToast("No installation was made. You can try again from your browser menu.");
-        }
-      } catch (_) {
-        showToast("Use your browser menu to install Davonium.");
-      }
-      panel.remove();
-    });
-  }
-
-  window.addEventListener("beforeinstallprompt", event => {
-    // Defer the browser's native confirmation until the user taps Install.
-    event.preventDefault();
-    installPrompt = event;
-    showInstallPanel();
-  });
-
-  window.addEventListener("appinstalled", () => {
-    installPrompt = null;
-    const panel = document.querySelector(".pwa-install-panel");
-    if (panel) panel.remove();
-    showToast("Davonium is installed. Welcome.");
-  });
-
-  window.addEventListener("offline", () => showToast("You are offline. Previously saved pages may still be available."));
-  window.addEventListener("online", () => showToast("Connection restored."));
+  window.addEventListener("load", () => {
+    registerWorker();
+    if (!isStandalone()) window.setTimeout(showInstallPanel, 1800);
+  }, { once: true });
 })();
