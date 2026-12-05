@@ -15,9 +15,9 @@
   "orientation": "any",
   "icons": [
     {
-      "src": "/assets/icons/davonium-app-192.svg",
+      "src": "/assets/icons/davonium-d-192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any"
     },
     {
