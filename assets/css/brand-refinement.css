@@ -78,3 +78,14 @@
   border-radius: 24% !important;
   clip-path: inset(0 round 24%) !important;
 }
+
+/* Final hero-card logo fix: preserve the original artwork without a dark tile. */
+.hero-interface-card .hero-card-logo,
+.hero-core .brand-logo {
+  background-color: transparent !important;
+  background-size: 125% 125% !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  border-radius: 24% !important;
+  clip-path: inset(0 round 24%) !important;
+}
