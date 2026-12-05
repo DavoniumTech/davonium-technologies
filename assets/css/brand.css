@@ -1,3 +1,16 @@
 :root{--davonium-logo:url("../icons/davonium-d.svg")}
-.brand-logo{display:inline-block;width:46px;height:46px;flex:0 0 46px;background-image:var(--davonium-logo);background-repeat:no-repeat;background-position:center;background-size:contain;background-color:transparent;border:0;border-radius:0;box-shadow:none}
+.brand-logo{
+ display:inline-block;width:46px;height:46px;flex:0 0 46px;
+ background-image:var(--davonium-logo)!important;background-repeat:no-repeat!important;
+ background-position:center!important;background-size:125% 125%!important;
+ background-color:transparent!important;background-clip:padding-box;
+ border:0!important;border-radius:24%!important;overflow:hidden;
+ box-shadow:none!important;isolation:isolate;
+}
 .brand-logo.small{width:36px;height:36px;flex-basis:36px}
+.site-header .brand-logo{border-radius:24%!important}
+.hero-core .brand-logo{border-radius:24%!important}
+.hero-interface-card .hero-card-logo{border-radius:24%!important}
+.quick-contact-brand{border-radius:24%!important}
+.cta-band:after{border-radius:24%!important}
+@media(prefers-reduced-motion:reduce){.brand-logo{scroll-behavior:auto}}
