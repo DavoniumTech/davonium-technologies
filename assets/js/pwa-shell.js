@@ -45,7 +45,14 @@
     if (!worker) return;
     const send = () => worker.postMessage({ type: "DVNM_PREFETCH_PUBLIC_PAGES" });
     if (worker.state === "activated") send();
-    else worker.addEventListener("statechange", () => { if (worker.state === "activated") send(); }, { once: true });
+    else {
+      const onStateChange = () => {
+        if (worker.state !== "activated") return;
+        worker.removeEventListener("statechange", onStateChange);
+        send();
+      };
+      worker.addEventListener("statechange", onStateChange);
+    }
   };
 
   // Register the root-scoped worker even when this script is loaded from a showcase subfolder.
