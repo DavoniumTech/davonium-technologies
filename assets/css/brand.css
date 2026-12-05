@@ -1,4 +1,4 @@
-:root{--davonium-logo:url("../icons/davonium-d.svg")}
+:root{--davonium-logo:url("../icons/davonium-app.svg")}
 .brand-logo{
  display:inline-block;width:46px;height:46px;flex:0 0 46px;
  background-image:var(--davonium-logo)!important;background-repeat:no-repeat!important;
