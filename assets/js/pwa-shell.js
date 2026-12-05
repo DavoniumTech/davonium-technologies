@@ -40,11 +40,23 @@
     document.documentElement.classList.remove("pwa-launching");
   }
 
+  // Warm optional pages only after the worker is active; keep installation quick.
+  const requestOfflineLibrary = worker => {
+    if (!worker) return;
+    const send = () => worker.postMessage({ type: "DVNM_PREFETCH_PUBLIC_PAGES" });
+    if (worker.state === "activated") send();
+    else worker.addEventListener("statechange", () => { if (worker.state === "activated") send(); }, { once: true });
+  };
+
   // Register the root-scoped worker even when this script is loaded from a showcase subfolder.
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js", { scope: "/" }).then(registration => {
+      navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" }).then(registration => {
+        if (registration.installing) requestOfflineLibrary(registration.installing);
+        else if (registration.waiting) requestOfflineLibrary(registration.waiting);
+        else requestOfflineLibrary(registration.active);
         registration.addEventListener("updatefound", () => {
+          if (registration.installing) requestOfflineLibrary(registration.installing);
           const worker = registration.installing;
           if (!worker) return;
           worker.addEventListener("statechange", () => {
@@ -69,6 +81,22 @@
     try { return sessionStorage.getItem("dvnm-install-dismissed") === "1"; } catch (_) { return false; }
   };
 
+  async function promptDavoniumInstall() {
+    if (!installPrompt) {
+      showToast("If Chrome has not offered installation yet, open Chrome menu and choose Install app or Add to Home screen.");
+      return;
+    }
+    const promptEvent = installPrompt;
+    installPrompt = null;
+    try {
+      await promptEvent.prompt();
+      const choice = await promptEvent.userChoice;
+      showToast(choice && choice.outcome === "accepted" ? "Davonium installation was accepted." : "Installation was not completed. Try Chrome menu again.");
+    } catch (_) { showToast("Use Chrome menu to install Davonium."); }
+    const panel = document.querySelector(".pwa-install-panel");
+    if (panel) panel.remove();
+  }
+
   function showInstallPanel() {
     if (standalone || installDismissed() || document.querySelector(".pwa-install-panel")) return;
     const panel = document.createElement("aside");
@@ -82,23 +110,7 @@
       panel.remove();
     });
 
-    panel.querySelector(".pwa-install-confirm").addEventListener("click", async () => {
-      if (!installPrompt) return;
-      const promptEvent = installPrompt;
-      installPrompt = null;
-      try {
-        await promptEvent.prompt();
-        const choice = await promptEvent.userChoice;
-        if (choice && choice.outcome === "accepted") {
-          showToast("Davonium installation was accepted by your browser.");
-        } else {
-          showToast("No installation was made. You can try again from your browser menu.");
-        }
-      } catch (_) {
-        showToast("Use your browser menu to install Davonium.");
-      }
-      panel.remove();
-    });
+    panel.querySelector(".pwa-install-confirm").addEventListener("click", promptDavoniumInstall);
   }
 
   window.addEventListener("beforeinstallprompt", event => {
@@ -106,10 +118,18 @@
     event.preventDefault();
     installPrompt = event;
     showInstallPanel();
+    const directButton = document.querySelector("#install-app-button");
+    if (directButton) directButton.hidden = false;
+  });
+
+  document.addEventListener("click", event => {
+    if (event.target && event.target.closest("#install-app-button")) promptDavoniumInstall();
   });
 
   window.addEventListener("appinstalled", () => {
     installPrompt = null;
+    const directButton = document.querySelector("#install-app-button");
+    if (directButton) directButton.hidden = true;
     const panel = document.querySelector(".pwa-install-panel");
     if (panel) panel.remove();
     showToast("Davonium is installed. Welcome.");
