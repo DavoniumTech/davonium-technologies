@@ -1,5 +1,5 @@
 /* Davonium Technologies PWA service worker — resilient offline shell. */
-const CACHE_NAME = "davonium-shell-v41";
+const CACHE_NAME = "davonium-shell-v42";
 const APP_SCOPE = self.registration.scope;
 const assetUrl = path => new URL(path.replace(/^\.\//, ""), APP_SCOPE).href;
 
@@ -115,9 +115,9 @@ self.addEventListener("install", event => {
     const cache = await caches.open(CACHE_NAME);
     // Cache each file independently: one unavailable optional resource must not
     // prevent the service worker from installing for everyone.
-    const PREFETCH = ["./showcase.html","./products.html","./services.html","./pricing.html","./contact.html","./knowledge.html","./docs/index.html","./partnerships.html","./disclosures.html","./offline.html","./install.html"];
     await cacheBatch(cache, CORE, 4);
-    await cacheBatch(cache, PREFETCH, 3);
+    // Cache the complete public HTML page library for reliable offline navigation.
+    await cacheBatch(cache, OPTIONAL, 4);
     await self.skipWaiting();
   })());
 });
@@ -147,29 +147,28 @@ self.addEventListener("fetch", event => {
   }
 
   if (request.mode === "navigate") {
-    const cachePromise = caches.open(CACHE_NAME);
-    const refreshPromise = cachePromise.then(async cache => {
-      const response = await fetch(request, { cache: "no-store", signal: AbortSignal.timeout(4000) });
-      if (response.ok && (response.type === "basic" || response.type === "default")) {
-        await cache.put(request, response.clone()).catch(() => {});
-      }
-      return response;
-    });
-    event.waitUntil(refreshPromise.then(() => {}).catch(() => {}));
     event.respondWith((async () => {
-      const cache = await cachePromise;
-      const cached = await cache.match(request, { ignoreSearch: true });
-      if (cached) return cached;
+      const cache = await caches.open(CACHE_NAME);
+      // Network-first without an artificial deadline: a slow connection must not
+      // turn a valid public HTML page into a failed navigation.
       try {
-        return await refreshPromise;
+        const response = await fetch(request, { cache: "no-store" });
+        if (response.ok && (response.type === "basic" || response.type === "default")) {
+          await cache.put(request, response.clone()).catch(() => {});
+        }
+        return response;
       } catch (_) {
+        const cached = await cache.match(request, { ignoreSearch: true });
+        if (cached) return cached;
+
         if (url.pathname.endsWith("/")) {
           const nestedIndex = await cache.match(new URL("index.html", url.href).href);
           if (nestedIndex) return nestedIndex;
-        } else if (!/\.[a-z0-9]{1,8}$/i.test(url.pathname)) {
+        } else if (!/\\.[a-z0-9]{1,8}$/i.test(url.pathname)) {
           const extensionless = await cache.match(url.pathname + ".html");
           if (extensionless) return extensionless;
         }
+
         return offlineFallback(cache);
       }
     })());
