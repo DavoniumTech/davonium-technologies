@@ -1,5 +1,5 @@
 /* Davonium Technologies PWA service worker — resilient offline shell. */
-const CACHE_NAME = "davonium-shell-v42";
+const CACHE_NAME = "davonium-shell-v40";
 const APP_SCOPE = self.registration.scope;
 const assetUrl = path => new URL(path.replace(/^\.\//, ""), APP_SCOPE).href;
 
@@ -23,7 +23,7 @@ const CORE = [
   "./assets/icons/davonium-app.svg",
   "./assets/icons/davonium-d.svg",
   "./assets/icons/davonium-d-192.png",
-  "./assets/icons/davonium-app-192.svg",\n  "./assets/icons/davonium-d-192.png"
+  "./assets/icons/davonium-app-192.svg"
 ];
 
 const OPTIONAL = [
@@ -78,7 +78,7 @@ const OPTIONAL = [
 async function cacheOne(cache, path) {
   const url = assetUrl(path);
   try {
-    const controller = new AbortController();\n    const timeout = setTimeout(() => controller.abort(), 8000);\n    let response;\n    try { response = await fetch(url, { cache: "reload", credentials: "same-origin", signal: controller.signal }); }\n    finally { clearTimeout(timeout); }
+    const response = await fetch(url, { cache: "reload", credentials: "same-origin" });
     if (!response.ok || (response.type !== "basic" && response.type !== "default")) return false;
     await cache.put(url, response.clone());
     return true;
@@ -86,19 +86,6 @@ async function cacheOne(cache, path) {
     return false;
   }
 }
-
-  // Cache optional public pages as well, with a small concurrency limit. This makes
-  // the documented page library genuinely available offline after first install.
-  async function cacheMany(cache, paths, concurrency = 4) {
-    let cursor = 0;
-    const workers = Array.from({ length: Math.min(concurrency, paths.length) }, async () => {
-      while (cursor < paths.length) {
-        const path = paths[cursor++];
-        await cacheOne(cache, path);
-      }
-    });
-    await Promise.all(workers);
-  }
 
 async function offlineFallback(cache) {
   return (await cache.match(assetUrl("./offline.html"))) ||
@@ -113,8 +100,7 @@ self.addEventListener("install", event => {
     const cache = await caches.open(CACHE_NAME);
     // Cache each file independently: one unavailable optional resource must not
     // prevent the service worker from installing for everyone.
-    await cacheMany(cache, CORE, 4);
-    await cacheMany(cache, OPTIONAL, 4);
+    await Promise.all(CORE.map(path => cacheOne(cache, path)));
     await self.skipWaiting();
   })());
 });
