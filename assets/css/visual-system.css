@@ -14,8 +14,8 @@ body{font-synthesis:none;text-rendering:optimizeLegibility}
  animation:dvnmWaves 22s ease-in-out infinite alternate}
 .hero>*,.page-hero>*,.market-hero>*,.learn-hero>*,.estate-hero>*,.table-hero>*{position:relative;z-index:1}
 .hero h1 em,.page-hero h1 em,.market-hero h1 em,.learn-hero h1 em,.estate-hero h1 em{background:linear-gradient(100deg,var(--dvnm-blue),var(--dvnm-violet) 52%,var(--dvnm-cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-core,.hero-core:before,.hero-core:after{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-.hero-core{width:220px;height:220px;display:grid;place-items:center}
+.hero-core,.hero-core:before,.hero-core:after{border-radius:36px!important}
+.hero-core{width:220px;height:220px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(225,238,255,.88))!important;border:1px solid rgba(255,255,255,.88)!important;box-shadow:0 24px 64px rgba(25,72,142,.16),inset 0 1px 0 rgba(255,255,255,.95)!important;overflow:hidden}
 .hero-core .brand-logo{filter:drop-shadow(0 16px 24px rgba(30,104,190,.2))!important}
 .card,.industry-card,.detail-card,.pro-service,.pro-discipline-card{position:relative;isolation:isolate;overflow:hidden;transform-style:preserve-3d;transition:transform var(--dvnm-motion) cubic-bezier(.2,.72,.2,1),box-shadow var(--dvnm-motion),border-color var(--dvnm-motion),background var(--dvnm-motion)}
 .card:before,.industry-card:before,.detail-card:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(135deg,#7c8cff12,transparent 38%,#16cfc80d 78%);opacity:.8;transition:opacity .3s}
