@@ -37,13 +37,7 @@
     }
   });
 
-  // Lightweight, one-time reveal for a calmer sense of depth while scrolling.
-  if(!isPricingPage&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){
-    const revealTargets=$$(".section,.page-hero,.industry-entry-panel,.cta-band,.pro-section");
-    revealTargets.forEach(node=>node.classList.add("dvnm-reveal"));
-    const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target);}}),{threshold:.08,rootMargin:"0px 0px -35px 0px"});
-    revealTargets.forEach(node=>revealObserver.observe(node));
-  }
+  // All page content is rendered immediately. Avoid scroll-triggered hidden sections.
   const banner=$("#cookie-banner"), prefsKey="davonium-storage-preferences";
   const readPrefs=()=>{try{return JSON.parse(localStorage.getItem(prefsKey)||"null")}catch{return null}};
   let preferences=readPrefs();
