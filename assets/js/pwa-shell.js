@@ -23,8 +23,8 @@
     window.setTimeout(() => node.remove(), 6500);
   }
 
-  function showInstallPanel() {
-    if (isStandalone() || installPanel || sessionStorage.getItem("dvnm-install-dismissed") === "1") return;
+  function safeSessionGet(key) { try { return sessionStorage.getItem(key); } catch (_) { return null; } }\n  function safeSessionSet(key, value) { try { sessionStorage.setItem(key, value); } catch (_) {} }\n\n  function showInstallPanel() {
+    if (isStandalone() || installPanel || safeSessionGet("dvnm-install-dismissed") === "1") return;
     installPanel = document.createElement("aside");
     installPanel.className = "pwa-install-panel";
     installPanel.setAttribute("aria-label", "Install Davonium Technologies");
@@ -51,7 +51,7 @@
       installPanel?.remove(); installPanel = null;
     });
     dismissButton.addEventListener("click", () => {
-      try { sessionStorage.setItem("dvnm-install-dismissed", "1"); } catch (_) {}
+      safeSessionSet("dvnm-install-dismissed", "1");
       installPanel?.remove(); installPanel = null;
     });
   }
@@ -83,9 +83,9 @@
       await navigator.serviceWorker.ready;
       document.documentElement.dataset.pwa = "ready";
       window.dispatchEvent(new CustomEvent("davonium:pwa-ready", { detail: { scope: registration.scope } }));
-      if (!sessionStorage.getItem("dvnm-sw-ready")) {
+      if (!safeSessionGet("dvnm-sw-ready")) {
         toast("Davonium offline support is ready on this device.");
-        try { sessionStorage.setItem("dvnm-sw-ready", "1"); } catch (_) {}
+        safeSessionSet("dvnm-sw-ready", "1");
       }
       registration.addEventListener("updatefound", () => {
         const worker = registration.installing;
@@ -108,7 +108,7 @@
   window.addEventListener("offline", () => toast("You are offline. Saved Davonium pages remain available."));
   if (isStandalone() && !reducedMotion) {
     let seen = false;
-    try { seen = sessionStorage.getItem("dvnm-splash-seen") === "1"; } catch (_) {}
+    seen = safeSessionGet("dvnm-splash-seen") === "1";
     if (!seen) {
       const splash = document.createElement("div");
       splash.className = "pwa-splash pwa-splash-clean";
@@ -118,7 +118,7 @@
       const dismiss = () => {
         splash.classList.add("is-leaving");
         document.documentElement.classList.remove("pwa-launching");
-        try { sessionStorage.setItem("dvnm-splash-seen", "1"); } catch (_) {}
+        safeSessionSet("dvnm-splash-seen", "1");
         window.setTimeout(() => splash.remove(), 180);
       };
       splash.querySelector("button").addEventListener("click", dismiss, { once: true });
