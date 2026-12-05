@@ -1,5 +1,5 @@
 /* Davonium Technologies PWA service worker — resilient offline shell. */
-const CACHE_NAME = "davonium-shell-v36";
+const CACHE_NAME = "davonium-shell-v37";
 const APP_SCOPE = self.registration.scope;
 const assetUrl = path => new URL(path.replace(/^\.\//, ""), APP_SCOPE).href;
 
@@ -15,6 +15,7 @@ const CORE = [
   "./assets/css/pwa.css",
   "./assets/css/visual-system.css",
   "./assets/css/company-motion.css",
+  "./assets/css/brand-refinement.css",
   "./assets/js/corporate.js",
   "./assets/js/support-widget.js",
   "./assets/js/pwa-shell.js",
@@ -153,7 +154,7 @@ self.addEventListener("fetch", event => {
 
   // Static assets use stale-while-revalidate: render a cached file immediately,
   // then refresh it in the background so repeat visits stay fast and assets stay current.
-  if (/\\.(?:css|js|svg|png|jpe?g|webp|ico|woff2?)$/i.test(url.pathname)) {
+  if (/\.(?:css|js|svg|png|jpe?g|webp|ico|woff2?)$/i.test(url.pathname)) {
     const cachePromise = caches.open(CACHE_NAME);
     const refreshPromise = cachePromise.then(async cache => {
       const response = await fetch(request, { cache: "no-store" });
