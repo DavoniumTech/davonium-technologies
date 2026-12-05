@@ -38,7 +38,9 @@
   <div class="install-grid">
     <section class="install-card">
       <h2>Quick install</h2>
-      <p id="install-status" role="status">When your browser confirms that installation is available, an Install Davonium panel appears at the bottom of the page. Tap Install to open the browser's own confirmation.</p>
+      <p id="install-status" role="status">Checking whether this browser can offer Davonium installation…</p>
+      <button class="button" id="install-app-button" type="button" hidden>Install Davonium</button>
+      <p id="pwa-worker-status" class="install-note" role="status">Checking the offline app engine…</p>
       <ol>
         <li><strong>Android · Chrome or Edge:</strong> use the Install Davonium panel, or open the browser menu and choose Install app / Add to Home screen.</li>
         <li><strong>iPhone or iPad · Safari:</strong> tap Share, choose Add to Home Screen, enable Open as Web App if offered, then tap Add.</li>
@@ -159,6 +161,20 @@
     }
   });
   byId("year").textContent = new Date().getFullYear();
+  if (!("serviceWorker" in navigator)) {
+    byId("pwa-worker-status").textContent = "This browser does not support service workers, so offline app features are unavailable here.";
+  } else {
+    navigator.serviceWorker.getRegistration("/").then(registration => {
+      byId("pwa-worker-status").textContent = registration && registration.active
+        ? "Davonium offline app engine is active on this browser."
+        : "Davonium is preparing its offline app engine. Keep this page open briefly, then reload.";
+    }).catch(() => {
+      byId("pwa-worker-status").textContent = "The browser could not confirm the offline app engine. Check that this site is open over HTTPS.";
+    });
+  }
+  byId("install-status").textContent = window.matchMedia("(display-mode: standalone)").matches
+    ? "Davonium is already running as an installed app."
+    : "If Chrome offers installation, the Install Davonium button will appear here. You can also use Chrome menu and choose Install app or Add to Home screen.";
   refreshStorage();
 })();
 </script>
