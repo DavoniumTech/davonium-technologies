@@ -164,7 +164,7 @@
   if (!("serviceWorker" in navigator)) {
     byId("pwa-worker-status").textContent = "This browser does not support service workers, so offline app features are unavailable here.";
   } else {
-    navigator.serviceWorker.getRegistration("/").then(registration => {
+    navigator.serviceWorker.ready.then(registration => {
       byId("pwa-worker-status").textContent = registration && registration.active
         ? "Davonium offline app engine is active on this browser."
         : "Davonium is preparing its offline app engine. Keep this page open briefly, then reload.";
