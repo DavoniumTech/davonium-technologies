@@ -1,5 +1,5 @@
 /* Davonium Technologies PWA service worker — resilient offline shell. */
-const CACHE_NAME = "davonium-shell-v40";
+const CACHE_NAME = "davonium-shell-v41";
 const APP_SCOPE = self.registration.scope;
 const assetUrl = path => new URL(path.replace(/^\.\//, ""), APP_SCOPE).href;
 
@@ -77,14 +77,29 @@ const OPTIONAL = [
 
 async function cacheOne(cache, path) {
   const url = assetUrl(path);
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 3500);
   try {
-    const response = await fetch(url, { cache: "reload", credentials: "same-origin" });
+    const response = await fetch(url, { cache: "reload", credentials: "same-origin", signal: controller.signal });
     if (!response.ok || (response.type !== "basic" && response.type !== "default")) return false;
     await cache.put(url, response.clone());
     return true;
   } catch (_) {
     return false;
+  } finally {
+    clearTimeout(timeout);
   }
+}
+
+async function cacheBatch(cache, paths, concurrency = 4) {
+  let next = 0;
+  const workers = Array.from({ length: Math.min(concurrency, paths.length) }, async () => {
+    while (next < paths.length) {
+      const path = paths[next++];
+      await cacheOne(cache, path);
+    }
+  });
+  await Promise.all(workers);
 }
 
 async function offlineFallback(cache) {
@@ -100,7 +115,9 @@ self.addEventListener("install", event => {
     const cache = await caches.open(CACHE_NAME);
     // Cache each file independently: one unavailable optional resource must not
     // prevent the service worker from installing for everyone.
-    await Promise.all(CORE.map(path => cacheOne(cache, path)));
+    const PREFETCH = ["./showcase.html","./products.html","./services.html","./pricing.html","./contact.html","./knowledge.html","./docs/index.html","./partnerships.html","./disclosures.html","./offline.html","./install.html"];
+    await cacheBatch(cache, CORE, 4);
+    await cacheBatch(cache, PREFETCH, 3);
     await self.skipWaiting();
   })());
 });
