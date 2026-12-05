@@ -15,6 +15,26 @@
 @media(max-width:920px){.grid.industries{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
 @media(max-width:620px){.grid.industries{grid-template-columns:1fr;gap:18px}.industry-card{border-radius:20px}.industry-card .industry-symbol,.industry-card>small,.industry-card h3,.industry-card>p,.industry-card>.status,.industry-card>a{margin-left:20px;margin-right:20px}.industry-card>.button{width:calc(100% - 40px);justify-content:center}}
 @media(prefers-reduced-motion:reduce){.industry-card,.industry-card-photo img{transition:none!important}}
+
+/* Mobile viewport recovery: prevent horizontal page drift on narrow screens. */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{position:relative}
+main{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+.page-hero,.section{width:100%;max-width:100%;min-width:0}
+.wrap{box-sizing:border-box;max-width:100%}
+@media(max-width:620px){
+  .wrap{width:calc(100% - 32px);margin-inline:auto}
+  .page-hero{padding:58px 0 42px}
+  .page-hero h1{font-size:clamp(34px,9vw,46px);letter-spacing:-1.8px;max-width:100%;overflow-wrap:normal}
+  .page-hero p{max-width:100%;font-size:15px}
+  .section{padding:54px 0}
+  .section-heading{display:block;max-width:100%;min-width:0}
+  .section-heading h2{font-size:clamp(30px,8vw,40px);letter-spacing:-1.3px;max-width:100%}
+  .section-heading p{max-width:100%}
+  .grid.industries{grid-template-columns:minmax(0,1fr);width:100%;min-width:0}
+  .industry-card{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+  .industry-card-photo,.industry-card-photo img{max-width:100%}
+}
 </style><!-- Showcase presentation preserved: corporate motion layer intentionally excluded. --><link rel="stylesheet" href="/assets/css/brand-refinement.css?v=2"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="index.html"><span class="brand-logo"></span><span class="brand-copy">Davonium<br><b>Technologies</b></span></a><nav class="primary-nav" id="primary-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="products.html">Products</a><a href="services.html">Services</a><a href="pricing.html">Pricing</a><a href="showcase.html" aria-current="page">Showcase</a><a href="docs/index.html">Docs</a><a href="knowledge.html">Knowledge</a><a href="contact.html">Contact</a><div class="nav-actions"><a class="button small" href="contact.html">Start an enquiry →</a></div></nav><div class="header-controls"><button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">☾</button><button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">☰</button></div></header><main id="main"><section class="page-hero"><div class="wrap"><span class="eyebrow">DVNM · INDUSTRY SHOWCASE BOARD</span><h1>Five industries.<br><em>One thoughtful approach.</em></h1><p>Explore five complete, independent industry experiences—each with its own visual language, useful journeys and clear next steps.</p></div></section><section class="section"><div class="wrap"><div class="section-heading"><div><span class="eyebrow">THE FIVE DIRECTIONS</span><h2>Choose an industry to explore.</h2></div><p>Each industry opens its own complete, independent experience. Explore property, education, hospitality, retail and professional services through purpose-built pages with distinct visual identities.</p></div><div class="grid industries">
 <article class="card industry-card"><div class="industry-card-photo"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=720&q=66" width="700" height="394" loading="lazy" decoding="async" fetchpriority="low" alt="Contemporary residential property architecture"></div><div class="industry-symbol">⌂</div><small>01 · PROPERTY</small><h3>DVNM Estate</h3><p>Property discovery, searchable listings, location details, agent profiles and inspection enquiries.</p><span class="status">Featured build · Available</span><p class="industry-stage">A dedicated property discovery experience</p><a class="button" href="showcase/estate/index.html">Visit the complete page →</a></article>
 <article class="card industry-card"><div class="industry-card-photo"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=720&q=66" width="700" height="394" loading="lazy" decoding="async" fetchpriority="low" alt="Bright modern classroom learning environment"></div><div class="industry-symbol">▤</div><small>02 · LEARNING</small><h3>DVNM Learn</h3><p>A dedicated education experience for students, educators and institutions, with course discovery, learning pathways, study resources and clear guidance.</p><span class="status">Featured showcase · Available</span><p class="industry-stage">Explore the education experience</p><a class="button" href="showcase/learn/">Visit the complete page →</a></article>
