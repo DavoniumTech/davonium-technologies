@@ -1,5 +1,5 @@
 /* Davonium Technologies PWA service worker — resilient offline shell. */
-const CACHE_NAME = "davonium-shell-v43";
+const CACHE_NAME = "davonium-shell-v44";
 const APP_SCOPE = self.registration.scope;
 const assetUrl = path => new URL(path.replace(/^\.\//, ""), APP_SCOPE).href;
 
@@ -115,9 +115,7 @@ self.addEventListener("install", event => {
     const cache = await caches.open(CACHE_NAME);
     // Cache each file independently: one unavailable optional resource must not
     // prevent the service worker from installing for everyone.
-    await cacheBatch(cache, CORE, 4);
-    // Cache the complete public HTML page library for reliable offline navigation.
-    await cacheBatch(cache, OPTIONAL, 4);
+    await cacheBatch(cache, CORE, 8);
     await self.skipWaiting();
   })());
 });
@@ -129,6 +127,15 @@ self.addEventListener("activate", event => {
       .filter(key => key.startsWith("davonium-shell-") && key !== CACHE_NAME)
       .map(key => caches.delete(key)));
     await self.clients.claim();
+  })());
+});
+
+// Warm optional pages after activation, never during installation.
+self.addEventListener("message", event => {
+  if (!event.data || event.data.type !== "DVNM_PREFETCH_PUBLIC_PAGES") return;
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cacheBatch(cache, OPTIONAL, 6);
   })());
 });
 
