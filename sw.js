@@ -149,7 +149,7 @@ self.addEventListener("fetch", event => {
   if (request.mode === "navigate") {
     const cachePromise = caches.open(CACHE_NAME);
     const refreshPromise = cachePromise.then(async cache => {
-      const response = await fetch(request, { cache: "no-store" });
+      const response = await fetch(request, { cache: "no-store", signal: AbortSignal.timeout(4000) });
       if (response.ok && (response.type === "basic" || response.type === "default")) {
         await cache.put(request, response.clone()).catch(() => {});
       }
