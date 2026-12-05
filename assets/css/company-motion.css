@@ -31,3 +31,22 @@ body>*{position:relative}
 :where(input,select,textarea):focus{border-color:var(--blue,#287ceb);box-shadow:0 0 0 3px rgba(40,124,235,.12)}
 @media(max-width:760px){:where(.card,.service-card,.product-card,.price-card):hover{transform:none;box-shadow:0 10px 24px rgba(10,34,68,.07)}}
 @media(prefers-reduced-motion:reduce){:where(.button,button.button,.card,.service-card,.product-card,.price-card,.primary-nav a,input,select,textarea){transition:none!important}}
+
+
+/* 2026 corporate polish: clean logo presentation, centered contact identity and restrained developer-inspired motion. */
+.brand-logo{background-color:transparent!important;mix-blend-mode:screen;filter:drop-shadow(0 0 9px rgba(81,103,255,.34)) drop-shadow(0 0 18px rgba(22,207,200,.16))}
+.hero-interface-card .hero-card-logo{background-color:transparent!important;mix-blend-mode:screen;box-shadow:none!important}
+.quick-contact-actions{justify-content:center;align-items:center}
+.quick-contact-brand{display:block;position:relative;margin-inline:auto;background-color:transparent!important;mix-blend-mode:screen;box-shadow:none!important;filter:drop-shadow(0 0 12px rgba(81,103,255,.36)) drop-shadow(0 0 22px rgba(22,207,200,.2))}
+.quick-contact-brand:after{content:"";position:absolute;inset:-13px;border:1px solid rgba(90,145,255,.25);border-radius:22px;box-shadow:0 0 26px rgba(70,120,255,.14);animation:dvnmLogoHalo 4.8s ease-in-out infinite}
+.quick-contact-inner{gap:28px}
+.hero-visual:before{content:"";position:absolute;width:72%;height:72%;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 30% 30%,rgba(125,106,255,.18),transparent 40%),radial-gradient(circle at 72% 68%,rgba(22,207,200,.16),transparent 42%);filter:blur(16px);animation:dvnmSparkleDrift 12s ease-in-out infinite alternate}
+.hero-visual:after{content:"✦  ·  ✧";position:absolute;right:7%;top:13%;color:rgba(48,127,232,.55);font-size:19px;letter-spacing:24px;text-shadow:0 0 16px rgba(74,118,255,.48);pointer-events:none;animation:dvnmSparklePulse 5.5s ease-in-out infinite}
+.footer-legal{display:flex;flex-wrap:wrap;gap:10px 22px;padding:18px 0;border-top:1px solid #ffffff20;border-bottom:1px solid #ffffff20}
+.footer-legal a{color:#b8c9df;font-size:11px;transition:color .2s ease,transform .2s ease}
+.footer-legal a:hover{color:#fff;transform:translateY(-1px)}
+@keyframes dvnmLogoHalo{0%,100%{transform:scale(.97);opacity:.58}50%{transform:scale(1.04);opacity:1}}
+@keyframes dvnmSparkleDrift{from{transform:translate3d(-1%,0,0) scale(.96)}to{transform:translate3d(2%,2%,0) scale(1.04)}}
+@keyframes dvnmSparklePulse{0%,100%{opacity:.38;transform:translateY(0)}50%{opacity:.9;transform:translateY(-7px)}}
+@media(max-width:760px){.quick-contact-actions{flex-direction:column;align-items:stretch}.quick-contact-brand{margin:0 auto 6px}.hero-visual:after{right:2%;top:8%;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.quick-contact-brand:after,.hero-visual:before,.hero-visual:after{animation:none!important}}
