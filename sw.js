@@ -1,5 +1,5 @@
 /* Davonium Technologies PWA service worker — resilient offline shell. */
-const CACHE_NAME = "davonium-shell-v40";
+const CACHE_NAME = "davonium-shell-v41";
 const APP_SCOPE = self.registration.scope;
 const assetUrl = path => new URL(path.replace(/^\.\//, ""), APP_SCOPE).href;
 
@@ -23,7 +23,7 @@ const CORE = [
   "./assets/icons/davonium-app.svg",
   "./assets/icons/davonium-d.svg",
   "./assets/icons/davonium-d-192.png",
-  "./assets/icons/davonium-app-192.svg"
+  "./assets/icons/davonium-app-192.svg",\n  "./assets/icons/davonium-d-192.png"
 ];
 
 const OPTIONAL = [
@@ -86,6 +86,19 @@ async function cacheOne(cache, path) {
     return false;
   }
 }
+
+  // Cache optional public pages as well, with a small concurrency limit. This makes
+  // the documented page library genuinely available offline after first install.
+  async function cacheMany(cache, paths, concurrency = 4) {
+    let cursor = 0;
+    const workers = Array.from({ length: Math.min(concurrency, paths.length) }, async () => {
+      while (cursor < paths.length) {
+        const path = paths[cursor++];
+        await cacheOne(cache, path);
+      }
+    });
+    await Promise.all(workers);
+  }
 
 async function offlineFallback(cache) {
   return (await cache.match(assetUrl("./offline.html"))) ||
