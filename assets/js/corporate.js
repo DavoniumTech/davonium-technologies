@@ -3,9 +3,9 @@
   const nav=$("#primary-nav"), toggle=$(".mobile-toggle");
   // Shared, crawlable entry points for the official company profile PDF and document studio.
   if(nav){
-    const pdfHref="/assets/documents/Davonium_Technologies_Company_Profile_2026.pdf";
+    const pdfHref="/company-profile.html";
     if(!nav.querySelector('a[href="'+pdfHref+'"]')){
-      const a=document.createElement("a");a.href=pdfHref;a.textContent="Company Profile PDF";a.setAttribute("aria-label","Open Davonium Technologies company profile PDF");
+      const a=document.createElement("a");a.href=pdfHref;a.textContent="Company Profile · PDF-ready";a.setAttribute("aria-label","Open the print-ready Davonium Technologies company profile");
       const showcase=[...nav.querySelectorAll("a[href]")].find(x=>/showcase/i.test(x.textContent)||/showcase/i.test(x.getAttribute("href")||""));
       if(showcase)showcase.after(a);else nav.insertBefore(a,nav.querySelector(".nav-actions"));
     }
@@ -19,7 +19,7 @@
   document.querySelectorAll(".site-footer .footer-grid").forEach(grid=>{
     if(!grid.querySelector(".footer-pdf-resources")){
       const col=document.createElement("div");col.className="footer-col footer-pdf-resources";
-      col.innerHTML='<b>PDF & Documents</b><a href="/assets/documents/Davonium_Technologies_Company_Profile_2026.pdf">Company Profile PDF</a><a href="/company-profile.html">Company profile page</a><a href="/pdf-solutions.html">PDF design services</a>';
+      col.innerHTML='<b>PDF & Documents</b><a href="/company-profile.html">Company Profile · PDF-ready</a><a href="/pdf-solutions.html">PDF design services</a>';
       grid.append(col);
     }
   });
