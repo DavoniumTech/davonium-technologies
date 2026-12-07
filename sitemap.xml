@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.davoniumtech.com/</loc></url>
+  <url><loc>https://www.davoniumtech.com/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://www.davoniumtech.com/products.html</loc></url>
-  <url><loc>https://www.davoniumtech.com/services.html</loc></url>
-  <url><loc>https://www.davoniumtech.com/pricing.html</loc></url>
+  <url><loc>https://www.davoniumtech.com/services.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.davoniumtech.com/pricing.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://www.davoniumtech.com/showcase.html</loc></url>
   <url><loc>https://www.davoniumtech.com/knowledge.html</loc></url>
   <url><loc>https://www.davoniumtech.com/contact.html</loc></url>
@@ -22,13 +22,13 @@
   <url><loc>https://www.davoniumtech.com/docs/guides/mobile-applications.html</loc></url>
   <url><loc>https://www.davoniumtech.com/docs/guides/commerce-and-ordering.html</loc></url>
   <url><loc>https://www.davoniumtech.com/docs/guides/bookings-and-hospitality.html</loc></url>
-  <url><loc>https://www.davoniumtech.com/docs/guides/seo-and-performance.html</loc></url>
+  <url><loc>https://www.davoniumtech.com/docs/guides/seo-and-performance.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://www.davoniumtech.com/docs/guides/project-handover-and-maintenance.html</loc></url>
   <url><loc>https://www.davoniumtech.com/docs/guides/business-profile-setup.html</loc></url>
   <url><loc>https://www.davoniumtech.com/docs/guides/social-media-graphics-and-content.html</loc></url>
   <url><loc>https://www.davoniumtech.com/docs/guides/digital-brand-assets.html</loc></url>
-  <url><loc>https://www.davoniumtech.com/docs/guides/property-website-planning.html</loc></url>
-  <url><loc>https://www.davoniumtech.com/docs/guides/digital-service-pricing.html</loc></url>
+  <url><loc>https://www.davoniumtech.com/docs/guides/property-website-planning.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.davoniumtech.com/docs/guides/digital-service-pricing.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://www.davoniumtech.com/faq.html</loc></url>
   <url><loc>https://www.davoniumtech.com/terms.html</loc></url>
   <url><loc>https://www.davoniumtech.com/privacy.html</loc></url>
@@ -41,6 +41,8 @@
   <url><loc>https://www.davoniumtech.com/accessibility.html</loc></url>
   <url><loc>https://www.davoniumtech.com/security.html</loc></url>
   <url><loc>https://www.davoniumtech.com/cookie-policy.html</loc></url>
-  <url><loc>https://www.davoniumtech.com/company-profile.html</loc></url>
+  <url><loc>https://www.davoniumtech.com/company-profile.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://www.davoniumtech.com/digital-menu.html</loc></url>
+  <url><loc>https://www.davoniumtech.com/pdf-solutions.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.davoniumtech.com/assets/documents/Davonium_Technologies_Company_Profile_2026.pdf</loc><lastmod>2026-12-07</lastmod></url>
 </urlset>
