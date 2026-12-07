@@ -5,7 +5,7 @@
   if(nav){
     const pdfHref="/company-profile.html";
     if(!nav.querySelector('a[href="'+pdfHref+'"]')){
-      const a=document.createElement("a");a.href=pdfHref;a.textContent="Company Profile · PDF-ready";a.setAttribute("aria-label","Open the print-ready Davonium Technologies company profile");
+      const a=document.createElement("a");a.href=pdfHref;a.textContent="Company Profile · 10 pages";a.setAttribute("aria-label","View the 10-page Davonium Technologies company profile and save it as PDF");
       const showcase=[...nav.querySelectorAll("a[href]")].find(x=>/showcase/i.test(x.textContent)||/showcase/i.test(x.getAttribute("href")||""));
       if(showcase)showcase.after(a);else nav.insertBefore(a,nav.querySelector(".nav-actions"));
     }
@@ -19,7 +19,7 @@
   document.querySelectorAll(".site-footer .footer-grid").forEach(grid=>{
     if(!grid.querySelector(".footer-pdf-resources")){
       const col=document.createElement("div");col.className="footer-col footer-pdf-resources";
-      col.innerHTML='<b>PDF & Documents</b><a href="/company-profile.html">Company Profile · PDF-ready</a><a href="/pdf-solutions.html">PDF design services</a>';
+      col.innerHTML='<b>PDF & Documents</b><a href="/company-profile.html">Company Profile · 10 pages</a><a href="/pdf-solutions.html">PDF design services</a>';
       grid.append(col);
     }
   });
