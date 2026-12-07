@@ -5,6 +5,12 @@
   // Decorative motion is CSS-only: no full-screen canvas or per-frame particle loop.
   
   const qr=$(".site-footer .footer-qr");if(qr){const section=document.createElement("section");section.className="qr-showcase";section.setAttribute("aria-labelledby","qr-showcase-title");section.innerHTML='<div class="wrap qr-showcase-inner"><div class="qr-showcase-copy"><span class="eyebrow">DAVONIUM · SCAN & CONNECT</span><h2 id="qr-showcase-title">One scan brings you to Davonium.</h2><p>Open your phone camera or QR scanner and point it at the code. The complete Davonium website is one scan away.</p><a class="text-link" href="https://www.davoniumtech.com/">Open the website now →</a></div><div class="qr-showcase-code"><span class="qr-scan-label">SCAN TO VISIT</span></div></div>';section.querySelector(".qr-showcase-code").append(qr);document.querySelector(".site-footer")?.before(section);}
+  // Keep the official company email visible in every shared footer.
+  document.querySelectorAll(".site-footer .footer-contact-lines").forEach(lines=>{
+    if(!lines.querySelector('a[href="mailto:support@davoniumtech.com"]')){
+      const email=document.createElement("a");email.href="mailto:support@davoniumtech.com";email.textContent="Email · support@davoniumtech.com";lines.prepend(email);
+    }
+  });
   const reject=$('[data-cookie-choice="reject"]'),agree=$('[data-cookie-choice="accept"]');if(reject)reject.textContent="Reject";if(agree)agree.textContent="Agree";$('[data-cookie-choice="custom"]')?.remove();
   const setMenu=open=>{if(!nav||!toggle)return;nav.classList.toggle("open",open);toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");toggle.textContent=open?"×":"☰";};
   toggle?.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();setMenu(!nav.classList.contains("open"));});
