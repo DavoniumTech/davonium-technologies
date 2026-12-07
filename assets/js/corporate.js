@@ -1,6 +1,28 @@
 (() => {
   const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
   const nav=$("#primary-nav"), toggle=$(".mobile-toggle");
+  // Shared, crawlable entry points for the official company profile PDF and document studio.
+  if(nav){
+    const pdfHref="/assets/documents/Davonium_Technologies_Company_Profile_2026.pdf";
+    if(!nav.querySelector('a[href="'+pdfHref+'"]')){
+      const a=document.createElement("a");a.href=pdfHref;a.textContent="Company Profile PDF";a.setAttribute("aria-label","Open Davonium Technologies company profile PDF");
+      const showcase=[...nav.querySelectorAll("a[href]")].find(x=>/showcase/i.test(x.textContent)||/showcase/i.test(x.getAttribute("href")||""));
+      if(showcase)showcase.after(a);else nav.insertBefore(a,nav.querySelector(".nav-actions"));
+    }
+    if(!nav.querySelector('a[href="/pdf-solutions.html"]')){
+      const a=document.createElement("a");a.href="/pdf-solutions.html";a.textContent="PDF Solutions";
+      const showcase=[...nav.querySelectorAll("a[href]")].find(x=>/showcase/i.test(x.textContent)||/showcase/i.test(x.getAttribute("href")||""));
+      const pdf=[...nav.querySelectorAll("a[href]")].find(x=>x.href===location.origin+pdfHref);
+      if(pdf)pdf.after(a);else if(showcase)showcase.after(a);else nav.insertBefore(a,nav.querySelector(".nav-actions"));
+    }
+  }
+  document.querySelectorAll(".site-footer .footer-grid").forEach(grid=>{
+    if(!grid.querySelector(".footer-pdf-resources")){
+      const col=document.createElement("div");col.className="footer-col footer-pdf-resources";
+      col.innerHTML='<b>PDF & Documents</b><a href="/assets/documents/Davonium_Technologies_Company_Profile_2026.pdf">Company Profile PDF</a><a href="/company-profile.html">Company profile page</a><a href="/pdf-solutions.html">PDF design services</a>';
+      grid.append(col);
+    }
+  });
   const isPricingPage=/\/pricing\.html$/.test(location.pathname);
   // Decorative motion is CSS-only: no full-screen canvas or per-frame particle loop.
   
