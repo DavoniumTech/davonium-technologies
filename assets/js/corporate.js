@@ -1,6 +1,22 @@
 (() => {
   const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
   const nav=$("#primary-nav"), toggle=$(".mobile-toggle");
+  // Keep every internal footer/navigation destination on the canonical HTTPS host.
+  // This also prevents relative footer links from resolving inside nested Docs folders.
+  const canonicalHost="www.davoniumtech.com";
+  document.querySelectorAll(".site-footer a[href], #primary-nav a[href], .site-header a[href]").forEach(anchor=>{
+    const raw=anchor.getAttribute("href");
+    if(!raw||raw.startsWith("#")||/^(?:mailto:|tel:|sms:|javascript:|data:)/i.test(raw))return;
+    try{
+      const target=new URL(raw,window.location.href);
+      const localHost=target.hostname===window.location.hostname||target.hostname==="davoniumtech.com"||target.hostname===canonicalHost;
+      if(!localHost)return;
+      target.protocol="https:";
+      target.hostname=canonicalHost;
+      target.port="";
+      anchor.href=target.href;
+    }catch(_){}
+  });
   // Shared, crawlable entry points for the official company profile PDF and document studio.
   if(nav){
     const pdfHref="/company-profile.html";
