@@ -220,3 +220,18 @@
 .hero-core .brand-logo{width:clamp(170px,22vw,220px)!important;height:clamp(170px,22vw,220px)!important;flex-basis:clamp(170px,22vw,220px)!important;filter:drop-shadow(0 18px 26px rgba(50,95,205,.22))!important}
 .hero-interface-card .hero-card-logo{width:78px!important;height:78px!important;flex-basis:78px!important;object-fit:contain!important;filter:drop-shadow(0 7px 12px rgba(75,91,225,.20))!important}
 @media(max-width:560px){.hero-core .brand-logo{width:150px!important;height:150px!important;flex-basis:150px!important}.hero-interface-card .hero-card-logo{width:72px!important;height:72px!important;flex-basis:72px!important}}
+
+
+/* Davonium rounded-corner identity: enforce the same soft square on every logo placement. */
+.brand-logo,
+.site-header .brand-logo,
+.hero-core .brand-logo,
+.hero-interface-card .hero-card-logo,
+.quick-contact-brand,
+.footer-brand .brand-logo {
+  border-radius: 30% !important;
+  clip-path: inset(0 round 30%) !important;
+  overflow: hidden !important;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  background-clip: padding-box !important;
+}
