@@ -94,4 +94,4 @@ let active="all";const cards=[...document.querySelectorAll(".course")],search=do
 document.querySelectorAll("img").forEach(img=>{img.addEventListener("error",()=>{if(img.dataset.fallback)return;img.dataset.fallback="1";img.style.visibility="hidden";img.parentElement.style.background="linear-gradient(135deg,#d8e8dc,#b6d3c4)";},{once:true});if(img.complete&&img.naturalWidth===0)img.dispatchEvent(new Event("error"))});
 })();
 </script>
-<script src="../../assets/js/language.js" defer></script></body></html>
+</body></html>
