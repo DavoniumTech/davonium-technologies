@@ -3,6 +3,76 @@
 @media(max-width:850px){.docs-layout{grid-template-columns:1fr;gap:8px}.docs-sidebar{position:relative;top:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.docs-sidebar>b{grid-column:1/-1}.docs-sidebar a{font-size:11px;padding:8px}.docs-shell{padding-top:25px}}
 @media(max-width:560px){.docs-shell{padding:22px 16px 55px}.docs-hero{padding:28px 0}.docs-link-grid,.docs-facts{grid-template-columns:1fr}.docs-sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}.docs-section{padding:23px 0 30px}.docs-cta{align-items:stretch;flex-direction:column}.docs-cta .button{width:100%;text-align:center}.docs-meta span{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.docs-link-grid>a{transition:none}}
+
+/* Compact documentation scale: preserve the site-wide brand and navigation. */
+.docs-shell{max-width:1120px;padding:26px 24px 64px}
+.docs-hero{padding:30px 0 24px}
+.docs-hero h1{font-size:clamp(30px,3.7vw,44px);line-height:1.12;max-width:720px;letter-spacing:-.03em;margin:10px 0}
+.docs-hero>p{font-size:14px;line-height:1.7;max-width:680px}
+.docs-meta{gap:7px;margin:14px 0}
+.docs-meta span{font-size:10px;padding:5px 9px}
+.docs-search{width:min(100%,520px);font-size:13px;padding:11px 13px;border-radius:10px;margin:14px 0}
+.docs-hero-actions{gap:8px}
+.docs-layout{grid-template-columns:175px minmax(0,1fr);gap:26px}
+.docs-sidebar{top:88px;padding:11px;gap:2px;border-radius:12px}
+.docs-sidebar>b{font-size:9px;padding:6px 8px}
+.docs-sidebar a{font-size:12px;padding:7px 8px}
+.docs-section{padding:20px 0 25px;scroll-margin-top:82px}
+.docs-section>.eyebrow{font-size:9px;letter-spacing:1.2px}
+.docs-section h2{font-size:clamp(21px,2.3vw,27px);line-height:1.2;margin:7px 0 10px;letter-spacing:-.015em}
+.docs-section h3{font-size:15px;line-height:1.35;margin:0 0 6px}
+.docs-section p,.docs-section li{font-size:13px;line-height:1.7}
+.docs-facts{gap:9px;margin-top:15px}
+.docs-facts>div,.docs-note{padding:12px;border-radius:10px}
+.docs-facts small{font-size:8px;margin-bottom:4px}
+.docs-facts b{font-size:12px;line-height:1.5}
+.docs-link-grid{gap:8px;margin:13px 0}
+.docs-link-grid>a{padding:11px;border-radius:10px;gap:3px}
+.docs-link-grid b{font-size:12px}
+.docs-link-grid span{font-size:11px;line-height:1.45}
+.docs-note{margin:13px 0;font-size:12px!important}
+.docs-product{grid-template-columns:36px minmax(0,1fr);gap:11px;padding:13px 0}
+.docs-product-mark{width:34px;height:34px;border-radius:10px;font-size:16px}
+.docs-product h3{font-size:15px;gap:7px}
+.docs-tag{font-size:9px;padding:4px 8px}
+.docs-service{padding:11px 0}
+.docs-service>b{font-size:12px}
+.docs-service p{margin:5px 0 0}
+.price-group{margin:18px 0}
+.price-group h3{margin-bottom:8px}
+.price-table-wrap{border-radius:9px}
+.price-table-wrap th,.price-table-wrap td{padding:9px 10px;font-size:11px;line-height:1.45}
+.price-table-wrap th{font-size:9px}
+.docs-steps{padding-left:19px}
+.docs-steps li{padding:3px 0 8px}
+.docs-cta{gap:9px;padding:15px;border-radius:12px;margin-top:14px}
+.docs-cta>div{min-width:150px}
+.docs-section details{padding:11px 0}
+.docs-section summary{font-size:13px}
+.docs-section details p{margin:7px 0 0}
+.docs-bullets{padding-left:19px}
+.docs-disclaimer{padding:16px 0 0;font-size:11px;line-height:1.65}
+.docs-hero-actions .button,.docs-cta .button{font-size:12px;padding:9px 13px}
+@media(max-width:850px){
+ .docs-shell{padding-top:20px}
+ .docs-layout{grid-template-columns:1fr;gap:8px}
+ .docs-sidebar{position:relative;top:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+ .docs-sidebar>b{grid-column:1/-1}
+ .docs-sidebar a{font-size:11px;padding:7px}
+}
+@media(max-width:560px){
+ .docs-shell{padding:16px 16px 46px}
+ .docs-hero{padding:20px 0 17px}
+ .docs-hero h1{font-size:clamp(27px,8vw,34px);line-height:1.12}
+ .docs-hero>p{font-size:13px}
+ .docs-link-grid,.docs-facts{grid-template-columns:1fr}
+ .docs-sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .docs-section{padding:17px 0 21px}
+ .docs-cta{align-items:stretch;flex-direction:column}
+ .docs-cta .button{width:100%;text-align:center}
+ .docs-meta span{font-size:9px}
+}
+
 </style><script src="../assets/js/corporate.js" defer></script>
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/assets/icons/davonium-d.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icons/davonium-app-192.svg"><link rel="stylesheet" href="/assets/css/pwa.css"><script src="/assets/js/pwa-shell.js" defer></script>
 <link rel="stylesheet" href="/assets/css/visual-system.css"><link rel="stylesheet" href="/assets/css/company-motion.css"><script src="/assets/js/language.js" defer></script><link rel="stylesheet" href="/assets/css/brand-refinement.css?v=2"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="../index.html"><span class="brand-logo"></span><span class="brand-copy">Davonium<br><b>Technologies</b></span></a><nav class="primary-nav" id="primary-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../products.html">Products</a><a href="../services.html">Services</a><a href="../pricing.html">Pricing</a><a href="../showcase.html">Showcase</a><a href="../knowledge.html">Knowledge</a><a href="index.html" aria-current="page">Docs</a><a href="../contact.html">Contact</a><div class="nav-actions"><a class="button small" href="../contact.html">Start an enquiry →</a></div></nav><div class="header-controls"><button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">☾</button><button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">☰</button></div></header><main id="main" class="docs-shell">
