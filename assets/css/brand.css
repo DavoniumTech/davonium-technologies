@@ -14,3 +14,11 @@
 .quick-contact-brand{border-radius:24%!important}
 .cta-band:after{border-radius:24%!important}
 @media(prefers-reduced-motion:reduce){.brand-logo{scroll-behavior:auto}}
+
+/* The homepage's two featured emblems are real image elements for reliable rendering. */
+.hero-core .brand-logo,
+.hero-interface-card .hero-card-logo {
+  background-image: none !important;
+  object-fit: contain;
+  display: block;
+}
