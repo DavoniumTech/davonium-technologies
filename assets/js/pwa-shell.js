@@ -120,6 +120,14 @@
     panel.querySelector(".pwa-install-confirm").addEventListener("click", promptDavoniumInstall);
   }
 
+  // Always expose a clear install path. Some browsers do not dispatch beforeinstallprompt;
+  // the panel then guides users to the browser's native Add to Home screen action.
+  window.addEventListener("load", () => {
+    window.setTimeout(() => {
+      if (!standalone && !document.querySelector(".pwa-install-panel")) showInstallPanel();
+    }, 1400);
+  }, { once: true });
+
   window.addEventListener("beforeinstallprompt", event => {
     // Defer the browser's native confirmation until the user taps Install.
     event.preventDefault();
