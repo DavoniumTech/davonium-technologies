@@ -16,7 +16,7 @@ This repository contains the Davonium Technologies corporate website, public vis
 
 ## Public commercial products
 - Marvel Chat — initial build available; active improvement continues.
-- LecturNex — lecturer-focused platform undergoing ongoing improvement.
+- Lecturenex — lecturer-focused platform undergoing ongoing improvement.
 DVNM Bot is the corporate website's visitor-support assistant, not a commercial product. DVNM Forge and DVNM Boards are not listed as commercial products. Davonium Nexus remains a private internal system.
 
 ## DVNM Bot privacy and behaviour
