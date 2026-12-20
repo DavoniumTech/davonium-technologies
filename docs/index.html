@@ -73,6 +73,37 @@
  .docs-meta span{font-size:9px}
 }
 
+
+/* Full-width, continuous documentation layout: remove oversized gutters and section gaps. */
+.docs-shell{width:100%;max-width:none;margin:0;padding:22px clamp(18px,4.2vw,68px) 48px}
+.docs-hero{padding:20px 0 16px}
+.docs-hero h1{margin:8px 0 9px}
+.docs-hero>p{margin:8px 0;max-width:850px}
+.docs-meta{margin:10px 0}
+.docs-search{margin:10px 0}
+.docs-layout{grid-template-columns:190px minmax(0,1fr);gap:22px;align-items:start}
+.docs-sidebar{top:96px}
+.docs-section{padding:13px 0 17px;margin:0;scroll-margin-top:88px}
+.docs-section h2{margin:5px 0 8px}
+.docs-section p{margin:7px 0}
+.docs-facts{margin-top:10px}
+.docs-link-grid{margin:10px 0}
+.price-group{margin:14px 0}
+.docs-product{padding:10px 0}
+.docs-service{padding:8px 0}
+.docs-disclaimer{padding:12px 0 0}
+@media(max-width:850px){
+ .docs-shell{padding:18px 20px 40px}
+ .docs-layout{grid-template-columns:1fr;gap:10px}
+ .docs-sidebar{position:relative;top:auto}
+}
+@media(max-width:560px){
+ .docs-shell{padding:14px 15px 34px}
+ .docs-hero{padding:16px 0 12px}
+ .docs-section{padding:12px 0 15px}
+ .docs-sidebar{gap:1px}
+}
+
 </style><script src="../assets/js/corporate.js" defer></script>
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/assets/icons/davonium-d.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icons/davonium-app-192.svg"><link rel="stylesheet" href="/assets/css/pwa.css"><script src="/assets/js/pwa-shell.js" defer></script>
 <link rel="stylesheet" href="/assets/css/visual-system.css"><link rel="stylesheet" href="/assets/css/company-motion.css"><script src="/assets/js/language.js" defer></script><link rel="stylesheet" href="/assets/css/brand-refinement.css?v=2"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="../index.html"><span class="brand-logo"></span><span class="brand-copy">Davonium<br><b>Technologies</b></span></a><nav class="primary-nav" id="primary-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../products.html">Products</a><a href="../services.html">Services</a><a href="../pricing.html">Pricing</a><a href="../showcase.html">Showcase</a><a href="../knowledge.html">Knowledge</a><a href="index.html" aria-current="page">Docs</a><a href="../contact.html">Contact</a><div class="nav-actions"><a class="button small" href="../contact.html">Start an enquiry →</a></div></nav><div class="header-controls"><button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">☾</button><button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">☰</button></div></header><main id="main" class="docs-shell">
