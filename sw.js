@@ -1,5 +1,5 @@
 /* Davonium Technologies PWA service worker — resilient offline shell. */
-const CACHE_NAME = "davonium-shell-v47";
+const CACHE_NAME = "davonium-shell-v48";
 const APP_SCOPE = self.registration.scope;
 const assetUrl = path => new URL(path.replace(/^\.\//, ""), APP_SCOPE).href;
 
@@ -71,6 +71,12 @@ const OPTIONAL = [
   "./docs/guides/digital-brand-assets.html",
   "./docs/guides/property-website-planning.html",
   "./docs/guides/digital-service-pricing.html",
+  "./docs/guides/company-overview.html",
+  "./docs/guides/business-profile-setup.html",
+  "./docs/guides/social-media-graphics-and-content.html",
+  "./docs/guides/digital-brand-assets.html",
+  "./docs/guides/property-website-planning.html",
+  "./docs/guides/hospitality-showcase.html",
   "./assets/qr/davonium-website.svg",
   "./assets/qr/hospitality-showcase.svg"
 ];
