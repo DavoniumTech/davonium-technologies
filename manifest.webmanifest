@@ -15,6 +15,12 @@
   "orientation": "any",
   "icons": [
     {
+      "src": "/assets/icons/davonium-d-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
       "src": "/assets/icons/davonium-app-192.svg",
       "sizes": "192x192",
       "type": "image/svg+xml",
@@ -27,5 +33,55 @@
       "purpose": "any"
     }
   ],
-  "prefer_related_applications": false
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "Open website",
+      "short_name": "Home",
+      "url": "/",
+      "icons": [
+        {
+          "src": "/assets/icons/davonium-d-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Explore services",
+      "short_name": "Services",
+      "url": "/services.html",
+      "icons": [
+        {
+          "src": "/assets/icons/davonium-d-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Documentation",
+      "short_name": "Docs",
+      "url": "/docs/",
+      "icons": [
+        {
+          "src": "/assets/icons/davonium-d-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Contact Davonium",
+      "short_name": "Contact",
+      "url": "/contact.html",
+      "icons": [
+        {
+          "src": "/assets/icons/davonium-d-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
 }
