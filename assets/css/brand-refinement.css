@@ -211,3 +211,12 @@
 @media(max-width:360px){
   .trust-strip-grid{grid-template-columns:1fr}
 }
+
+
+/* Unified emblem geometry: show the original rounded Davonium artwork edge-to-edge. */
+.brand-logo,.hero-interface-card .hero-card-logo,.quick-contact-brand{border:0!important;border-radius:0!important;clip-path:none!important;overflow:visible!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;background-color:transparent!important;box-shadow:none!important}
+.site-header .brand-logo,.footer-brand .brand-logo{filter:drop-shadow(0 4px 8px rgba(55,91,196,.18))!important}
+.hero-core{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+.hero-core .brand-logo{width:clamp(170px,22vw,220px)!important;height:clamp(170px,22vw,220px)!important;flex-basis:clamp(170px,22vw,220px)!important;filter:drop-shadow(0 18px 26px rgba(50,95,205,.22))!important}
+.hero-interface-card .hero-card-logo{width:78px!important;height:78px!important;flex-basis:78px!important;object-fit:contain!important;filter:drop-shadow(0 7px 12px rgba(75,91,225,.20))!important}
+@media(max-width:560px){.hero-core .brand-logo{width:150px!important;height:150px!important;flex-basis:150px!important}.hero-interface-card .hero-card-logo{width:72px!important;height:72px!important;flex-basis:72px!important}}
