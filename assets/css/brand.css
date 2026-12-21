@@ -14,3 +14,15 @@
 .quick-contact-brand{border-radius:24%!important}
 .cta-band:after{border-radius:24%!important}
 @media(prefers-reduced-motion:reduce){.brand-logo{scroll-behavior:auto}}
+
+
+/* Shared logo geometry: visibly curved corners on all four sides. */
+.brand-logo,
+img.brand-logo,
+.hero-interface-card .hero-card-logo,
+.quick-contact-brand {
+  border-radius: 36% !important;
+  clip-path: inset(0 round 36%) !important;
+  overflow: hidden !important;
+  object-fit: contain !important;
+}
