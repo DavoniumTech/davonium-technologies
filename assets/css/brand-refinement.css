@@ -235,3 +235,43 @@
   -webkit-mask-image: -webkit-radial-gradient(white, black);
   background-clip: padding-box !important;
 }
+
+
+/* Definitive Davonium emblem geometry: deeply rounded on all four corners.
+   Apply to every logo rendering, including inline image elements and the hero card. */
+.brand-logo,
+img.brand-logo,
+.hero-interface-card .hero-card-logo,
+.quick-contact-brand {
+  display: inline-block;
+  border: 0 !important;
+  border-radius: 36% !important;
+  clip-path: inset(0 round 36%) !important;
+  overflow: hidden !important;
+  object-fit: contain !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+.hero-interface-card .hero-card-logo {
+  width: 112px !important;
+  height: 112px !important;
+  flex: 0 0 112px !important;
+  margin: 0 auto 8px !important;
+  background-size: contain !important;
+  filter: drop-shadow(0 10px 18px rgba(55,91,196,.22)) drop-shadow(0 0 16px rgba(22,207,200,.12)) !important;
+}
+.hero-core .brand-logo {
+  border-radius: 36% !important;
+  clip-path: inset(0 round 36%) !important;
+}
+.quick-contact-brand {
+  border-radius: 36% !important;
+  clip-path: inset(0 round 36%) !important;
+}
+@media (max-width: 800px) {
+  .hero-interface-card .hero-card-logo {
+    width: 96px !important;
+    height: 96px !important;
+    flex-basis: 96px !important;
+  }
+}
