@@ -83,6 +83,21 @@
  .profile-cover .profile-kicker{margin-top:42mm}
  .profile-contact strong,.profile-contact a{font-size:13pt}
 }
+
+/* Screen-only company profile refinements; printed pages remain white. */
+@media screen{
+.profile-shell{background:var(--surface);color:var(--ink)}
+.profile-actions{padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--soft)}
+.profile-actions .hint{color:var(--muted)}
+.profile-action-button{background:#174b95;color:#fff;box-shadow:0 7px 18px rgba(23,75,149,.18)}
+.profile-action-button.secondary{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.profile-action-button:focus-visible{outline:3px solid #ef873c;outline-offset:3px}
+.profile-page{box-shadow:0 18px 45px rgba(8,43,82,.13)}
+.profile-page:before{background:linear-gradient(90deg,#10366b,#287ceb,#ef873c)}
+.profile-cover{background:radial-gradient(circle at 90% 20%,rgba(40,124,235,.35),transparent 45%),linear-gradient(135deg,#102b55,#17477d 65%,#243c70)}
+.profile-cover .profile-cover-line{background:#ef873c}
+:root[data-theme=dark] .profile-actions{background:#142946}
+}
 </style><script src="/assets/js/language.js" defer></script></head>
 <body>
 <a class="skip-link" href="#profile-main">Skip to content</a>
