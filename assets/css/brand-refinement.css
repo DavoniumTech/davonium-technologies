@@ -275,3 +275,23 @@ img.brand-logo,
     flex-basis: 96px !important;
   }
 }
+
+
+/* Company product experience: restrained depth and warm accent */
+:root{--company-orange:#ef873c;--company-orange-soft:#fff0e2;--company-depth:#102b55;--company-edge:rgba(24,54,96,.12)}
+:root[data-theme=dark]{--company-orange:#ffad70;--company-orange-soft:#36271f;--company-depth:#b9d4ff;--company-edge:rgba(171,202,247,.18)}
+.hero .eyebrow,.section .eyebrow{letter-spacing:.12em}
+.hero h1 em,.section-title em,.section-heading h2 em{background:linear-gradient(105deg,#287ceb 0%,#7968ef 55%,#ef873c 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.card,.detail-card{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--company-edge);box-shadow:0 12px 30px rgba(20,48,89,.07),0 2px 6px rgba(20,48,89,.04);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.card:hover,.detail-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--company-orange) 52%,var(--company-edge));box-shadow:0 18px 38px rgba(20,48,89,.13)}
+.card-icon{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 7px 14px rgba(34,80,150,.12)}
+.card small{color:var(--company-orange);letter-spacing:.09em}
+.button:not(.secondary){box-shadow:0 8px 18px rgba(23,100,232,.20)}
+.button:focus-visible,.text-link:focus-visible,.company-product-links a:focus-visible{outline:3px solid var(--company-orange);outline-offset:3px}
+.company-product-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.company-product-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;border:1px solid var(--company-edge);border-radius:12px;font-size:14px;font-weight:700;transition:background .2s,border-color .2s,transform .2s}
+.company-product-links a:first-child{background:var(--company-orange-soft);color:var(--company-depth)}
+.company-product-links a:hover{border-color:var(--company-orange);transform:translateY(-2px)}
+.trust-strip-grid span{border-color:var(--company-edge)}
+@media(max-width:640px){.company-product-links{flex-direction:column}.company-product-links a{width:100%}.card:hover,.detail-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.card,.detail-card,.company-product-links a{transition:none}.card:hover,.detail-card:hover,.company-product-links a:hover{transform:none}}
