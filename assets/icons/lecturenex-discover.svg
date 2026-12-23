@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="LECTURENEX LN logo">
+  <rect x="3" y="3" width="122" height="122" rx="29" fill="#FFFFFF"/>
+  <path d="M35 29V98H63" fill="none" stroke="#159B69" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M69 98V30L98 98V30" fill="none" stroke="url(#ln-colour)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs><linearGradient id="ln-colour" x1="64" y1="30" x2="108" y2="96" gradientUnits="userSpaceOnUse"><stop stop-color="#20B9C6"/><stop offset=".48" stop-color="#357BEA"/><stop offset="1" stop-color="#8054D8"/></linearGradient></defs>
+</svg>
