@@ -295,3 +295,65 @@ img.brand-logo,
 .trust-strip-grid span{border-color:var(--company-edge)}
 @media(max-width:640px){.company-product-links{flex-direction:column}.company-product-links a{width:100%}.card:hover,.detail-card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.card,.detail-card,.company-product-links a{transition:none}.card:hover,.detail-card:hover,.company-product-links a:hover{transform:none}}
+
+
+/* Corporate experience v4. Loaded only by non-showcase corporate pages. */
+:root{--dv-accent:#e7772d;--dv-accent-soft:#fff0e5;--dv-border:rgba(24,54,96,.13);--dv-shadow:rgba(16,43,85,.10)}
+:root[data-theme=dark]{--dv-accent:#ffad70;--dv-accent-soft:#39291f;--dv-border:rgba(171,202,247,.20);--dv-shadow:rgba(0,0,0,.28)}
+main{min-width:0}
+.section-heading h2,.section-title{letter-spacing:-.035em;text-wrap:balance}
+.section-heading p,.lead{line-height:1.7}
+.card,.detail-card{border-color:var(--dv-border);box-shadow:0 12px 30px var(--dv-shadow),0 2px 6px rgba(20,48,89,.04)}
+.card:hover,.detail-card:hover{border-color:var(--dv-accent)}
+.product-logo{width:64px;height:64px;display:grid;place-items:center;padding:5px;border-radius:18px;background:var(--surface);overflow:hidden}
+.product-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.company-discover{align-items:stretch}
+.company-discover .detail-card{display:flex;flex-direction:column;gap:12px;padding:clamp(22px,4vw,36px)}
+.discover-top{display:flex;align-items:center;gap:16px}
+.discover-top img{width:64px;height:64px;object-fit:contain;border-radius:15px;background:var(--surface)}
+.discover-top h3{margin:4px 0 0}
+.discover-top small{font-weight:700;color:var(--dv-accent);letter-spacing:.08em}
+.flagship-product{background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 93%,#287ceb),var(--surface) 58%,color-mix(in srgb,var(--surface) 91%,#ef873c))}
+.company-product-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.company-product-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;border:1px solid var(--dv-border);border-radius:12px;font-size:14px;font-weight:700;text-align:center;transition:transform .2s,border-color .2s}
+.company-product-links a:first-child{background:var(--dv-accent-soft);color:var(--ink)}
+.company-product-links a:hover{border-color:var(--dv-accent);transform:translateY(-2px)}
+.company-product-links a:focus-visible{outline:3px solid var(--dv-accent);outline-offset:3px}
+.pdf-hero{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 80% 35%,rgba(40,124,235,.22),transparent 46%),radial-gradient(ellipse at 95% 90%,rgba(231,119,45,.20),transparent 45%),linear-gradient(125deg,#0b1c38,#183c70 68%,#224777);color:#fff;padding:clamp(65px,10vw,130px) 0}
+.pdf-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);align-items:center;gap:clamp(30px,7vw,100px)}
+.pdf-hero h1{font-size:clamp(42px,6vw,76px);line-height:1.02;letter-spacing:-.045em;margin:16px 0}
+.pdf-hero p{max-width:620px;line-height:1.7;color:#e0eaff}
+.pdf-hero .eyebrow{color:#ffbc89}
+.pdf-preview{position:relative;height:350px;perspective:1000px}
+.pdf-sheet{position:absolute;width:225px;height:295px;border-radius:9px;background:#fff;box-shadow:0 22px 50px #0005;transform-origin:center}
+.pdf-sheet-back{left:25%;top:24px;transform:rotate(12deg);background:#dbe8fb}
+.pdf-sheet-front{left:17%;top:15px;transform:rotate(-7deg);padding:24px;display:flex;flex-direction:column;color:#17335b;gap:10px}
+.pdf-preview-mark{width:38px;height:38px;border-radius:10px;background:#183d75;color:white;display:grid;place-items:center;font-weight:800}
+.pdf-sheet-front small{font-size:8px;letter-spacing:.08em}
+.pdf-sheet-front strong{font-size:30px;line-height:1.05;margin:15px 0;color:#17335b}
+.pdf-sheet-front span{height:6px;width:50%;background:#e7772d;border-radius:8px}
+.pdf-sheet-front i{height:4px;width:90%;background:#dbe3ef;border-radius:8px}
+.pdf-sheet-front footer{margin-top:auto;font-size:8px;color:#50627b}
+.pdf-content{width:min(1120px,calc(100% - 36px));margin:auto;padding:clamp(40px,7vw,90px) 0}
+.pdf-content>.eyebrow{display:block;margin-top:44px;color:var(--dv-accent)}
+.pdf-content>.eyebrow:first-child{margin-top:0}
+.pdf-content h2{margin:10px 0 14px;letter-spacing:-.03em}
+.pdf-intro{max-width:720px;line-height:1.7}
+.pdf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:18px;margin:28px 0 56px}
+.pdf-card,.pdf-step{background:var(--surface);border:1px solid var(--dv-border);border-radius:20px;padding:24px;box-shadow:0 10px 26px var(--dv-shadow)}
+.pdf-card h2{font-size:1.2rem}
+.pdf-card p,.pdf-step p{line-height:1.6;color:var(--muted)}
+.pdf-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--dv-accent-soft);color:var(--dv-accent);font-weight:800}
+.pdf-table-scroll{overflow-x:auto;max-width:100%;border:1px solid var(--dv-border);border-radius:16px;margin:24px 0}
+.pdf-table-scroll:focus-visible{outline:3px solid var(--dv-accent)}
+.pdf-prices{width:100%;min-width:650px;border-collapse:collapse;background:var(--surface)}
+.pdf-prices th,.pdf-prices td{padding:15px;text-align:left;border-bottom:1px solid var(--dv-border)}
+.pdf-prices th{background:var(--soft);font-size:.9rem}
+.pdf-prices tbody tr:last-child td{border-bottom:0}
+.pdf-note{padding:20px;border-radius:14px;background:var(--dv-accent-soft);line-height:1.7}
+.pdf-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin:24px 0}
+.pdf-step b{color:var(--dv-accent)}
+.pdf-cta{margin-top:50px;padding:clamp(24px,5vw,50px);border-radius:24px;background:var(--soft);border:1px solid var(--dv-border)}
+.pdf-cta .button{margin:8px 8px 0 0}
+@media(max-width:700px){.pdf-hero-grid{grid-template-columns:1fr}.pdf-preview{height:290px}.pdf-sheet{width:190px;height:250px}.pdf-sheet-front{left:18%}.pdf-sheet-back{left:30%}.company-product-links{flex-direction:column}.company-product-links a{width:100%}}
+@media(prefers-reduced-motion:reduce){.company-product-links a{transition:none}.company-product-links a:hover{transform:none}}
